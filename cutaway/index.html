@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en" data-root="" data-page="home" data-season="heat">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Climate Home Solutions | Heating &amp; cooling in New Britain, CT</title>
+<meta name="description" content="Heating and cooling for New Britain, Connecticut homes, from the owner, Aneudy Tavarez. 5.0 on Google from 7 reviews. Call or text (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="fetch" href="../img/films-r5.json" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "name": "Climate Home Solutions LLC", "telephone": "+1-475-228-4977", "email": "climatehomesolutions@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "New Britain", "addressRegion": "CT", "postalCode": "06053", "addressCountry": "US"}, "openingHours": ["Mo-Fr 07:00-18:00", "Sa 07:00-14:00"], "founder": {"@type": "Person", "name": "Aneudy Tavarez"}, "sameAs": ["https://www.instagram.com/climatehomesolutions/"]}, {"@type": "WebSite", "name": "Climate Home Solutions"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "Call, text or book a visit and say what's going on. For a new system, Aneudy looks at the house first."}}, {"@type": "Question", "name": "Can I text instead of calling?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Send your name, your town and a photo of the system if you can."}}, {"@type": "Question", "name": "Do you work on oil heat?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: oil furnaces as well as gas, and boilers too."}}, {"@type": "Question", "name": "There's frost on my heat pump. Is it broken?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A short defrost clears winter frost; call if it keeps defrosting or ice covers the unit."}}]}]}</script>
+
+<script>
+/* season before first paint, so the right words show at once (site.js owns the engine; this only avoids a flash) */
+(function () { var q = new URLSearchParams(location.search).get('season'), s = q; try { if (s !== 'heat' && s !== 'cool') s = sessionStorage.getItem('chs-season'); } catch (e) {}
+  if (s !== 'heat' && s !== 'cool') { var m = new Date().getMonth() + 1; s = m >= 5 && m <= 9 ? 'cool' : 'heat'; } document.documentElement.setAttribute('data-season', s); })();
+/* =====================================================================================================================
+   CUTAWAY CONFIG: every film-tied number lives here. Retune when the real 4K cut-away films land (open the page with ?probe
+   to read the film, frame and progress). p = position along the film, 0..1 (frame / (n-1)), so it survives a change of n.
+   u, v = a point in the frame (0..1 from left / top). d = the 16:9 desktop frames, m = the 9:16 phone window.
+   ===================================================================================================================== */
+window.CUTAWAY = {
+  films: { heat: 'r5-cut-winter', cool: 'r5-cut-summer' },
+  /* the chapter, in screens of scroll: hero text clears, the model window opens to full screen, the house turns, the chapter steps back */
+  T: { win0: 0.3, win1: 1.25, orbit0: 1.15, orbit1: 7.6, x0: 7.7, end: 8.7 },
+  preroll: 0.035,                  /* the house starts to turn while the window opens */
+  fade: 0.03,                      /* hotspots fade in and out over this much of the film */
+  /* hotspots, tuned frame by frame against the real r5-cut-winter / r5-cut-summer frames (2026-12-11; checked at frames 0, 24, 48,
+     72, 96, 119 on the d and m sets). Keyframes [p, u, v] run over the whole film, per season (the two films are separate generations on
+     the same path, so each has its own numbers); `range` says when each room's hotspot shows, per frame set. The outdoor unit is outside
+     the 9:16 phone window, so on phones the Outside room is reached from the rooms rail and the other three share the orbit. */
+  range: {
+    d: { outside: [0.02, 0.27], basement: [0.25, 0.51], bedroom: [0.49, 0.75], thermostat: [0.73, 0.98] },
+    m: { basement: [0.02, 0.36], bedroom: [0.33, 0.68], thermostat: [0.65, 0.98] }
+  },
+  rooms: {
+    /* the outdoor unit on the snow (or grass) ledge, right of the house */
+    outside:    { side: 'l', heat: { d: [[0, 0.765, 0.69], [0.5, 0.755, 0.70], [1, 0.745, 0.705]] },
+                             cool: { d: [[0, 0.765, 0.695], [0.5, 0.752, 0.705], [1, 0.745, 0.705]] } },
+    /* the basement: wall-hung boiler and the furnace beside it */
+    basement:   { side: 'l', heat: { d: [[0, 0.505, 0.79], [0.5, 0.485, 0.79], [1, 0.465, 0.80]], m: [[0, 0.39, 0.77], [0.5, 0.34, 0.77], [1, 0.30, 0.78]] },
+                             cool: { d: [[0, 0.505, 0.79], [0.5, 0.485, 0.79], [1, 0.465, 0.80]], m: [[0, 0.37, 0.78], [0.5, 0.31, 0.78], [1, 0.25, 0.78]] } },
+    /* the ductless wall unit above the bed on the second floor */
+    bedroom:    { side: 'r', heat: { d: [[0, 0.47, 0.381], [0.5, 0.448, 0.381], [1, 0.44, 0.383]], m: [[0, 0.41, 0.378], [0.5, 0.33, 0.38], [1, 0.25, 0.385]] },
+                             cool: { d: [[0, 0.47, 0.381], [0.5, 0.445, 0.383], [1, 0.44, 0.383]], m: [[0, 0.39, 0.38], [0.5, 0.31, 0.38], [1, 0.26, 0.385]] } },
+    /* the living-room wall beside the stair doorway (the model shows no thermostat, so the dot marks the room, not a device) */
+    thermostat: { side: 'r', heat: { d: [[0, 0.519, 0.59], [0.5, 0.508, 0.585], [1, 0.50, 0.585]], m: [[0, 0.58, 0.585], [0.5, 0.49, 0.585], [1, 0.45, 0.585]] },
+                             cool: { d: [[0, 0.519, 0.59], [0.5, 0.508, 0.585], [1, 0.50, 0.585]], m: [[0, 0.56, 0.585], [0.5, 0.47, 0.585], [1, 0.43, 0.585]] } }
+  },
+  /* captions over the chapter (in screens of scroll, like T) */
+  captions: { c1: [1.0, 2.3], c2: [2.9, 4.6], c3: [5.6, 7.3] },
+  /* phones take every 2nd frame of the cut-away films (the 9:16 WebP sets are ~14 MB each at full count) and never the HD layer */
+  phoneStride: { 'r5-cut-winter': 2, 'r5-cut-summer': 2 },
+  phoneHD: false,
+  /* before the visitor scrolls, only frame 0 and every 8th frame load; the rest fills in once the chapter starts moving */
+  firstStep: 8,
+};
+</script>
+<script src="data.js"></script>
+<style>
+/* ================= THE OPENING CHAPTER: one pinned studio stage. The model sits in a lit window beside the words; scrolling
+   opens the window to the whole screen and turns the house (scrubbed film); hotspots on the rooms open each service. ================= */
+.cut { position: relative; z-index: 2; height: 970vh; height: 970lvh; background: var(--studio); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: radial-gradient(70% 80% at 72% 38%, #1d2230 0%, #11141c 46%, var(--studio) 78%); }
+.stage__spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(34% 46% at 73% 20%, rgb(var(--acc-glow) / 0.16), transparent 70%); transition: background 1.2s var(--e-scrub); }
+.win-sh { position: absolute; left: 0; top: 0; z-index: 1; border-radius: 16px; box-shadow: 0 50px 120px -30px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.1), 0 0 90px -10px rgb(var(--acc-glow) / 0.18); pointer-events: none; will-change: opacity; }
+.film { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%; overflow: hidden; background: #0d1017; transform-origin: 0 0; will-change: transform, clip-path, opacity; }
+.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s var(--e-scrub); transform-origin: 50% 55%; }
+#cC { z-index: 1; } .film canvas.on { z-index: 2; }
+.film canvas.on { opacity: 1; }
+.film__vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 74% at 50% 46%, transparent 50%, rgb(6 7 10 / 0.55) 100%); }
+.film__grade { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(60% 50% at 0% 0%, rgb(6 8 12 / 0.7), transparent 70%); will-change: opacity; }
+@media (max-width: 900px) { .film__grade { background: linear-gradient(0deg, rgb(6 8 12 / 0.78) 0%, rgb(6 8 12 / 0.2) 30%, transparent 50%); } }
+.hx { position: absolute; z-index: 4; left: var(--pad); top: 50%; width: 46vw; transform: translateY(-46%); color: #f4f2ee; will-change: transform, opacity; }
+.hx__k { margin: 0 0 22px; font-size: 12px; font-weight: 620; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(244 242 238 / 0.82); }
+.h1 { margin: 0; font-weight: 200; letter-spacing: -0.04em; line-height: 0.9; }
+.h1 .ln { display: block; font-size: var(--F, min(8.3vw, 17vh)); white-space: nowrap; overflow: hidden; padding: 0.06em 0.04em 0.14em; margin: -0.06em -0.04em -0.14em; }
+.h1 .ln + .ln { margin-top: -0.12em; }
+.h1 .ln.dim { color: rgb(244 242 238 / 0.34); }
+.h1 .mi { display: inline-block; transform: translateY(112%); }
+.go .h1 .mi { animation: rise 1.3s var(--e-out) both; animation-delay: calc(0.1s + var(--i) * 0.09s); }
+.hx__sub { max-width: 520px; margin: 26px 0 0; font-size: clamp(17px, 1.25vw, 21px); font-weight: 340; line-height: 1.45; color: rgb(244 242 238 / 0.84); }
+.hx__act { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.hx__act .cta { min-height: 50px; padding: 0 22px; font-size: 15px; }
+.hx__rate { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-size: 15px; color: rgb(244 242 238 / 0.8); }
+.hx__rate b { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.hx .fd { opacity: 0; }
+.go .hx .fd { animation: fade 1s var(--e-out) both; animation-delay: var(--d, 0.5s); }
+.win-tag { position: absolute; z-index: 5; display: flex; justify-content: space-between; gap: 12px; color: rgb(244 242 238 / 0.72); font-size: 10.5px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; pointer-events: none; will-change: opacity; }
+.win-tag span:last-child { letter-spacing: 0.12em; }
+.go .win-sh, .go .film { animation: winIn 1.4s var(--e-out) 0.2s backwards; }
+@keyframes rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes winIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* hotspots: a dot on the room, a straight hairline, a label you can tap (2D transforms only) */
+.hs { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.spot { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
+.spot__dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 0; padding: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.22), 0 0 24px rgb(var(--acc-glow) / 0.9); pointer-events: auto; cursor: pointer; }
+.spot__ln { position: absolute; left: 0; top: 0; width: 100px; height: 1px; background: rgb(255 255 255 / 0.75); transform-origin: 0 50%; }
+.spot__lb { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 6px; width: var(--lw, 260px); padding: 12px 14px 13px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 12px; background: rgb(10 12 18 / 0.58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-align: left; color: #fff; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 18px rgb(0 0 0 / 0.55); }
+.spot__lb small { font-size: 10.5px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 0.78); }
+.spot__lb strong { font-size: clamp(19px, 1.5vw, 26px); font-weight: 300; letter-spacing: -0.015em; line-height: 1.15; }
+.spot__lb em { font-style: normal; font-size: 13px; font-weight: 600; color: rgb(var(--acc-glow)); }
+.spot__lb em i { display: inline-block; font-style: normal; transition: transform .6s var(--e-out); }
+.spot__lb:hover em i { transform: translateX(4px); }
+/* the rooms rail: always reachable during the chapter, by tap or keyboard; the room in view is marked */
+.rbar { position: absolute; z-index: 7; left: 50%; bottom: 22px; display: grid; grid-template-columns: repeat(4, auto); gap: 6px; padding: 6px; border-radius: 14px; transform: translateX(-50%); background: rgb(10 12 18 / 0.46); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / 0.12); opacity: 0; visibility: hidden; }
+.rbar button { display: flex; align-items: baseline; gap: 8px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: rgb(255 255 255 / 0.74); font-size: 14px; font-weight: 540; cursor: pointer; white-space: nowrap; transition: background-color .5s var(--e-out), color .5s var(--e-out); }
+.rbar button span { font-size: 10.5px; letter-spacing: 0.14em; color: rgb(255 255 255 / 0.5); font-variant-numeric: tabular-nums; }
+.rbar button.is-here { background: rgb(255 255 255 / 0.14); color: #fff; }
+.rbar button:hover { color: #fff; }
+.kc { position: absolute; z-index: 6; left: var(--pad); top: 104px; max-width: min(640px, 86vw); color: #fff; pointer-events: none; text-shadow: 0 1px 18px rgb(0 0 0 / 0.4); }
+.kc p { margin: 0; font-size: clamp(30px, 3.4vw, 60px); font-weight: 200; line-height: 1.04; letter-spacing: -0.035em; }
+.kc .mi { transform: translateY(140%); transition: transform 1.1s var(--e-out); }
+.kc.is-past .mi { transform: translateY(-140%); }
+.kc.is-on .mi { transform: none; transition-delay: calc(0.06s + var(--i, 0) * 0.07s); }
+.reel { position: absolute; z-index: 6; right: var(--pad); top: 92px; color: rgb(255 255 255 / 0.5); font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-variant-numeric: tabular-nums; opacity: 0; pointer-events: none; }
+
+/* the room sheet: his real job photo, what he does there, a review, Book prefilled */
+.sheetbox { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; }
+.sheet.is-open { pointer-events: auto; }
+.sheet { position: absolute; z-index: 120; top: 84px; right: 16px; bottom: 16px; width: min(440px, calc(100vw - 32px)); display: flex; flex-direction: column; border-radius: 20px; background: rgb(14 16 22 / 0.94); border: 1px solid rgb(255 255 255 / 0.1); color: #f4f2ee; box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.8); overflow: hidden; transform: translateX(calc(100% + 40px)); visibility: hidden; transition: transform .9s var(--e-out), visibility 0s linear .9s; }
+.sheet.is-open { transform: none; visibility: visible; transition: transform .9s var(--e-out); }
+.sheet__scroll { overflow-y: auto; overscroll-behavior: contain; padding: 22px 24px 24px; }
+.sheet__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sheet__x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgb(255 255 255 / 0.08); cursor: pointer; }
+.sheet__x svg { width: 18px; height: 18px; }
+.sheet h2 { margin: 10px 0 18px; font-size: clamp(30px, 2.4vw, 40px); font-weight: 250; letter-spacing: -0.03em; line-height: 1.04; outline: none; }
+.sheet .depth__f { aspect-ratio: 4 / 3; }
+.sheet .depth__f img { transform: scale(1.06); transition: transform 1.4s var(--e-out) .1s; }
+.sheet.is-open .depth__f img { transform: none; }
+.sheet figcaption.cap { margin-top: 10px; font-size: 13px; line-height: 1.45; color: rgb(244 242 238 / 0.62); }
+.sheet figcaption.cap b { display: block; color: #f4f2ee; font-weight: 560; }
+.sheet .does { margin: 20px 0 0; font-size: 17px; line-height: 1.5; font-weight: 340; color: rgb(244 242 238 / 0.9); }
+.sheet .q { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--hair-l); }
+.sheet .q blockquote { font-size: 18px; }
+.sheet .q figcaption span { color: rgb(244 242 238 / 0.55); }
+.sheet .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.sheet .acts .cta { flex: 1 1 auto; }
+.sheet .cta--text { color: #f4f2ee; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+
+/* ================= WHAT'S GOING ON AT HOME? light editorial paper rising over the studio ================= */
+.needs { position: relative; z-index: 3; margin-top: -100vh; margin-top: -100lvh; padding: clamp(96px, 10vw, 160px) 0 clamp(90px, 9vw, 150px); border-radius: 32px 32px 0 0; background: radial-gradient(60% 50% at 80% 0%, rgb(var(--acc-glow) / 0.14), transparent 70%), var(--paper); overflow: hidden; }
+.needs .wm { right: -8vw; top: 6%; }
+.needs__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; align-items: end; margin-bottom: clamp(40px, 5vw, 76px); }
+.needs__head h2 { margin: 0; font-size: clamp(42px, 5.4vw, 96px); font-weight: 220; line-height: 0.98; letter-spacing: -0.04em; }
+.needs__head p { margin: 0; max-width: 440px; font-size: clamp(17px, 1.2vw, 20px); line-height: 1.5; color: var(--body); }
+.picker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 90px); align-items: start; }
+.nlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.nlist li { border-bottom: 1px solid var(--hair); }
+.ntab { display: grid; grid-template-columns: 44px minmax(0, 1fr) 22px; align-items: center; gap: 10px; width: 100%; min-height: 76px; padding: 16px 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--mute); }
+.ntab span { font-size: 11px; font-weight: 650; letter-spacing: 0.16em; font-variant-numeric: tabular-nums; }
+.ntab strong { font-size: clamp(19px, 1.55vw, 27px); font-weight: 300; line-height: 1.22; letter-spacing: -0.015em; color: #3b4049; transition: color .5s var(--e-out), transform .7s var(--e-out); }
+.ntab svg { width: 18px; height: 18px; opacity: 0.35; transition: transform .7s var(--e-out), opacity .5s var(--e-out); }
+.ntab:hover strong { transform: translateX(4px); }
+.ntab[aria-selected="true"] span { color: var(--acc); }
+.ntab[aria-selected="true"] strong { color: var(--ink); font-weight: 380; }
+.ntab[aria-selected="true"] svg { opacity: 1; transform: rotate(90deg); color: var(--acc); }
+.npanel { position: relative; outline: none; }
+.npanel .depth__f { aspect-ratio: 5 / 4; }
+.npanel .cap { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--mute); }
+.npanel .cap b { color: var(--ink); font-weight: 560; }
+.npanel h3 { margin: 26px 0 0; font-size: 11.5px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acc); }
+.npanel .does { margin: 10px 0 0; font-size: clamp(20px, 1.6vw, 27px); font-weight: 300; line-height: 1.35; letter-spacing: -0.012em; }
+.npanel .q { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--hair); }
+.npanel .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.npanel .cta--text { color: var(--ink); box-shadow: inset 0 0 0 1px rgb(18 21 27 / 0.28); }
+.npanel .swap { animation: npIn .9s var(--e-out) both; }
+@keyframes npIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ================= PAIN STAGE (Shinta, motion unchanged): pinned line; the studio dark rises, frustrations drift past;
+   then the season's relief tone falls from the top and "Then you call Aneudy." settles in ================= */
+.pain { position: relative; z-index: 4; padding: 0 20px; background: var(--paper); }
+.pstage { position: sticky; top: 0; height: 100vh; height: 100lvh; z-index: 1; overflow: hidden; margin: 0 -20px; }
+.pstage.cool { z-index: 3; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+.player { position: absolute; left: 0; right: 0; top: 0; height: 140%; will-change: transform; }
+.pl-dark { transform: translateY(100vh); background: linear-gradient(180deg, rgb(11 13 18 / 0) 0%, rgb(11 13 18 / 0.86) 18%, var(--studio) 28.6%, var(--studio) 100%); }
+.pl-dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: radial-gradient(80% 70% at 50% 100%, rgb(var(--acc-glow) / 0.22), rgb(11 13 18 / 0) 70%); }
+.pl-cool { height: 115%; transform: translateY(-115vh); background: linear-gradient(180deg, var(--relief) 0%, var(--relief) 86%, rgb(255 255 255 / 0) 100%); }
+.ph-wrap { position: absolute; inset: 0; }
+.ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px; text-align: center; }
+.ph__h { margin: 0; width: min(100%, 980px); font-size: clamp(36px, 4.6vw, 84px); font-weight: 220; line-height: 1.04; letter-spacing: -0.035em; }
+.ph.lt { color: var(--ink); }
+.ph.dk { color: #f4f1ec; clip-path: inset(100% 0 0 0); }
+.ph.cl { color: var(--ink); clip-path: inset(0 0 100% 0); }
+.ph.cl .ph__h { font-size: clamp(44px, 6vw, 112px); font-weight: 240; }
+.ph.cl .ph__h > span { display: block; }
+#phClT { will-change: transform, opacity; }
+.pain-scroll { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; }
+.prow { position: relative; height: 360px; }
+.pc { position: absolute; top: 73px; background: #1a1e27; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 16px; padding: 24px 26px; color: #f4f1ec; will-change: transform; --to: var(--tod); }
+.pc h3 { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.3; letter-spacing: -0.015em; }
+.pain-spacer, .pain-tail { height: 450px; }
+@supports (animation-timeline: view()) {
+  .pain-scroll { view-timeline: --pt block; }
+  .pc { animation: pcDrift linear both; animation-timeline: --pt; animation-range: entry 0% exit 0%; }
+}
+@keyframes pcDrift { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
+
+/* ================= WHY PEOPLE CHOOSE HIM: numbered rows on hairlines, every point attributed ================= */
+.why { position: relative; z-index: 4; padding: clamp(100px, 10vw, 170px) 0 clamp(80px, 8vw, 140px); background: var(--relief); overflow: hidden; transition: background-color 1.2s var(--e-scrub); }
+.why .wm { left: -10vw; bottom: 8%; }
+.why h2 { margin: 0 0 clamp(36px, 4vw, 64px); max-width: 900px; font-size: clamp(38px, 4.4vw, 80px); font-weight: 220; line-height: 1; letter-spacing: -0.04em; }
+.wrows { position: relative; display: grid; }
+.wrow { position: relative; display: grid; grid-template-columns: 70px minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 56px); padding: clamp(24px, 2.4vw, 36px) 0; align-items: baseline; }
+.wrow > i, .wrows > i { position: absolute; left: 0; right: 0; height: 1px; background: rgb(18 21 27 / 0.16); transform-origin: left; }
+.wrow > i { bottom: 0; } .wrows > i { top: 0; }
+.wrow .n { font-size: 11px; font-weight: 650; letter-spacing: 0.16em; color: var(--acc); font-variant-numeric: tabular-nums; }
+.wrow h3 { margin: 0; font-size: clamp(24px, 2.2vw, 38px); font-weight: 260; line-height: 1.1; letter-spacing: -0.025em; }
+.wrow .pf { font-size: clamp(17px, 1.2vw, 20px); font-weight: 340; line-height: 1.5; color: #2f343c; }
+.wrow .pf p { margin: 0; }
+.wrow .pf cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.wrow .pf cite span { font-weight: 400; color: var(--mute); }
+.brands { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: clamp(18px, 1.5vw, 24px); font-weight: 520; letter-spacing: -0.01em; color: var(--ink); }
+.brands + small { display: block; margin-top: 8px; font-size: 13px; color: var(--mute); }
+
+/* ================= SERVICES SCROLLER (AeroCore "Everything that keeps your home comfortable"), photos settle with depth ================= */
+.capwrap { position: relative; z-index: 4; background: linear-gradient(180deg, var(--relief) 0%, var(--paper) 30%); transition: background 1.2s var(--e-scrub); }
+.caphold { height: 34vh; height: 34svh; }
+.capabilities { position: sticky; top: var(--capTop, 0px); padding: clamp(40px, 5vw, 96px) var(--pad) clamp(32px, 2.6vw, 48px); transform-origin: 50% 70%; will-change: transform, opacity; }
+.capabilities__header { max-width: var(--max); margin: 0 auto clamp(26px, 3vw, 48px); }
+.capabilities__header h2 { max-width: 1320px; margin: 0; font-size: clamp(32px, 3.6vw, 66px); font-weight: 240; line-height: 1.04; letter-spacing: -0.03em; }
+.capabilities__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); max-width: var(--max); min-height: clamp(540px, 62vh, 700px); margin: 0 auto; }
+.capabilities__stack { display: grid; grid-template-rows: minmax(210px, 0.8fr) minmax(250px, 1fr); gap: clamp(14px, 1.25vw, 22px); min-width: 0; }
+.cap-card { position: relative; overflow: hidden; border: 1px solid rgb(40 34 24 / 0.08); border-radius: 18px; background: rgb(255 255 255 / 0.66); box-shadow: 0 24px 60px -24px rgb(30 34 46 / 0.2); will-change: transform, opacity; }
+.cap-card__label { position: relative; z-index: 1; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; }
+.svc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.svc__media { position: relative; min-height: 100%; overflow: hidden; background: #1b1f28; }
+.fp { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s var(--e-scrub); }
+.fp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.5s var(--e-out); }
+.fp.is-on { opacity: 1; z-index: 1; }
+.fp.is-on img { transform: none; }
+.fp.was { opacity: 1; z-index: 0; }
+.fp.was img { transform: none; transition: none; }
+.svc__brand { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; background: radial-gradient(circle at 50% 40%, #222a3e 0%, var(--studio) 72%); }
+.svc__brand img { position: static !important; width: 46%; height: auto; transform: none !important; }
+.svc__brand img + img { width: 38%; margin-top: -2%; }
+.svc__shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(5 8 12 / 0.36), transparent 32%); pointer-events: none; }
+.svc__media .cap-card__label { position: absolute; z-index: 3; top: 22px; left: 22px; color: rgb(255 255 255 / 0.86); }
+.svc__body { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 26px 26px 22px; }
+.svc__now { margin: 4px 0 0; color: #3a3f47; font-size: clamp(16px, 1.1vw, 19px); font-weight: 340; line-height: 1.45; }
+.svc__now b { display: block; margin-bottom: 10px; color: var(--ink); font-size: clamp(28px, 2.3vw, 42px); font-weight: 250; line-height: 1.02; letter-spacing: -0.03em; }
+.svc__now a { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.svc__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+html[data-season="heat"] .svc__list li { order: var(--oh); } html[data-season="cool"] .svc__list li { order: var(--oc); }
+.svc__row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--hair); background: none; text-align: left; cursor: pointer; color: var(--mute); }
+.svc__row b { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgb(18 21 27 / 0.2); transition: background-color .6s var(--e-out), transform .6s var(--e-out); }
+.svc__row strong { color: #3a4048; font-size: clamp(14px, 0.98vw, 16px); font-weight: 480; transition: color .6s var(--e-out), transform .7s var(--e-out); }
+.svc__row svg { width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity .5s var(--e-out), transform .7s var(--e-out); }
+.svc__row:hover strong { transform: translateX(3px); }
+.svc__row.is-on strong { color: var(--ink); font-weight: 620; }
+.svc__row.is-on b { background: var(--acc); transform: scale(1.3); }
+.svc__row.is-on svg { opacity: 1; transform: none; }
+/* the two studio cards: not flat colour, but the studio itself (spotlight, grain, the mark) */
+.cap-card--studio { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 26px; color: #f4f2ee; background: radial-gradient(80% 90% at 85% 0%, rgb(var(--acc-glow) / 0.26), transparent 60%), linear-gradient(160deg, #1b2030, var(--studio)); }
+.cap-card--studio .cap-card__label { position: absolute; top: 24px; left: 26px; color: rgb(255 255 255 / 0.6); }
+.cap-card--studio .mk { position: absolute; right: -6%; top: 14%; width: 62%; opacity: 0.12; }
+.cap-card--studio strong { position: relative; font-size: clamp(32px, 3vw, 54px); font-weight: 220; line-height: 0.98; letter-spacing: -0.035em; }
+.cap-card--studio span { position: relative; max-width: 400px; color: rgb(244 242 238 / 0.8); font-size: clamp(15px, 1.02vw, 17px); line-height: 1.45; }
+.cap-card--studio em { position: relative; display: inline-flex; align-items: center; gap: 8px; font-style: normal; font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+.cap-card--studio em svg { width: 16px; height: 16px; transition: transform .7s var(--e-out); }
+.cap-card--studio:hover em svg { transform: translate(3px, -3px); }
+
+/* ================= HIS WORK, UP CLOSE: the studio band rises over the services; his photos drift in depth ================= */
+.workband { position: relative; z-index: 80; padding: clamp(70px, 7vw, 120px) 0 clamp(70px, 7vw, 120px); border-radius: 32px; background: radial-gradient(50% 60% at 15% 0%, rgb(var(--acc-glow) / 0.14), transparent 70%), linear-gradient(180deg, #11141c, var(--studio)); color: #f4f2ee; overflow: hidden; }
+.workband h2 { margin: 0; font-size: clamp(36px, 4vw, 72px); font-weight: 220; line-height: 1.02; letter-spacing: -0.035em; }
+.workband__head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(32px, 4vw, 60px); }
+.workband__head a { font-size: 15px; font-weight: 600; white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; }
+.wgrid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: clamp(14px, 1.6vw, 26px); align-items: start; }
+.wgrid figure { margin: 0; }
+.wgrid .depth__f { aspect-ratio: 4 / 5; }
+.wgrid figure:nth-child(2) { margin-top: 8vh; } .wgrid figure:nth-child(3) { margin-top: 3vh; }
+.wgrid figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: rgb(244 242 238 / 0.62); }
+.wgrid figcaption b { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 520; color: #f4f2ee; }
+
+/* ================= LOGO LOCK (MVN, motion unchanged): ice from the left, flame from the right, Paula's words lock between ================= */
+.adam { position: relative; z-index: 5; height: 2800px; background: var(--night); }
+.adam .stick { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; z-index: 1; }
+.sbg { position: absolute; inset: 0; background: radial-gradient(50% 50% at 50% 50%, #151a26, var(--night) 70%); }
+.warm { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: #efe1ca; transform: translateY(100%); will-change: transform; }
+.warm i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--flame); }
+.say { position: absolute; left: 50%; top: 50%; z-index: 2; width: 78%; max-width: 1100px; transform: translate(-50%, -50%) scale(0); opacity: 0; mix-blend-mode: difference; color: #fafafa; text-align: center; will-change: transform; }
+.say blockquote { margin: 0; font-size: clamp(28px, 3.7vw, 60px); font-weight: 300; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.say .oq { margin-left: -0.42em; } .say .cq { margin-right: -0.42em; }
+.say p { margin: 24px 0 0; font-size: 16px; font-weight: 500; opacity: 0; }
+.mkl { position: absolute; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.mkl.ice { bottom: calc(50% + var(--g, 150px)); }
+.mkl.fl { top: calc(50% + var(--g, 150px)); }
+.mkl img { height: auto; will-change: transform; }
+.mkl.ice img { width: min(520px, 40vw); transform: translateX(-1600px); }
+.mkl.fl img { width: min(436px, 33.6vw); transform: translateX(1600px); }
+
+/* ================= REVIEWS, WHERE HE WORKS, QUESTIONS: the warm end of the page ================= */
+.close { position: relative; z-index: 5; background: linear-gradient(180deg, #efe1ca 0%, rgb(239 225 202 / 0) 40%); }
+.close .wm { right: -12vw; top: 30%; }
+.blk { position: relative; padding: clamp(90px, 9vw, 150px) 0 0; }
+.blk:last-child { padding-bottom: clamp(90px, 9vw, 150px); }
+.g2 { display: grid; grid-template-columns: minmax(200px, 0.7fr) minmax(0, 2fr); column-gap: clamp(40px, 7vw, 150px); }
+.g2 > .kick { padding-top: 8px; }
+.g2 h2 { margin: 0; font-size: clamp(32px, 3vw, 56px); font-weight: 240; line-height: 1.06; letter-spacing: -0.03em; }
+.gbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-bottom: clamp(30px, 3vw, 52px); }
+.gbar .g { font-size: 22px; font-weight: 560; letter-spacing: -0.02em; }
+.gbar a { margin-left: auto; font-size: 15px; font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.feat blockquote { margin: 0; font-size: clamp(30px, 3.4vw, 60px); font-weight: 250; line-height: 1.14; letter-spacing: -0.03em; hanging-punctuation: first last; }
+.sq { opacity: 0.14; }
+.feat figcaption { margin-top: 26px; font-size: 16px; font-weight: 560; }
+.feat figcaption span { display: block; margin-top: 4px; color: var(--mute); font-size: 13px; font-weight: 450; }
+.g2 > div > p { margin: 18px 0 0; color: var(--body); font-size: clamp(17px, 1.2vw, 21px); line-height: 1.45; }
+.g2 > div > p a { color: var(--ink); font-weight: 560; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; white-space: nowrap; }
+.map { position: relative; margin-top: clamp(30px, 3vw, 52px); aspect-ratio: 16 / 7; border-radius: 16px; overflow: hidden; background: radial-gradient(40% 60% at 44% 50%, #26304a, #10131b 70%); }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.map__pin { position: absolute; left: 44%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 0 8px rgb(247 112 31 / 0.18), 0 0 0 26px rgb(247 112 31 / 0.06); }
+.map__ring { position: absolute; left: 44%; top: 50%; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 50%; transform: translate(-50%, -50%); }
+.map__lb { position: absolute; left: calc(44% + 30px); top: 50%; transform: translateY(-50%); color: #f4f2ee; }
+.map__lb b { display: block; font-size: clamp(22px, 2vw, 34px); font-weight: 260; letter-spacing: -0.02em; }
+.map__lb span { display: block; margin-top: 4px; font-size: 11px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(244 242 238 / 0.6); font-variant-numeric: tabular-nums; }
+.map .grain { opacity: 0.35; }
+.map.is-real { aspect-ratio: 16 / 9; background: #0b0d12; }
+.map.is-real img { transform-origin: 50% 50%; }
+.map__lb--real { left: calc(50% + 34px); top: 50.5%; }
+.map__lb--real b { font-size: clamp(16px, 1.4vw, 22px); text-shadow: 0 1px 12px rgb(0 0 0 / 0.7); }
+.faq { position: relative; margin: 0; }
+.faq > i, .faq__i > i { position: absolute; left: 0; right: 0; height: 1px; background: rgb(18 21 27 / 0.14); transform-origin: left; }
+.faq > i { top: 0; } .faq__i > i { bottom: 0; }
+.faq__i { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(14px, 3vw, 56px); padding: clamp(22px, 2vw, 32px) 0; }
+.faq dt { font-size: clamp(19px, 1.35vw, 24px); font-weight: 320; line-height: 1.25; letter-spacing: -0.012em; }
+.faq dd { margin: 0; color: var(--body); font-size: clamp(16px, 1.05vw, 18px); line-height: 1.6; }
+.faq dd small { display: block; margin-top: 6px; font-size: 12px; color: var(--mute); }
+.faq dd a { color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1080px) {
+  .capabilities__grid { grid-template-columns: 1fr; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .svc { min-height: 560px; }
+}
+@media (max-width: 900px) {
+  .hx { top: 0; width: auto; right: var(--pad); transform: none; padding-top: 84px; }
+  .hx__k { margin-bottom: 14px; font-size: 10.5px; letter-spacing: 0.14em; }
+  .h1 .ln { font-size: 19vw; white-space: normal; }
+  .h1 .ln.dim { font-size: 8.4vw; margin-top: 0.1em; white-space: nowrap; }
+  .hx__sub { margin-top: 14px; font-size: 15.5px; line-height: 1.42; }
+  .hx__act { margin-top: 16px; gap: 8px; flex-wrap: nowrap; }
+  .hx__act .cta { min-height: 50px; padding: 0 14px; font-size: 15px; }
+  .hx__act .cta--call { flex: 0 0 auto; } .hx__act .cta--book { flex: 1 1 auto; }
+  .hx__act .cta .l { display: none; } .hx__act .cta .s { display: inline; }
+  .hx__rate { margin-top: 12px; font-size: 14px; }
+  .rbar { left: 10px; right: 10px; bottom: 12px; transform: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  .rbar button { flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 0 4px; font-size: 12.5px; }
+  .kc { left: 20px; right: 20px; top: auto; bottom: 92px; }
+  .kc p { font-size: clamp(30px, 8.6vw, 40px); }
+  .reel { top: 70px; right: 16px; }
+  .spot__lb strong { font-size: 18px; }
+  .sheet { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: min(78vh, 720px); transform: translateY(calc(100% + 30px)); }
+  .needs__head { grid-template-columns: 1fr; gap: 16px; }
+  .picker { grid-template-columns: 1fr; }
+  .npanel { padding: 8px 0 26px; }
+  .npanel .depth__f { aspect-ratio: 16 / 11; }
+  .ntab { min-height: 64px; grid-template-columns: 34px minmax(0, 1fr) 20px; }
+  .ntab strong { font-size: 18px; }
+  .wrow { grid-template-columns: 36px minmax(0, 1fr); gap: 8px 12px; }
+  .wrow .pf { grid-column: 2; }
+  .g2 { display: block; }
+  .g2 > .kick { margin-bottom: 16px; }
+  .faq__i { grid-template-columns: 1fr; gap: 8px; }
+  .map { aspect-ratio: 4 / 3; }
+  .map.is-real { aspect-ratio: 4 / 5; } .map.is-real img { object-position: 50% 50%; } .map__lb--real { left: calc(50% + 28px); }
+  .map__pin, .map__ring { left: 26%; } .map__lb { left: calc(26% + 26px); }
+  .workband__head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .wgrid { grid-template-columns: 1fr 1fr; }
+  .wgrid figure:first-child { grid-column: 1 / -1; }
+  .wgrid figure:first-child .depth__f { aspect-ratio: 16 / 11; }
+  .wgrid figure:nth-child(2), .wgrid figure:nth-child(3) { margin-top: 0; }
+  .wgrid figcaption { font-size: 13px; } .wgrid figcaption b { font-size: 14.5px; }
+  .wgrid figure:not(:first-child) figcaption span { display: none; }
+}
+@media (max-width: 809.98px) {
+  .prow { height: 338px; }
+  .pc { padding: 18px 20px; --to: var(--tom); }
+  .pc h3 { font-size: 18px; }
+  .pain-spacer, .pain-tail { height: 422px; }
+  .ph__h { max-width: 345px; font-size: 36px; }
+  .ph.cl .ph__h { font-size: 44px; }
+  .feat blockquote { font-size: 29px; line-height: 1.18; }
+}
+@media (max-width: 760px) {
+  .svc { grid-template-columns: 1fr; grid-template-rows: 172px auto; min-height: 0; }
+  .svc__body { gap: 12px; padding: 18px 18px 14px; }
+  .svc__row { min-height: 38px; }
+  .svc__now { font-size: 15px; } .svc__now b { font-size: 27px; margin-bottom: 6px; }
+  .capabilities__stack { gap: 12px; }
+  .cap-card--studio { padding: 16px; min-height: 200px; }
+  .cap-card--studio .cap-card__label { top: 16px; left: 16px; font-size: 9.5px; }
+  .cap-card--studio strong { font-size: 27px; } .cap-card--studio span { font-size: 13.5px; } .cap-card--studio em { font-size: 11px; }
+  .workband { border-radius: 24px; }
+  .adam { height: 2300px; }
+  .say { width: 86%; } .say p { font-size: 14px; margin-top: 16px; }
+  .mkl.ice img { width: 76vw; } .mkl.fl img { width: 64vw; }
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- ============ THE HOUSE, OPENED UP: hero + cut-away model (one pinned stage) ============ -->
+  <section class="cut" id="top" aria-labelledby="hero-title">
+    <div class="stage" id="stage">
+      <div class="stage__spot" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+      <div class="win-sh" id="winSh" aria-hidden="true"></div>
+      <div class="film" id="film" role="img" aria-label="A 3D cut-away model of a house that turns as you scroll, with its basement, bedroom, outdoor unit and thermostat marked">
+        <canvas id="cH" aria-hidden="true"></canvas><canvas id="cC" aria-hidden="true"></canvas>
+        <div class="film__vig" aria-hidden="true"></div><div class="film__grade" id="grade" aria-hidden="true"></div>
+      </div>
+      <div class="win-tag" id="winTag" aria-hidden="true"><span>The house, opened up</span><span>Scroll to turn it</span></div>
+      <div class="hx" id="hx">
+        <p class="hx__k fd" style="--d:.35s">Heating &amp; cooling · New Britain, Connecticut</p>
+        <h1 class="h1" id="hero-title">
+          <span class="s-heat"><span class="ln"><span class="mi" style="--i:0">Warm all winter.</span></span><span class="ln dim"><span class="mi" style="--i:1">Cool all summer.</span></span></span>
+          <span class="s-cool"><span class="ln"><span class="mi" style="--i:0">Cool all summer.</span></span><span class="ln dim"><span class="mi" style="--i:1">Warm all winter.</span></span></span>
+        </h1>
+        <p class="hx__sub fd" style="--d:.55s"><span class="s-heat">No heat, a leaking boiler, a room that never warms up: you call the owner, Aneudy Tavarez, and he takes it from there.</span><span class="s-cool">An AC that quit, a room that won't cool, a system on its way out: you call the owner, Aneudy Tavarez, and he takes it from there.</span></p>
+        <div class="hx__act fd" style="--d:.65s" data-hero-cta>
+          <a class="cta cta--call" href="tel:+14752284977" aria-label="Call (475) 228-4977"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+          <a class="cta cta--book" data-book href="book/"><span class="s-heat">Book a heating visit</span><span class="s-cool">Book a cooling visit</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <p class="hx__rate fd" style="--d:.75s"><span class="stars" aria-hidden="true">★★★★★</span><span><b id="rate">5.0</b> on Google from 7 reviews</span></p>
+      </div>
+
+      <div class="hs" id="hs"></div>
+      <div class="kc" id="c1"><p class="s-heat"><span class="ml"><span class="mi">The house is cold</span></span><span class="ml"><span class="mi" style="--i:1">this morning.</span></span></p><p class="s-cool"><span class="ml"><span class="mi">The upstairs</span></span><span class="ml"><span class="mi" style="--i:1">won't cool down.</span></span></p></div>
+      <div class="kc" id="c2"><p><span class="ml"><span class="mi">Turn the house.</span></span><span class="ml"><span class="mi" style="--i:1">Tap the room that's wrong.</span></span></p></div>
+      <div class="kc" id="c3"><p><span class="ml"><span class="mi">Each room opens</span></span><span class="ml"><span class="mi" style="--i:1">his work there.</span></span></p></div>
+      <div class="rbar" id="rbar" role="group" aria-label="Rooms in the house">
+        <button type="button" data-room="outside"><span>01</span>Outside</button>
+        <button type="button" data-room="basement"><span>02</span>Basement</button>
+        <button type="button" data-room="bedroom"><span>03</span>Bedroom</button>
+        <button type="button" data-room="thermostat"><span>04</span>Thermostat</button>
+      </div>
+      <div class="reel" id="reel" aria-hidden="true">00 · 000/000</div>
+    </div>
+  </section>
+
+  <div class="sheetbox"><aside class="sheet" id="sheet" aria-labelledby="sheetT" aria-hidden="true">
+    <div class="sheet__scroll" id="sheetBody"></div>
+  </aside></div>
+
+  <!-- ============ WHAT'S GOING ON AT HOME? (the season's needs, in customers' words; ../research/seasonal-intent.md §2) ============ -->
+  <section class="needs on-paper" id="needs" aria-labelledby="needs-title">
+    <img class="wm" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168" aria-hidden="true">
+    <div class="wrap">
+      <div class="needs__head">
+        <h2 id="needs-title" data-lines>What's going on at home?</h2>
+        <p data-rise>Pick the one that sounds like your house. You'll see what Aneudy does about it, his own work, and a visit ready to book.</p>
+      </div>
+      <div class="picker" id="picker">
+        <ul class="nlist s-heat" role="tablist" aria-orientation="vertical" aria-label="Heating problems" data-list="heat"></ul>
+        <ul class="nlist s-cool" role="tablist" aria-orientation="vertical" aria-label="Cooling problems" data-list="cool"></ul>
+        <div class="npanel" id="npanel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAIN STAGE (Shinta) ============ -->
+  <section class="pain" id="pain" aria-label="Why people call">
+    <div class="pstage" id="pstage">
+      <div class="player pl-dark" id="plDark"></div>
+      <div class="ph-wrap" id="phWrap">
+        <div class="ph lt" id="phLt"><h2 class="ph__h" data-pline>It usually starts with a house that doesn't feel right.</h2></div>
+        <div class="ph dk" id="phDk" aria-hidden="true"><p class="ph__h" data-pline>It usually starts with a house that doesn't feel right.</p></div>
+      </div>
+    </div>
+    <div class="pstage cool" id="pcool">
+      <div class="player pl-cool" id="plCool"></div>
+      <div class="ph cl" id="phCl"><p class="ph__h" id="phClT"><span>Then you call Aneudy.</span></p></div>
+    </div>
+    <div class="pain-scroll" id="painScroll">
+      <div class="prow"><div class="pc" style="--tod:300px;--tom:100px" data-d="left:32px;width:384px;top:73px" data-m="left:10px;width:250px;top:31px"><h3>Two companies haven't called back.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:870px;width:321px;top:102px" data-m="left:calc(100% - 250px);width:250px;top:71px"><h3>And it's the weekend.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-300px;--tom:-300px" data-d="left:470px;width:330px;top:102px" data-m="left:23px;width:250px;top:87px"><h3>Nobody gives you a straight answer.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:150px;--tom:-200px" data-d="left:138px;width:300px;top:102px" data-m="left:calc(100% - 250px);width:236px;top:91px"><h3>You just want it done right.</h3></div></div>
+      <div class="pain-spacer"></div>
+    </div>
+    <div class="pain-tail"></div>
+  </section>
+
+  <!-- ============ WHY PEOPLE CHOOSE HIM (all true, all attributed: ledger rows 6, 7, 17 and the Google reviews) ============ -->
+  <section class="why" id="why" aria-labelledby="why-title">
+    <img class="wm" src="../img/mark-flame.png" alt="" width="442" height="132" aria-hidden="true">
+    <div class="wrap">
+      <h2 id="why-title" data-lines>Why people choose him.</h2>
+      <div class="wrows"><i data-draw></i>
+        <div class="wrow" data-rise><span class="n">01</span><h3>You deal with the owner.</h3><div class="pf"><p>Aneudy Tavarez founded the company, and his is the name in six of its seven Google reviews.</p></div><i data-draw></i></div>
+        <div class="wrow" data-rise><span class="n">02</span><h3>Fast, with a clear quote.</h3><div class="pf"><p>“He came that day and had a quote to me within 24 business hours.”</p><cite>Nora Peck <span>· Google</span></cite></div><i data-draw></i></div>
+        <div class="wrow" data-rise><span class="n">03</span><h3>He stands behind his work.</h3><div class="pf"><p>“He also promised to stand behind his work.”</p><cite>I M <span>· Google Local Guide</span></cite></div><i data-draw></i></div>
+        <div class="wrow" data-rise><span class="n">04</span><h3>Careful with the details.</h3><div class="pf"><p>“Excellent and very professional work, they are very detail-oriented in everything they do”</p><cite>Oscar Quispe <span>· Google, translated from Spanish</span></cite></div><i data-draw></i></div>
+        <div class="wrow" data-rise><span class="n">05</span><h3>Brands in his recent installs.</h3><div class="pf"><div class="brands"><span>Bryant</span><span>Navien</span><span>Mitsubishi</span><span>Samsung</span><span>Bosch</span></div><small>As seen in his own job photos.</small></div><i data-draw></i></div>
+        <div class="wrow" data-rise><span class="n">06</span><h3>Open Saturdays.</h3><div class="pf"><p>Monday to Friday 7 a.m. to 6 p.m., Saturday 7 a.m. to 2 p.m.</p></div><i data-draw></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES SCROLLER (AeroCore) + HIS WORK band rising over it ============ -->
+  <div class="capwrap" id="capwrap">
+    <section class="capabilities on-paper" id="services" aria-labelledby="services-title">
+      <div class="capabilities__header"><h2 id="services-title" data-lines>Everything that keeps your home comfortable.</h2></div>
+      <div class="capabilities__grid">
+        <article class="cap-card svc" id="svc" data-lift="0">
+          <div class="svc__media" id="svcMedia"></div>
+          <div class="svc__body">
+            <p class="svc__now" id="svcNow" aria-live="polite"></p>
+            <ul class="svc__list" id="svcList"></ul>
+          </div>
+        </article>
+        <div class="capabilities__stack">
+          <a class="cap-card cap-card--studio" href="sms:+14752284977" data-lift="1">
+            <span class="cap-card__label">Text</span><img class="mk" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168" aria-hidden="true">
+            <strong>Rather text?</strong><span>Send a photo of your system and what it's doing.</span><em>Text (475) 228-4977 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8z"/></svg></em>
+          </a>
+          <a class="cap-card cap-card--studio" href="work/" data-lift="2">
+            <span class="cap-card__label">Gallery</span><img class="mk" src="../img/mark-flame.png" alt="" width="442" height="132" aria-hidden="true">
+            <strong>Every job, by kind.</strong><span>Boilers, furnaces, condensers, heat pumps and mini splits, each with a note on the craft.</span><em>See his work <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8z"/></svg></em>
+          </a>
+        </div>
+      </div>
+    </section>
+    <div class="caphold" aria-hidden="true"></div>
+    <section class="workband" id="workband" data-dark aria-labelledby="work-title">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="workband__head"><h2 id="work-title" data-lines>His work, up close.</h2><a href="work/">See every job, sorted by kind</a></div>
+        <div class="wgrid" id="wgrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ LOGO LOCK + PAULA (MVN) ============ -->
+  <section class="adam" id="paula" aria-label="What a customer said">
+    <div class="stick" id="stick">
+      <div class="sbg" aria-hidden="true"></div>
+      <div class="warm" id="warm" aria-hidden="true"><i></i></div>
+      <div class="mkl ice" aria-hidden="true"><img id="ice" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"></div>
+      <div class="say" id="say"><blockquote><span class="oq">“</span>Aneudy Tavarez answered his phone on a Saturday and came the next day on a Sunday morning.<span class="cq">”</span></blockquote><p id="sayby">Paula Pressman, Google review</p></div>
+      <div class="mkl fl" aria-hidden="true"><img id="flm" src="../img/mark-flame.png" alt="" width="442" height="132"></div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS, WHERE HE WORKS, QUESTIONS ============ -->
+  <section class="close" aria-label="Reviews, where he works and questions">
+    <img class="wm" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168" aria-hidden="true">
+    <div class="wrap">
+      <div class="blk g2" id="reviews">
+        <p class="kick" data-rise>Reviews</p>
+        <div>
+          <div class="gbar" data-rise><span class="g">Google</span><span class="stars" aria-label="Five stars">★★★★★</span><span>Every review five stars</span><a href="https://www.google.com/maps/place/Climate+Home+Solutions+LLC/" target="_blank" rel="noopener">Read them on Google</a></div>
+          <figure class="feat s-heat" data-feat="heat"><blockquote class="fq"></blockquote><figcaption></figcaption></figure>
+          <figure class="feat s-cool" data-feat="cool"><blockquote class="fq"></blockquote><figcaption></figcaption></figure>
+        </div>
+      </div>
+      <div class="blk g2" id="area">
+        <p class="kick" data-rise>Where he works</p>
+        <div>
+          <h2 data-lines>Based in New Britain, Connecticut.</h2>
+          <p data-rise>Not sure we cover your town? <a href="tel:+14752284977">Call</a> or <a href="sms:+14752284977">text</a>.</p>
+          <!-- the Google Flow satellite map (../img/r5-map-d.webp / -m.webp) replaces this frame automatically once it lands -->
+          <div class="map" id="map" role="img" aria-label="New Britain, Connecticut, on a map" data-uncover>
+            <div class="grain" aria-hidden="true"></div>
+            <i class="map__ring" style="width:180px;height:180px" aria-hidden="true"></i><i class="map__ring" style="width:380px;height:380px" aria-hidden="true"></i>
+            <i class="map__pin" aria-hidden="true"></i><span class="map__lb" aria-hidden="true"><b>New Britain</b><span>41.66° N · 72.78° W</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="blk g2" id="faq">
+        <p class="kick" data-rise>Questions</p>
+        <dl class="faq"><i data-draw></i>
+          <div class="faq__i" data-rise><dt>How do I get a quote?</dt><dd>Call, text or <a href="book/" data-book data-need="New system estimate">book a visit</a> and say what's going on. For a new system, Aneudy looks at the house first.</dd><i data-draw></i></div>
+          <div class="faq__i" data-rise><dt>Can I text instead of calling?</dt><dd>Yes. Send your name, your town and a photo of the system if you can.</dd><i data-draw></i></div>
+          <div class="faq__i" data-rise><dt>Do you work on oil heat?</dt><dd>Yes: oil furnaces as well as gas, and boilers too.</dd><i data-draw></i></div>
+          <div class="faq__i" data-rise><dt>There's frost on my heat pump. Is it broken?</dt><dd>Usually not. A short defrost clears winter frost; call if it keeps defrosting or ice covers the unit.<small>Source: Trane, heat pump defrost cycle</small></dd><i data-draw></i></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-footer></div>
+
+<script src="site.js"></script>
+<script>
+(() => {
+const { $, $$, clamp, eo, esc, E_OUT } = K;
+const CFG = window.CUTAWAY, D = window.CHS;
+const lerp = (a, b, t) => a + (b - a) * t;
+const io3 = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const sm = (a, b, v) => clamp((v - a) / (b - a));
+const phoneMQ = matchMedia('(max-width: 900px)'), painMQ = matchMedia('(max-width: 809.98px)');
+const WR = new WeakMap();
+const set = (el, p, v) => { let k = WR.get(el); if (!k) WR.set(el, k = {}); if (k[p] === v) return; k[p] = v; el.style[p] = v; };
+let dirty = true, queued = false;
+const kick = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+const callA = `<a class="cta cta--call" href="${D.TEL}">${K.phoneSvg}Call</a>`;
+const textA = `<a class="cta cta--text" href="${D.SMS}">Text</a>`;
+const bookLabel = s => s === 'heat' ? 'Book a heating visit' : 'Book a cooling visit';
+const photo = (j, cls = '') => `<div class="depth ${cls}"><i class="depth__sh"></i><div class="depth__f"><img src="${j.url}"${j.srcset ? ` srcset="${j.srcset}" sizes="(max-width: 900px) 50vw, 46vw"` : ''} alt="${esc(j.h3.replace(/\.$/, ''))}, a job by Climate Home Solutions" width="${j.w}" height="${j.h}" style="object-position:${j.pos}" decoding="async"></div></div>`;
+const quote = (rid, extra = '') => { const [who, t] = D.R[rid]; return `<figure class="q"><blockquote>“${esc(t)}”</blockquote><figcaption>${esc(who)} <span>· Google${extra}</span></figcaption></figure>`; };
+
+/* =====================================================================================================================
+   FILMS: frame sequences on canvas, read from ../img/films-r5.json at runtime (n, folders, pattern, webpPattern, hd).
+   The scroll is the playhead; camera moves snap to the nearest frame. Only the season in view loads fully (coarse to fine),
+   then its HD twins; the other season loads coarse once the visitor is in the chapter, so a switch mid-orbit is instant.
+   ===================================================================================================================== */
+const stage = $('#stage'), filmEl = $('#film');
+let portrait = innerHeight > innerWidth, MAN = null, WEBP = false, SW = 1, SH = 1;
+const films = {};
+let imgId = 0;
+function Film(key, canvas) {
+  const m = MAN[key];
+  const f = { key, canvas, ctx: canvas.getContext('2d'), N: m.n, frames: new Array(m.n), loaded: 0, level: 0, tok: 0, frame: -1, last: '', hd: 0, prov: !!m.provisional };
+  const name = (pat, i) => pat.replace(/%0(\d)d/, (_, n) => String(i).padStart(+n, '0'));
+  f.src = i => '../img/' + (portrait ? m.m : m.d) + '/' + name(WEBP && m.webpPattern ? m.webpPattern : m.pattern, i);
+  f.hdSrc = i => m.hd ? '../img/' + (portrait ? m.hd.m : m.hd.d) + '/' + name(m.hd.pattern || m.pattern.replace(/\.jpe?g$/i, '.webp'), i) : null;
+  f.stride = () => portrait ? ((CFG.phoneStride || {})[key] || 1) : 1;
+  f.load = (i, tok, hd) => new Promise(res => {
+    if (tok !== f.tok || (!hd && f.frames[i])) return res();
+    const im = new Image(); im.decoding = 'async'; im.src = hd ? f.hdSrc(i) : f.src(i);
+    im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (tok === f.tok) { if (!f.frames[i]) f.loaded++; else if (hd) f.hd++; im._id = ++imgId; f.frames[i] = im; dirty = true; kick(); } res(); });
+    im.onerror = res; });
+  const run = async (q, tok, hd) => { for (let k = 0; k < q.length; k += 6) { if (tok !== f.tok) return; await Promise.all(q.slice(k, k + 6).map(i => f.load(i, tok, hd))); } };
+  const order = steps => { const k = f.stride(), q = []; for (const st of steps) for (let i = 0; i < f.N; i += st * k) if (!q.includes(i)) q.push(i); if (!q.includes(f.N - 1)) q.push(f.N - 1); return q; };
+  f.want = async lv => { if (lv <= f.level) return; const from = f.level; f.level = lv; const tok = f.tok;
+    if (from < 1) { await f.load(0, tok); await run(order([CFG.firstStep || 4]), tok); }
+    if (lv >= 2 && tok === f.tok) { await run(order([4, 2, 1]), tok); f.based = true; if (f.hdWanted) f.hdGo(); } };
+  f.hdGo = async () => { f.hdWanted = true; if (!f.based || f.hdRun || !m.hd || !WEBP || (portrait && !CFG.phoneHD)) return; f.hdRun = true; await run(order([1]), f.tok, true); };
+  f.reset = () => { f.tok++; const lv = f.level; f.level = 0; f.based = false; f.hdRun = false; f.frames = new Array(f.N); f.loaded = 0; f.hd = 0; f.last = ''; if (lv) f.want(lv); };
+  f.near = i => { if (f.frames[i]) return f.frames[i]; for (let d = 1; d < f.N; d++) { if (f.frames[i - d]) return f.frames[i - d]; if (f.frames[i + d]) return f.frames[i + d]; } return null; };
+  f.draw = fp => { const i = Math.round(clamp(fp) * (f.N - 1)); f.frame = i; const a = f.near(i); if (!a) return false;
+    const k = a._id + ':' + f.canvas.width + 'x' + f.canvas.height; if (k === f.last) return false; f.last = k;
+    const c = f.canvas, s = Math.max(c.width / a.naturalWidth, c.height / a.naturalHeight), w = a.naturalWidth * s, h = a.naturalHeight * s;
+    f.ctx.drawImage(a, (c.width - w) / 2, (c.height - h) / 2, w, h); return true; };
+  f.aspect = () => { const im = f.near(Math.max(0, f.frame)); return im ? im.naturalWidth / im.naturalHeight : (portrait ? 9 / 16 : 16 / 9); };
+  return f;
+}
+function sizeFilms() {
+  SW = stage.clientWidth; SH = stage.clientHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 3, 2560 / Math.max(SW, SH, 1)), cw = Math.round(SW * dpr), ch = Math.round(SH * dpr);
+  for (const c of $$('#film canvas')) if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+  Object.values(films).forEach(f => f.last = '');
+  const now = innerHeight > innerWidth; if (now !== portrait) { portrait = now; Object.values(films).forEach(f => f.reset()); }
+  dirty = true;
+}
+const webpOK = new Promise(res => { const im = new Image(); im.onload = () => res(im.width > 0); im.onerror = () => res(false); im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; });
+const cv = { heat: $('#cH'), cool: $('#cC') };
+const activeFilm = () => films[K.season()];
+/* season swap inside the chapter: the incoming film is drawn at the same progress, then dissolves over the outgoing one while it settles
+   from 1.025 (the two generations sit a few pixels apart, so the change reads as a dissolve under the wash, never as a jump) */
+let shown = null;
+function xfade(f) {
+  const s = K.season(); if (shown === s || !f.frames[Math.max(0, f.frame)] && !f.near(Math.max(0, f.frame))) return;
+  const inc = cv[s], out = cv[s === 'heat' ? 'cool' : 'heat']; shown = s;
+  inc.classList.add('on'); inc.animate([{ transform: 'scale(1.025)' }, { transform: 'scale(1)' }], { duration: 1300, easing: 'cubic-bezier(.16,1,.3,1)' });
+  setTimeout(() => { if (shown === s) out.classList.remove('on'); }, 260);
+}
+Promise.all([fetch('../img/films-r5.json', { cache: 'no-cache' }).then(r => r.json()), webpOK]).then(([j, w]) => {
+  MAN = j; WEBP = w;
+  films.heat = Film(CFG.films.heat, cv.heat); films.cool = Film(CFG.films.cool, cv.cool);
+  probe.films = films; sizeFilms();
+  const a = activeFilm(); a.want(1);   /* the rest waits for the first scroll (stageUpdate) */
+  dirty = true; kick();
+}).catch(e => { probe.err = 'manifest: ' + e.message; });
+
+/* =====================================================================================================================
+   HERO GEOMETRY: the lit model window beside the words (below them on phones); measured, never guessed
+   ===================================================================================================================== */
+const hx = $('#hx'), winSh = $('#winSh'), winTag = $('#winTag'), cut = $('#top');
+const WIN = { x: 0, y: 0, w: 1, h: 1 };
+function fitTitle() {
+  const lns = $$('.h1 .ln', hx).filter(l => l.offsetParent);
+  hx.style.removeProperty('--F'); if (phoneMQ.matches) return;
+  const F = parseFloat(getComputedStyle(lns[0]).fontSize), avail = hx.clientWidth;
+  let need = 0; lns.forEach(l => { const mi = l.firstElementChild; need = Math.max(need, mi.scrollWidth); });
+  if (need > avail * 0.98) hx.style.setProperty('--F', (F * avail * 0.97 / need).toFixed(1) + 'px');
+}
+function placeHero() {
+  fitTitle();
+  const W = innerWidth, H = stage.clientHeight || innerHeight, pad = parseFloat(getComputedStyle(hx).left) || 24;
+  if (!phoneMQ.matches) {
+    const top = 96, bot = 34; Object.assign(WIN, { x: W * 0.5, y: top, w: W - W * 0.5 - pad, h: H - top - bot });
+  } else {
+    const b = hx.offsetTop + hx.offsetHeight + 18; Object.assign(WIN, { x: 12, y: b, w: W - 24, h: Math.max(170, H - b - 14) });
+  }
+  Object.assign(winSh.style, { left: WIN.x + 'px', top: WIN.y + 'px', width: WIN.w + 'px', height: WIN.h + 'px' });
+  Object.assign(winTag.style, { left: (WIN.x + 18) + 'px', width: (WIN.w - 36) + 'px', top: (WIN.y + WIN.h - 34) + 'px' });
+  WR.delete(filmEl);
+}
+const rate = $('#rate');
+let heroGo = false;
+function goHero() {
+  if (heroGo) return; heroGo = true; cut.classList.add('go');
+  const t0 = performance.now() + 450; rate.textContent = '0.0';
+  const f = t => { const p = clamp((t - t0) / 1100); rate.textContent = (5 * eo(p)).toFixed(1); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  /* Chrome can drop class-triggered entrances on a fresh load: check that they started, and replay if not */
+  setTimeout(() => { const mi = $('.h1 .ln:not([hidden]) .mi', cut) || $('.h1 .mi'); const vis = [...$$('.h1 .mi')].find(m => m.offsetParent); if (vis && !vis.getAnimations().length && getComputedStyle(vis).transform !== 'none') { cut.classList.remove('go'); void cut.offsetWidth; cut.classList.add('go'); } }, 180);
+}
+
+/* =====================================================================================================================
+   HOTSPOTS + ROOM SHEET
+   ===================================================================================================================== */
+const hs = $('#hs'), rbar = $('#rbar'), rbtn = $$('#rbar button');
+const ROOMS = Object.keys(CFG.rooms).map(id => {
+  const el = document.createElement('div'); el.className = 'spot'; el.dataset.room = id;
+  el.innerHTML = `<i class="spot__ln"></i><button class="spot__dot" type="button" tabindex="-1" aria-hidden="true"></button><button class="spot__lb" type="button"><small></small><strong></strong><em>Open <i>→</i></em></button>`;
+  hs.appendChild(el);
+  return { id, el, cfg: CFG.rooms[id], dot: $('.spot__dot', el), ln: $('.spot__ln', el), lb: $('.spot__lb', el), lw: 0, lh: 0 };
+});
+function labelRooms() { const s = K.season(); ROOMS.forEach(r => { const d = D.ROOMS[r.id]; $('small', r.lb).textContent = d.room; $('strong', r.lb).textContent = d.t[s]; r.lb.setAttribute('aria-label', `${d.room}: ${d.t[s]}. Open`); }); }
+function measureRooms() { const lw = phoneMQ.matches ? Math.min(200, innerWidth - 120) : 260; ROOMS.forEach(r => { r.lb.style.setProperty('--lw', lw + 'px'); r.lw = lw; r.lh = r.lb.offsetHeight; [r.el, r.dot, r.ln, r.lb].forEach(e => WR.delete(e)); }); }
+function at(pts, p) { if (p <= pts[0][0]) return [pts[0][1], pts[0][2]]; for (let i = 1; i < pts.length; i++) if (p <= pts[i][0]) { const [p0, u0, v0] = pts[i - 1], [p1, u1, v1] = pts[i], t = (p - p0) / Math.max(1e-6, p1 - p0); return [lerp(u0, u1, t), lerp(v0, v1, t)]; } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+let hereRoom = '';
+function placeRooms(fp, on) {
+  const key = portrait ? 'm' : 'd', f = activeFilm(), ia = f ? f.aspect() : 16 / 9, W = SW, H = SH, ph = phoneMQ.matches, F = CFG.fade || 0.03;
+  const DW = Math.max(W, H * ia), DH = Math.max(H, W / ia); let here = '';
+  for (const r of ROOMS) {
+    const sk = r.cfg[K.season()] || r.cfg.heat, pts = sk && sk[key], rg = CFG.range[key][r.id];
+    if (!pts || !rg) { set(r.el, 'visibility', 'hidden'); set(r.el, 'opacity', '0'); continue; }
+    const a = rg[0], b = rg[1];
+    const vis = on ? Math.min(sm(a, a + F, fp), 1 - sm(b - F, b, fp)) : 0;
+    if (vis > 0.5) here = r.id;
+    if (vis <= 0.001) { set(r.el, 'visibility', 'hidden'); set(r.el, 'opacity', '0'); continue; }
+    const [u, v] = at(pts, fp), x = W / 2 + (u - 0.5) * DW, y = H / 2 + (v - 0.5) * DH;
+    const gap = ph ? 30 : 80, rise = ph ? 50 : 76, m = ph ? 16 : 40, bottomSafe = ph ? 150 : 170;
+    let side = r.cfg.side, lx = side === 'r' ? x + gap : x - gap - r.lw;
+    if (lx < m || lx + r.lw > W - m) { side = side === 'r' ? 'l' : 'r'; lx = side === 'r' ? x + gap : x - gap - r.lw; }
+    lx = clamp(lx, m, W - m - r.lw);
+    const above = y - rise - r.lh >= 96, ly = above ? y - rise - r.lh : clamp(y + rise * 0.6, 96, H - r.lh - bottomSafe);
+    const ax = side === 'r' ? lx : lx + r.lw, ay = above ? ly + r.lh : ly;
+    const dx = ax - x, dy = ay - y, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI, e = io3(vis);
+    set(r.el, 'visibility', 'visible'); set(r.el, 'opacity', e.toFixed(3));
+    set(r.dot, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(0.4 + 0.6 * e).toFixed(3)})`);
+    set(r.ln, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg) scaleX(${(len * e / 100).toFixed(4)})`);
+    set(r.lb, 'transform', `translate(${lx.toFixed(1)}px,${(ly + 10 * (1 - e)).toFixed(1)}px)`);
+  }
+  if (here !== hereRoom) { hereRoom = here; rbtn.forEach(b => b.classList.toggle('is-here', b.dataset.room === here)); }
+}
+const sheet = $('#sheet'), sheetBody = $('#sheetBody');
+let sheetRoom = '', sheetFrom = null;
+function renderSheet(id) {
+  const s = K.season(), d = D.ROOMS[id], j = D.JOBS[d.job];
+  sheetBody.innerHTML = `<div class="sheet__top"><p class="kick" style="color:rgb(244 242 238 / .6)">${esc(d.room)}</p><button class="sheet__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 id="sheetT" tabindex="-1">${esc(d.t[s])}</h2>
+    <figure style="margin:0">${photo(j)}<figcaption class="cap"><b>${esc(j.h3)}</b>One of his own jobs.</figcaption></figure>
+    <p class="does">${esc(d.does[s])}</p>${quote(d.r[s])}
+    <div class="acts"><a class="cta cta--book" href="${D.bookId(id, s)}">${bookLabel(s)} <span class="arr" aria-hidden="true">→</span></a>${callA}${textA}</div>`;
+  $('.sheet__x', sheetBody).addEventListener('click', closeSheet);
+}
+function openSheet(id, from) {
+  sheetRoom = id; sheetFrom = from || document.activeElement; renderSheet(id);
+  sheet.classList.add('is-open'); sheet.setAttribute('aria-hidden', 'false'); sheet.setAttribute('role', 'dialog');
+  setTimeout(() => $('#sheetT').focus({ preventScroll: true }), 60);
+}
+function closeSheet() { if (!sheetRoom) return; sheetRoom = ''; sheet.classList.remove('is-open'); sheet.setAttribute('aria-hidden', 'true'); if (sheetFrom && sheetFrom.focus && sheetFrom.offsetParent) sheetFrom.focus({ preventScroll: true }); }
+ROOMS.forEach(r => { r.lb.addEventListener('click', () => openSheet(r.id, r.lb)); r.dot.addEventListener('click', () => openSheet(r.id, r.lb)); });
+rbtn.forEach(b => b.addEventListener('click', () => openSheet(b.dataset.room, b)));
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* =====================================================================================================================
+   NEED PICKER (tabs: tap, click, arrows, Home/End). Phones: the answer opens under the chosen line.
+   ===================================================================================================================== */
+const npanel = $('#npanel'), lists = { heat: $('[data-list="heat"]'), cool: $('[data-list="cool"]') };
+const chosen = { heat: 0, cool: 0 };
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+for (const s of ['heat', 'cool']) lists[s].innerHTML = D.NEEDS[s].map((n, i) => `<li><button class="ntab" type="button" role="tab" id="nt-${n.id}" aria-controls="npanel" aria-selected="false" tabindex="-1" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span><strong>${esc(n.q)}</strong>${arrow}</button></li>`).join('');
+function renderNeed(animate) {
+  const s = K.season(), i = chosen[s], n = D.NEEDS[s][i], j = D.JOBS[n.job];
+  $$('.ntab', lists[s]).forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+  npanel.setAttribute('aria-labelledby', 'nt-' + n.id);
+  npanel.innerHTML = `<div class="${animate ? 'swap' : ''}"><figure style="margin:0">${photo(j)}<figcaption class="cap"><b>${esc(j.h3)}</b> ${esc(j.note)}</figcaption></figure>
+    <h3>What Aneudy does</h3><p class="does">${esc(n.does)}</p>${quote(n.r)}
+    <div class="acts"><a class="cta cta--book" href="${D.bookId(n.id, s)}" data-need-book="${n.id}">${bookLabel(s)} <span class="arr" aria-hidden="true">→</span></a>${callA}${textA}</div></div>`;
+  /* phones: the answer sits directly under the chosen line */
+  const li = $$('li', lists[s])[i];
+  if (phoneMQ.matches) { if (npanel.parentElement !== li) li.appendChild(npanel); }
+  else if (npanel.parentElement !== $('#picker')) $('#picker').appendChild(npanel);
+}
+/* phones: the row you tapped stays under your finger while the answer moves beneath it */
+const keepRow = (b, fn) => { const before = b.getBoundingClientRect().top; fn(); if (phoneMQ.matches) { const d = b.getBoundingClientRect().top - before; if (Math.abs(d) > 1) scrollBy(0, d); } };
+for (const s of ['heat', 'cool']) lists[s].addEventListener('click', e => { const b = e.target.closest('.ntab'); if (!b) return; const i = +b.dataset.i; if (i === chosen[s]) return; chosen[s] = i; keepRow(b, () => renderNeed(true)); });
+for (const s of ['heat', 'cool']) lists[s].addEventListener('keydown', e => {
+  const n = D.NEEDS[s].length; let i = chosen[s];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') i = (i + 1) % n; else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') i = (i - 1 + n) % n; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = n - 1; else return;
+  e.preventDefault(); chosen[s] = i; const nb = $$('.ntab', lists[s])[i]; keepRow(nb, () => renderNeed(true)); nb.focus({ preventScroll: true }); });
+
+/* =====================================================================================================================
+   SERVICES (AeroCore): the photo for the row you point at, or the row you're reading; order follows the season
+   ===================================================================================================================== */
+const svcMedia = $('#svcMedia'), svcList = $('#svcList'), svcNow = $('#svcNow'), svcCard = $('#svc');
+const arrR = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg>';
+svcMedia.innerHTML = D.SERVICES.map(v => `<div class="fp" data-id="${v.id}">${v.job ? `<img src="${D.JOBS[v.job].url}"${D.JOBS[v.job].srcset ? ` srcset="${D.JOBS[v.job].srcset}" sizes="(max-width: 760px) 50vw, 30vw"` : ''} alt="${esc(D.JOBS[v.job].h3.replace(/\.$/, ''))}, a job by Climate Home Solutions" width="${D.JOBS[v.job].w}" height="${D.JOBS[v.job].h}" loading="lazy" style="object-position:${D.JOBS[v.job].pos}">` : `<div class="svc__brand" aria-hidden="true"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img src="../img/mark-flame.png" alt="" width="442" height="132"></div>`}</div>`).join('') + '<div class="svc__shade"></div><span class="cap-card__label">Services</span>';
+svcList.innerHTML = D.SERVICES.map(v => `<li style="--oh:${v.oh};--oc:${v.oc}"><button class="svc__row" type="button" data-id="${v.id}"><b></b><strong>${esc(v.t)}</strong>${arrR}</button></li>`).join('');
+const svcOrder = () => { const s = K.season(); return [...D.SERVICES].sort((a, b) => (s === 'heat' ? a.oh - b.oh : a.oc - b.oc)).map(v => v.id); };
+let svcActive = '', svcScrollIdx = -1, svcHover = false;
+function setSvc(id, anim = true) {
+  if (id === svcActive) return; const v = D.SERVICES.find(x => x.id === id), s = K.season();
+  $$('.fp', svcMedia).forEach(m => { m.classList.toggle('was', m.dataset.id === svcActive); m.classList.toggle('is-on', m.dataset.id === id); });
+  svcActive = id; $$('.svc__row').forEach(r => r.classList.toggle('is-on', r.dataset.id === id));
+  const page = v.page || (s === 'heat' ? 'heating/' : 'cooling/');
+  svcNow.innerHTML = `<b>${esc(v.t)}</b><span>${esc(v.d)}</span> <a href="${page}">${page === 'heating/' ? 'Heating, in detail' : 'Cooling, in detail'}</a>`;
+  if (anim) svcNow.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: E_OUT });
+}
+$$('.svc__row').forEach(r => { const go = () => setSvc(r.dataset.id); r.addEventListener('mouseenter', go); r.addEventListener('focus', go); r.addEventListener('click', go); });
+svcCard.addEventListener('mouseenter', () => svcHover = true); svcCard.addEventListener('mouseleave', () => svcHover = false);
+
+/* ---------- his work band (the season's remaining photos, so nothing repeats on the page) and the featured review ---------- */
+const WORKSET = { heat: ['A1', 'A3', 'A4'], cool: ['B1', 'B2', 'X1'] };
+function renderWork() { const s = K.season(); $('#wgrid').innerHTML = WORKSET[s].map(k => { const j = D.JOBS[k]; return `<figure data-wfig>${photo(j)}<figcaption><b>${esc(j.h3)}</b><span>${esc(j.note)}</span></figcaption></figure>`; }).join(''); }
+$$('[data-feat]').forEach(f => { const r = D.FEATURE[f.dataset.feat]; $('.fq', f).innerHTML = ('“' + r.text + '”').split(/\s+/).map(w => `<span class="sq">${esc(w)}</span>`).join(' '); $('figcaption', f).innerHTML = `${esc(r.who)}<span>Google · ${esc(r.when)}</span>`; });
+
+/* ---------- the map: the Flow satellite map replaces the designed frame as soon as it exists ---------- */
+Promise.resolve().then(() => { const im = new Image(); im.onload = () => { const m = $('#map'); m.classList.add('is-real'); m.innerHTML = `<picture><source media="(max-width: 900px)" srcset="../img/r5-map-m.webp" width="986" height="1752"><img src="../img/r5-map-d.webp" alt="" width="${im.naturalWidth}" height="${im.naturalHeight}" loading="lazy" decoding="async"></picture><span class="map__lb map__lb--real" aria-hidden="true"><b>New Britain</b></span>`; K.full && K.full(); }; im.src = '../img/r5-map-d.webp'; }).catch(() => {});
+
+/* ---------- pain stage, review words, logo lock (lifted, motion unchanged) ---------- */
+const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll'), pcs = $$('.pc');
+const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
+const sdt = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+const placeCards = () => pcs.forEach(c => { (painMQ.matches ? c.dataset.m : c.dataset.d).split(';').forEach(kv => { const i = kv.indexOf(':'); c.style[kv.slice(0, i).trim()] = kv.slice(i + 1).trim(); }); c._to = parseFloat(c.style.getPropertyValue(painMQ.matches ? '--tom' : '--tod')); });
+const adam = $('#paula'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
+
+/* =====================================================================================================================
+   SEASON: swap the film at the same progress, the words, the needs, the rooms, the services order, the work, the review
+   ===================================================================================================================== */
+function onSeason(s, first) {
+  if (first) { cv.heat.classList.toggle('on', s === 'heat'); cv.cool.classList.toggle('on', s === 'cool'); shown = s; }
+  const f = films[s]; if (f) { f.last = ''; f.want(probe.q > 0.05 ? 2 : 1); if (probe.q > CFG.T.win0) f.hdGo(); }
+  labelRooms(); measureRooms(); renderNeed(!first); renderWork();
+  if (sheetRoom) renderSheet(sheetRoom);
+  const order = svcOrder(); svcActive = ''; setSvc(order[Math.max(0, svcScrollIdx)] || order[0], false);
+  if (!first) { G.ready = false; K.full(); }
+  dirty = true; kick();
+}
+K.onSeason(s => onSeason(s));
+
+/* =====================================================================================================================
+   BUILD: measure once, then lay every scrubbed sequence on the shared scroll timeline (site.js)
+   ===================================================================================================================== */
+const G = {}, T = CFG.T;
+const capSec = $('#services'), capwrap = $('#capwrap'), workband = $('#workband');
+const rel = (el, box) => el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+K.topOf = el => el.closest('#services') ? G.capTop + rel(el, capSec) : K.docTop(el);
+const S = K.scrub;
+function build(V) {
+  placeHero(); placeCards(); sizeFilms(); measureRooms();
+  if (phoneMQ.matches !== G.wasPhone) { G.wasPhone = phoneMQ.matches; renderNeed(false); }
+  let mh = 0; const keep = svcNow.innerHTML; D.SERVICES.forEach(v => { svcNow.innerHTML = `<b>${esc(v.t)}</b><span>${esc(v.d)}</span> <a href="#">Heating, in detail</a>`; mh = Math.max(mh, svcNow.offsetHeight); }); svcNow.innerHTML = keep; svcNow.style.minHeight = mh + 'px';
+  G.V = V; G.heroTop = K.docTop(cut); G.heroH = cut.offsetHeight; G.P = Math.max(1, G.heroH - stage.offsetHeight); G.U = G.P / T.end;
+  G.needsTop = K.docTop($('#needs'));
+  G.pTop = K.docTop(pain); G.pH = pain.offsetHeight; G.sh = pstage.offsetHeight; G.trTop = K.docTop(ptrack); G.trH = ptrack.offsetHeight;
+  const capH = capSec.offsetHeight; document.documentElement.style.setProperty('--capTop', Math.min(24, V - capH) + 'px');
+  G.capTop = K.docTop(capwrap); G.svcTop = G.capTop + rel(svcCard, capSec); G.svcH = svcCard.offsetHeight; G.wbTop = K.docTop(workband);
+  adam.style.setProperty('--g', (say.offsetHeight / 2 + (phoneMQ.matches ? 24 : 34)) + 'px');
+  G.aTop = K.docTop(adam); G.aH = adam.offsetHeight; G.ash = stick.offsetHeight; G.xi = innerWidth / 2 + ice.offsetWidth / 2 + 40; G.xf = innerWidth / 2 + flm.offsetWidth / 2 + 40;
+  G.feats = $$('[data-feat]').map(f => ({ f, words: $$('.sq', f), top: K.docTop(f), h: f.offsetHeight }));
+
+  /* hero words clear for the model: the front line rises fastest */
+  S.mk(hx, { transform: phoneMQ.matches ? 'translateY(0px)' : 'translateY(-46%)', opacity: 1 }, { transform: phoneMQ.matches ? 'translateY(-140px)' : 'translateY(calc(-46% - 160px))', opacity: 0 }, G.heroTop + V * 0.04, G.heroTop + G.U * (T.win0 + 0.45), 'linear');
+  S.mk(winTag, { opacity: 1 }, { opacity: 0 }, G.heroTop, G.heroTop + G.U * T.win0);
+  /* the pain line rises with its stage; bento lift-in; the services step back as the work band rises over them */
+  $$('[data-pline]').forEach(h => { K.splitLines(h); $$('.mi', h).forEach((l, i) => S.mk(l, { transform: 'translateY(112%)' }, { transform: 'translateY(0%)' }, G.pTop - V * 0.62 + i * V * 0.035, G.pTop - V * 0.12 + i * V * 0.035)); });
+  $$('[data-lift]').forEach(c => { const top = K.topOf(c), k = +c.dataset.lift;
+    S.mk(c, { transform: 'translateY(110px) scale(0.965)' }, { transform: 'translateY(0px) scale(1)' }, top - V + k * V * 0.05, top - V * 0.5 + k * V * 0.05);
+    S.mk(c, { opacity: 0 }, { opacity: 1 }, top - V + k * V * 0.05, top - V * 0.72 + k * V * 0.05); });
+  S.mk(capSec, { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.92)', opacity: 0.28 }, G.wbTop - V, G.wbTop - V * 0.12);
+  /* his photos drift in depth at three speeds while the band passes */
+  $$('[data-wfig]').forEach((f, i) => { const top = K.docTop(f); S.mk(f, { transform: `translateY(${[40, 110, 70][i]}px)` }, { transform: `translateY(${[-20, -60, -30][i]}px)` }, top - V, top + f.offsetHeight, 'linear'); });
+  G.ready = true;
+}
+
+/* =====================================================================================================================
+   ONE SCROLL UPDATE
+   ===================================================================================================================== */
+const grade = $('#grade'), reel = $('#reel');
+const probe = filmEl._probe = { q: 0, frame: -1, film: '', worst: 0, rm: matchMedia('(prefers-reduced-motion: reduce)').matches, films: null, err: '' };
+let lastY = -1, kState = {};
+const kc = (id, on, past) => { const el = $('#' + id), s = on ? 'on' : past ? 'past' : 'off'; if (kState[id] === s) return; kState[id] = s; el.classList.toggle('is-on', on); el.classList.toggle('is-past', !on && past); };
+function stageUpdate(y) {
+  const s = y - G.heroTop, q = s / G.U; probe.q = q;
+  if (s < -G.V || q > T.end + 1.2) { set(filmEl, 'visibility', 'hidden'); if (sheetRoom && q > T.end + 0.4) closeSheet(); return; }
+  set(filmEl, 'visibility', 'visible');
+  const f = activeFilm();
+  if (f && s > 4) f.want(2);
+  if (f && q > 0.15) { f.hdGo(); const o = films[K.season() === 'heat' ? 'cool' : 'heat']; if (o && q > T.orbit0) o.want(1); }
+  const w = io3(sm(T.win0, T.win1, q)), x = io3(sm(T.x0, T.end, q));
+  /* the window: from the lit frame beside the words to the whole screen; the picture stays continuous (scale, not crop) */
+  const sc0 = Math.max(WIN.w / SW, WIN.h / SH), sc = lerp(sc0, 1, w);
+  const cx = lerp(WIN.x + WIN.w / 2, SW / 2, w), cy = lerp(WIN.y + WIN.h / 2, SH / 2, w), ww = lerp(WIN.w, SW, w), wh = lerp(WIN.h, SH, w);
+  let k = sc, tx = cx - SW * sc / 2, ty = cy - SH * sc / 2, rad = 16 * (1 - w) / sc;
+  if (x > 0) { k = 1 - 0.1 * x; tx = SW * (1 - k) / 2; ty = SH * (1 - k) / 2 - SH * 0.05 * x; rad = 28 * Math.min(1, x * 3) / k; }
+  const ix = Math.max(0, (SW - ww / sc) / 2), iy = Math.max(0, (SH - wh / sc) / 2);
+  set(filmEl, 'transform', `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${k.toFixed(5)})`);
+  set(filmEl, 'clipPath', w >= 1 && x <= 0 ? 'none' : `inset(${(x > 0 ? 0 : iy).toFixed(1)}px ${(x > 0 ? 0 : ix).toFixed(1)}px round ${rad.toFixed(1)}px)`);
+  set(filmEl, 'opacity', x > 0 ? (1 - sm(0.35, 0.9, x)).toFixed(3) : '1');
+  set(winSh, 'opacity', (1 - sm(0, 0.35, w)).toFixed(3));
+  /* the house turns: a little while the window opens, then the full orbit */
+  const fp = clamp(CFG.preroll * sm(T.win0, T.orbit0, q) + (1 - CFG.preroll) * sm(T.orbit0, T.orbit1, q));
+  if (f) { const t0 = performance.now(); f.draw(fp); xfade(f); const dt = performance.now() - t0; if (dt > probe.worst) probe.worst = dt; probe.frame = f.frame; probe.film = f.key; }
+  const inOrbit = q > T.orbit0 - 0.1 && q < T.orbit1 + 0.1 && x <= 0 && w >= 0.98;
+  placeRooms(fp, inOrbit);
+  const ui = sm(T.orbit0 - 0.35, T.orbit0, q) * (1 - sm(T.orbit1, T.orbit1 + 0.4, q));
+  set(rbar, 'opacity', ui.toFixed(3)); set(rbar, 'visibility', ui > 0.02 ? 'visible' : 'hidden');
+  set(reel, 'opacity', (ui * 0.9).toFixed(3));
+  const C = CFG.captions; kc('c1', q > C.c1[0] && q < C.c1[1], q >= C.c1[1]); kc('c2', q > C.c2[0] && q < C.c2[1], q >= C.c2[1]); kc('c3', q > C.c3[0] && q < C.c3[1], q >= C.c3[1]);
+  const anyCap = (q > C.c1[0] && q < C.c1[1]) || (q > C.c2[0] && q < C.c2[1]) || (q > C.c3[0] && q < C.c3[1]);
+  set(grade, 'opacity', (sm(T.win1 - 0.2, T.orbit0, q) * (anyCap ? 1 : 0.6) * (1 - x)).toFixed(3));
+  if (f) { const tcs = `${K.season() === 'heat' ? 'Winter' : 'Summer'} · ${String(Math.max(0, f.frame)).padStart(3, '0')}/${String(f.N - 1).padStart(3, '0')}`; if (reel._t !== tcs) { reel._t = tcs; reel.textContent = tcs; } }
+  if (sheetRoom && (q < T.orbit0 - 0.6 || q > T.end)) closeSheet();
+}
+function painUpdate(y) {
+  const vh = G.V, rel0 = y - G.pTop, SHp = G.sh, R = G.pH - SHp;
+  if (rel0 < -vh * 1.2 || rel0 > G.pH + vh) { G.painDark = false; return; }
+  const d = io3(clamp((rel0 + 0.12 * vh) / (0.85 * vh)));
+  const c = io3(clamp((rel0 - (R - 1.0 * vh)) / (0.9 * vh)));
+  const Td = SHp * (1 - 1.4 * d), dEdge = clamp(Td + 0.2 * SHp, 0, SHp);
+  const Tc = -1.15 * SHp * (1 - c), cEdge = clamp(Tc + 1.075 * SHp, 0, SHp);
+  set(plDark, 'transform', `translateY(${Td.toFixed(1)}px)`); set(plCool, 'transform', `translateY(${Tc.toFixed(1)}px)`);
+  set(phLt, 'clipPath', `inset(0 0 ${(SHp - dEdge).toFixed(1)}px 0)`); set(phDk, 'clipPath', `inset(${dEdge.toFixed(1)}px 0 0 0)`);
+  set(phWrap, 'clipPath', cEdge > 0 ? `inset(${cEdge.toFixed(1)}px 0 0 0)` : 'none'); set(phCl, 'clipPath', `inset(0 0 ${(SHp - cEdge).toFixed(1)}px 0)`);
+  const out = io3(clamp(c / 0.35)), inn = io3(clamp((c - 0.35) / 0.55));
+  set(phWrap, 'opacity', out ? (1 - out).toFixed(3) : ''); set(phWrap, 'transform', out ? `translateY(${(-26 * out).toFixed(1)}px)` : '');
+  set(phClT, 'opacity', inn.toFixed(3)); set(phClT, 'transform', `translateY(${(-30 * (1 - inn)).toFixed(1)}px)`);
+  G.painDark = dEdge < 38 && cEdge < 38 && rel0 > -vh && rel0 < G.pH;
+  if (!sdt) { const p = clamp((y + vh - G.trTop) / G.trH); pcs.forEach(el => set(el, 'transform', `translateY(${(p * el._to).toFixed(1)}px)`)); }
+}
+function featUpdate(y) { const vh = G.V; G.feats.forEach(({ f, words, top, h }) => { if (!h) return; const s = clamp((y + vh * 0.86 - top) / (h + vh * 0.3)), lit = s * (words.length + 3); words.forEach((w, k) => set(w, 'opacity', (0.14 + 0.86 * clamp(lit - k)).toFixed(2))); }); }
+let lastQ = -2;
+function lockUpdate(y) {
+  const qq = clamp((y - G.aTop) / Math.max(1, G.aH - G.ash), -0.4, 1), q = clamp(qq); if (qq === lastQ) return; lastQ = qq;
+  const t = clamp((qq + 0.3) / 0.9), e = io3(t);
+  set(ice, 'transform', e < 1 ? `translateX(${(-(1 - e) * G.xi).toFixed(2)}px)` : 'none');
+  set(flm, 'transform', e < 1 ? `translateX(${((1 - e) * G.xf).toFixed(2)}px)` : 'none');
+  set(say, 'transform', `translate(-50%,-50%) scale(${e.toFixed(4)})`); set(say, 'opacity', clamp((e - 0.05) / 0.25).toFixed(3));
+  const b = eo(clamp((q - 0.6) / 0.08)); set(sayby, 'opacity', b.toFixed(3)); set(sayby, 'transform', b < 1 ? `translateY(${((1 - b) * 12).toFixed(2)}px)` : 'none');
+  const wv = io3(clamp((q - 0.66) / 0.26)); set(warm, 'transform', wv < 1 ? `translateY(${((1 - wv) * 100).toFixed(3)}%)` : 'none'); set(wline, 'opacity', (1 - clamp((wv - 0.8) / 0.2)).toFixed(3));
+  G.lockLight = (1 - wv) * G.ash < (phoneMQ.matches ? 44 : 52);
+}
+function update() {
+  queued = false; if (!G.ready) return;
+  const y = scrollY; if (y === lastY && !dirty) return;
+  stageUpdate(y); painUpdate(y); featUpdate(y); lockUpdate(y);
+  const st = G.svcTop - y, vh = G.V;
+  if (st < vh && st + G.svcH > 0) { const ord = svcOrder(), idx = Math.min(ord.length - 1, Math.floor(clamp((vh * 0.4 - st) / (G.svcH * 0.8)) * ord.length)); if (idx !== svcScrollIdx) { svcScrollIdx = idx; if (!svcHover) setSvc(ord[idx]); } }
+  lastY = y; dirty = false;
+}
+/* the header reads dark over the studio stage, the pain stage's dark phase and the dark lock */
+K.ctaShow = y => G.ready && (y > G.heroTop + G.U * (CFG.T.win0 + 0.2));
+K.darkExtra = y => (y + 40 < G.needsTop) || G.painDark || (y + 40 > G.aTop && y + 40 < G.aTop + G.aH && !G.lockLight);
+addEventListener('scroll', kick, { passive: true });
+K.onToolbar = () => { sizeFilms(); dirty = true; kick(); };
+
+onSeason(K.season(), true);
+K.boot(V => { build(V); lastQ = -2; kState = {}; dirty = true; update(); });
+const heroImgs = Promise.race([new Promise(r => { const t = setInterval(() => { const f = activeFilm(); if (f && f.frames[0]) { clearInterval(t); r(); } }, 50); }), new Promise(r => setTimeout(r, 1400))]);
+heroImgs.then(() => { dirty = true; update(); goHero(); });
+
+/* ?probe: a readout for retuning CUTAWAY against the real frames; never shown to ordinary visitors */
+if (/[?&]probe\b/.test(location.search)) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;font:600 12px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.78);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.body.appendChild(box);
+  setInterval(() => { const F = probe.films || {}, f = F[K.season()]; box.textContent = `${probe.film} frame ${probe.frame} p ${f ? (probe.frame / (f.N - 1)).toFixed(3) : '-'} q ${probe.q.toFixed(2)}\nloaded ${f ? f.loaded + '/' + f.N + (f.hd ? '+hd' + f.hd : '') : '-'} worst ${probe.worst.toFixed(1)}ms set ${portrait ? 'm' : 'd'}` + (probe.err ? '\nERR ' + probe.err : ''); }, 400);
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Climate Home Solutions | Heating &amp; cooling in New Britain, Connecticut</title>
+<meta name="description" content="Boilers, furnaces, heat pumps, mini splits and central air, from Aneudy Tavarez and his New Britain team. Call or text (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/mark-roof-snowflake.png">
+<link rel="preload" as="image" href="../img/film-split-d/f000.jpg" media="(orientation: landscape)">
+<link rel="preload" as="image" href="../img/film-split-m/f000.jpg" media="(orientation: portrait)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Orven (motion-222) for Climate Home Solutions, premium pass (2026-12-10).
+   Reference values kept: Inter Tight 500, -0.04em, 120px indents, 12-col grid 24/32 -> 12/16, difference-blend white type,
+   blur-lift word reveals on expo-out, one pinned hero of two films with a blur-dissolve between them.
+   Signature HVAC motion: the louver. The film opens through a louver slit, every chapter arrives through one wide angled blade
+   that swings flat as you scroll (scrubbed, reversible), and a thermometer-scale ruler on the left edge reads how far you are.
+   Motion grammar: entrances --e-out over .9-1.4s, scroll-scrubbed moves through ease-in-out (.65,0,.35,1), staggers 60-70ms. */
+:root{
+  --gap:24px; --margin:32px; --hh:84px; --htop:16px;
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-io:cubic-bezier(.65,0,.35,1);
+  --o:min(7vw,110px);
+  --pale:#e8e7dc; --ink:#14151c; --line-d:rgba(255,255,255,.12); --line-p:rgba(20,21,28,.13);
+  --navy:#000b42; --ice:#2fd2cf; --ice2:#8af4ec; --iceblue:#4f74e8; --flame:#f7701f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overscroll-behavior:none}
+html{scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+body{background:#000;color:#fff;font-family:"Inter Tight",system-ui,-apple-system,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--margin)}
+
+/* ---------- header: frost band + difference type + solid layer (mark, Call); both type layers share one layout ---------- */
+.hglass{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:98;pointer-events:none;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(232,231,220,.55);transition:background-color .9s var(--e-out)}
+.hglass.dark{background:rgba(0,0,0,.42)}
+.hd{position:fixed;top:0;left:0;width:100%;height:var(--hh);padding:var(--htop) var(--margin);display:flex;pointer-events:none}
+.hd--blend{z-index:100;mix-blend-mode:difference}
+.hd__line{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.3);transform:scaleX(.0001);transform-origin:0 50%;transition:transform 1.2s var(--e-out)}
+.scrolled .hd__line{transform:none}
+.hd--solid{z-index:101}
+.hd a,.hd button{pointer-events:auto}
+.hd .ghost{visibility:hidden!important;pointer-events:none!important}
+.hd__col{flex:1 1 0;display:flex;min-width:0}
+.hd__logo{align-items:center;flex:1.15 1 0}
+.hd__word{font-size:22px;letter-spacing:-0.04em;padding-left:100px;white-space:nowrap}
+.hd__mark{display:block;width:88px}
+.hd__mark img{width:88px;height:28px}
+.hd__nav{flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;border-left:1px solid rgba(255,255,255,.1);padding:0 24px;font-size:14px;letter-spacing:-0.03em}
+.hd__act{justify-content:flex-end;align-items:center;gap:10px;border-left:1px solid rgba(255,255,255,.1);padding-left:24px;font-size:14px;letter-spacing:-0.03em}
+.hd--solid .hd__act,.hd--solid .hd__nav{border-color:transparent}
+.hd__menu{display:none;height:40px;padding:0 6px;font-size:14px;letter-spacing:-0.03em}
+/* underline draws in from the left (nav, footer, inline links) */
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .7s var(--e-out);padding-bottom:2px}
+.u:hover,.u:focus-visible{background-size:100% 1px}
+/* buttons: the fill sweeps across like air through a register */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font-size:14px;letter-spacing:-0.03em;white-space:nowrap;border:1px solid transparent}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;transform:scaleX(0);transform-origin:100% 50%;transition:transform .7s var(--e-out)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:0 50%}
+.btn .ar{display:inline-block;transition:transform .7s var(--e-out)}
+.btn:hover .ar{transform:translateX(3px)}
+.btn--book{border-color:#fff;color:#fff;transition:color .5s var(--e-out)}
+.btn--book::before{background:#fff}
+.hd--blend .btn--book:hover,.hd--blend .btn--book:focus-visible{color:#000}
+.btn--call{background:var(--flame);color:#1a0a01;border-color:var(--flame)}
+.btn--call::before{background:#ff9a55}
+.ml{display:none}
+
+/* ---------- thermometer ruler: the scroll-progress scale on the left edge, chapter ticks long, mercury cold to warm ---------- */
+.ruler{position:fixed;left:calc(var(--margin) / 2 - 4px);top:calc(var(--hh) + 22px);bottom:26px;width:12px;z-index:90;pointer-events:none}
+.ruler__scale{position:absolute;inset:0;mix-blend-mode:difference;
+  background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 0 0/1px 100% no-repeat,
+             repeating-linear-gradient(180deg,rgba(255,255,255,.34) 0 1px,transparent 1px 9px) 1px 0/4px 100% no-repeat}
+.ruler__maj{position:absolute;left:0;width:10px;height:1px;background:#fff}
+.ruler__hg{position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--ice2) 0%,var(--ice) 34%,var(--iceblue) 62%,var(--flame) 100%);clip-path:inset(0 0 100% 0)}
+.ruler__mk{position:absolute;left:-2px;top:-7px;width:6px;height:14px;background:#fff;mix-blend-mode:difference}
+html:not(.live) .ruler{display:none}
+
+/* ---------- hero: one pinned stage, two films ---------- */
+.hero{position:relative;height:100vh;height:100svh}
+html.live .hero{height:1300vh;height:1300svh}
+.hero__sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.hero__media{position:absolute;inset:0}
+html.js .hero__media.intro{clip-path:polygon(0% 54%,100% 47%,100% 47%,0% 54%)}
+.poster img,.fcan{position:absolute;top:0;left:0;width:100%;height:100%}
+.poster img{object-fit:cover}
+html.live.f1ready .poster{display:none}
+.fcan{display:block;transform-origin:50% 50%}
+#c2{opacity:0}
+.grade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.42) 24%,rgba(0,0,0,0) 50%)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 48%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 100%)}
+.hero-ui{position:absolute;inset:0;z-index:5;mix-blend-mode:difference;align-content:end;padding-bottom:33px;pointer-events:none}
+.hero-ui__left{grid-column:1/9}
+.hero-ui__title{font-size:clamp(44px,7.6vw,158px);font-weight:500;line-height:96%;letter-spacing:-0.05em}
+.hero-ui__title .ln{display:block}
+.hero-ui__caption{margin-top:22px;max-width:600px;font-size:18px;line-height:122%;letter-spacing:-0.04em;text-indent:120px}
+.hero-ui__right{grid-column:9/13;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-ui__text{font-size:18px;line-height:120%;letter-spacing:-0.04em}
+.hero-ui__meta{display:flex;flex-wrap:wrap;column-gap:25px;font-size:18px;letter-spacing:-0.04em}
+.fcap{position:absolute;left:var(--margin);right:var(--margin);bottom:33px;z-index:5;mix-blend-mode:difference;display:flex;justify-content:flex-end;gap:25px;font-size:18px;letter-spacing:-0.04em;pointer-events:none}
+.panels{position:absolute;inset:0;padding-top:var(--hh);z-index:6;pointer-events:none;mix-blend-mode:difference;grid-template-rows:auto;align-items:start}
+.panel{grid-row:1;position:relative;transform:translateY(110vh);display:flex;flex-direction:column}
+html:not(.live) .panels,html:not(.live) .fcap,html:not(.live) #c1,html:not(.live) #c2{display:none}
+.panel--right{grid-column:9/12}
+.panel--left{grid-column:1/4}
+.panel__bar{width:95px;height:2px;align-self:flex-end;margin-bottom:36px;background:linear-gradient(90deg,#8af4ec 0%,#2fd2cf 38%,#4f74e8 100%);transform-origin:100% 50%}
+.panel__body{display:flex;flex-direction:column;gap:80px}
+.panel__text{font-size:32px;font-weight:400;line-height:120%;letter-spacing:-0.04em;text-indent:120px}
+.specs{border-top:1px solid #fff;padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.specs__row{display:grid;grid-template-columns:6px 1fr auto;column-gap:12px;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:-0.03em;white-space:nowrap}
+.specs__bar{width:6px;height:14px;background:#fff}
+.specs__value{text-align:right}
+html.live .panel .specs,html.live .panel .panel__bar{opacity:0;transition:opacity .9s var(--e-out),transform 1.2s var(--e-out)}
+html.live .panel .panel__bar{transform:scaleX(0)}
+html.live .panel.on .specs,html.live .panel.on .panel__bar{opacity:1;transform:none}
+
+/* ---------- blur-lift reveal (the reference's word reveal, slowed to the site's grammar) ---------- */
+.rw{display:inline-block;text-indent:0}
+.wd{display:inline-block;white-space:nowrap;text-indent:0}
+html.live .rw{opacity:0;filter:blur(10px);transform:translateY(20px);
+  transition-property:opacity,filter,transform;transition-duration:.9s;transition-timing-function:var(--e-out);
+  transition-delay:calc(var(--i) * var(--stagger))}
+html.live .reveal-active .rw{opacity:1;filter:blur(0);transform:translateY(0)}
+html.live .reveal-exit .rw{opacity:0;filter:blur(9px);transform:translateY(-28px);transition-duration:.5s}
+/* chapters outside the film: words rise from behind a mask (transform only, no filter) */
+.mw{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em;text-indent:0}
+.rm{display:inline-block}
+html.live .rm{transform:translateY(112%);transition:transform 1.15s var(--e-out) calc(var(--i) * var(--stagger))}
+html.live .reveal-active .rm{transform:none}
+
+/* ---------- chapters: the same Swiss lookbook, black and the film's pale; each one arrives through the louver blade ---------- */
+.sec{position:relative;--pt:150px;padding-top:var(--pt);padding-bottom:150px}
+.sec--dark{background:#000;color:#fff}
+.sec--pale{background:var(--pale);color:var(--ink)}
+html.live [data-blade="r"],html.live [data-blade="l"]{z-index:2;margin-top:calc(-1 * var(--o));padding-top:calc(var(--o) + var(--pt));clip-path:polygon(0 var(--o),100% var(--o),100% 100%,0 100%)}
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;will-change:opacity;z-index:3}
+.meta{font-size:18px;letter-spacing:-0.04em;line-height:120%}
+.sec__head{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;margin-bottom:84px}
+.sec__head .meta{grid-column:1/4;padding-bottom:14px}
+.sec__title{grid-column:4/-1;font-size:clamp(44px,7.4vw,136px);font-weight:500;line-height:94%;letter-spacing:-0.05em}
+.lead{font-size:32px;font-weight:400;line-height:120%;letter-spacing:-0.04em;text-indent:120px}
+.body{font-size:18px;line-height:130%;letter-spacing:-0.03em;text-indent:120px}
+.tick{display:inline-block;width:6px;height:14px;background:currentColor;vertical-align:-1px}
+
+/* sequence parts (hidden only once the script runs): hairlines draw, masked lines rise, small text settles */
+.hl{position:relative}
+.hl::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:currentColor;opacity:.16;transform-origin:0 50%}
+html.live .hl::before{transform:scaleX(0);transition:transform 1.3s var(--e-out) var(--d,0s)}
+html.live .in.hl::before,html.live .in .hl::before{transform:none}
+.mk{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
+.mk__i{display:block}
+html.live .mk__i{transform:translateY(108%);transition:transform 1.2s var(--e-out) calc(var(--d,0s) + .08s)}
+html.live .in .mk__i,html.live .in.mk .mk__i{transform:none}
+html.live .fd{opacity:0;transform:translateY(10px);transition:opacity 1s var(--e-out) calc(var(--d,0s) + .24s),transform 1.2s var(--e-out) calc(var(--d,0s) + .24s)}
+html.live .in .fd,html.live .fd.in{opacity:1;transform:none}
+
+/* statement: the curtain that closes over the copper film */
+.statement{--pt:180px;padding-bottom:170px}
+html.live .statement{z-index:2;margin-top:-100vh;margin-top:-100svh;min-height:100vh;min-height:100svh;align-content:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.statement .meta{grid-column:1/4;padding-top:16px}
+.statement blockquote{grid-column:4/-1}
+.statement p.q{font-size:clamp(32px,4.6vw,80px);font-weight:500;line-height:104%;letter-spacing:-0.045em;text-indent:120px}
+.hang{margin-left:-.42em}
+.edge{position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,rgba(138,244,236,.0),rgba(138,244,236,.55) 30%,rgba(255,255,255,.7) 70%,rgba(255,255,255,.2));transform-origin:0 0;pointer-events:none}
+html:not(.live) .edge{display:none}
+.statement .by{grid-column:4/-1;margin-top:44px;color:rgba(255,255,255,.66)}
+
+/* services: one indexed list, a small photo on the row it belongs to */
+.svc{grid-column:1/-1;list-style:none;position:relative}
+.svc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.16}
+.svc__row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding:24px 0}
+.svc__n{grid-column:1/2;font-size:16px;letter-spacing:-0.03em;padding-top:8px}
+.svc__name{grid-column:2/6;font-size:clamp(26px,2.6vw,42px);font-weight:500;line-height:104%;letter-spacing:-0.045em}
+.svc__line{grid-column:6/11;font-size:18px;line-height:130%;letter-spacing:-0.03em;padding-top:8px;max-width:460px}
+.svc__img{grid-column:11/13;width:100%;aspect-ratio:3/2;object-fit:cover;background:#cfcdc0}
+html.live .svc__img{clip-path:polygon(0 100%,100% 74%,100% 100%,0 100%);transform:scale(1.08);
+  transition:clip-path 1.3s var(--e-out) calc(var(--d,0s) + .1s),transform 1.6s var(--e-out) calc(var(--d,0s) + .1s)}
+html.live .in .svc__img{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}
+
+/* proof figures */
+.proof{--pt:130px;padding-bottom:130px}
+.proof .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
+.fig{position:relative;padding:0 24px;display:flex;flex-direction:column;gap:20px}
+.fig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line-d);transform-origin:50% 0}
+.fig:first-child{padding-left:0}.fig:first-child::before{display:none}
+html.live .fig::before{transform:scaleY(0);transition:transform 1.3s var(--e-out) var(--d,0s)}
+html.live .in .fig::before{transform:none}
+.fig__n{font-size:clamp(68px,9vw,164px);font-weight:500;line-height:88%;letter-spacing:-0.055em;font-variant-numeric:tabular-nums}
+.fig__l{font-size:18px;line-height:125%;letter-spacing:-0.03em;color:rgba(255,255,255,.7);max-width:240px}
+
+/* how it works + what it costs */
+.how__left{grid-column:1/6;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
+.how__left .sec__title{grid-column:auto}
+.how__cost{max-width:440px;padding-top:18px}
+.how__cost h3{font-size:32px;font-weight:500;letter-spacing:-0.04em;line-height:110%;margin:10px 0 14px}
+.how__steps{grid-column:7/-1;list-style:none;position:relative}
+.how__steps::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.16}
+.step{padding:28px 0 32px;display:grid;grid-template-columns:120px 1fr;column-gap:0}
+.step .meta{padding-top:12px}
+.step h3{font-size:clamp(28px,3.1vw,52px);font-weight:500;line-height:102%;letter-spacing:-0.045em}
+.step p{grid-column:2;margin-top:12px;font-size:18px;line-height:130%;letter-spacing:-0.03em}
+
+/* about */
+.about__w{grid-column:1/6}
+.about__fr{position:relative;overflow:clip;aspect-ratio:3/4}
+.about__img{width:100%;height:100%;object-fit:cover}
+html.live .about__fr{clip-path:polygon(0 100%,100% 80%,100% 100%,0 100%);transition:clip-path 1.5s var(--e-out)}
+html.live .about__img{transform:scale(1.1);transition:transform 2s var(--e-out)}
+html.live .in > .about__fr{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+html.live .in > .about__fr .about__img{transform:none}
+.about__cap{position:absolute;left:16px;bottom:14px;font-size:14px;letter-spacing:-0.03em;color:#fff;mix-blend-mode:difference}
+.about__text{grid-column:7/-1;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.about__text .body{color:rgba(255,255,255,.74);max-width:540px}
+
+/* reviews */
+.revs{grid-column:4/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+.rev{position:relative;padding:0 24px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.rev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line-p);transform-origin:50% 0}
+.rev:first-child{padding-left:0}.rev:first-child::before{display:none}
+html.live .rev::before{transform:scaleY(0);transition:transform 1.3s var(--e-out) var(--d,0s)}
+html.live .in .rev::before{transform:none}
+.rev__stars{font-size:15px;letter-spacing:3px}
+.rev p{font-size:28px;font-weight:400;line-height:124%;letter-spacing:-0.035em;text-indent:60px;margin-top:18px}
+.rev footer{display:flex;flex-wrap:wrap;column-gap:18px;font-size:16px;letter-spacing:-0.03em;padding-top:14px}
+
+/* service area */
+.area__left{grid-column:1/6;display:flex;flex-direction:column;gap:28px}
+.area__left .sec__title{grid-column:auto}
+.area__left .body{color:rgba(255,255,255,.74);text-indent:0}
+.area__left .body a{white-space:nowrap;color:#fff}
+.map{grid-column:7/-1;position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;letter-spacing:-0.04em;color:rgba(255,255,255,.66)}
+.map i{position:absolute;background:rgba(255,255,255,.34)}
+.map i:nth-child(1),.map i:nth-child(2){left:0;right:0;height:1px}
+.map i:nth-child(1){top:0;transform-origin:0 50%}.map i:nth-child(2){bottom:0;transform-origin:100% 50%}
+.map i:nth-child(3),.map i:nth-child(4){top:0;bottom:0;width:1px}
+.map i:nth-child(3){left:0;transform-origin:50% 100%}.map i:nth-child(4){right:0;transform-origin:50% 0}
+html.live .map i{transition:transform 1.4s var(--e-out) .1s}
+html.live .map i:nth-child(-n+2){transform:scaleX(0)}
+html.live .map i:nth-child(n+3){transform:scaleY(0)}
+html.live .map.in i{transform:none}
+
+/* FAQ */
+.faq{grid-column:1/-1;position:relative}
+.faq::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.16}
+.qa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:28px 0 32px}
+.qa .meta{grid-column:1/2;padding-top:6px}
+.qa h3{grid-column:2/7;font-size:clamp(24px,2.4vw,38px);font-weight:500;line-height:108%;letter-spacing:-0.045em}
+.qa p{grid-column:7/-1;font-size:18px;line-height:130%;letter-spacing:-0.03em;padding-top:6px;max-width:520px}
+
+/* footer: the wordmark is the last screen */
+.foot{--pt:120px;padding-bottom:36px}
+.foot__cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.foot__col{position:relative;padding:0 24px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:130%;letter-spacing:-0.03em;color:rgba(255,255,255,.78)}
+.foot__col::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line-d)}
+.foot__col:nth-child(1){grid-column:1/5;padding-left:0}.foot__col:nth-child(1)::before{display:none}
+.foot__col:nth-child(2){grid-column:9/13}
+.foot__col a{color:#fff;align-self:flex-start}
+.foot__col .meta{color:#fff;font-size:14px;margin-bottom:6px}
+.foot__mark{grid-column:1/-1;margin-top:120px;font-size:10.3vw;font-weight:500;line-height:.9;letter-spacing:-0.06em;white-space:nowrap}
+.foot__mark .ch{display:inline-block}
+.foot__mark .wl{display:inline-block;overflow:clip;padding-bottom:.1em;margin-bottom:-.1em;vertical-align:top}
+html.live .foot__mark .ch{transform:translateY(105%);transition:transform 1.3s var(--e-out);transition-delay:calc(var(--i) * 28ms)}
+html.live .foot.in .foot__mark .ch{transform:none}
+.foot__base{grid-column:1/-1;margin-top:40px;position:relative;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;letter-spacing:-0.03em;color:rgba(255,255,255,.56)}
+.foot__base::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-d)}
+.foot__base img{width:88px;height:28px}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:flex;flex-direction:column;padding:var(--htop) var(--margin) 32px;
+  clip-path:polygon(0 0,100% 0,100% 0,0 0);visibility:hidden;transition:clip-path .9s var(--e-out),visibility 0s .9s}
+html.menu-open .menu{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);visibility:visible;transition:clip-path 1s var(--e-out),visibility 0s}
+html.menu-open{overflow:hidden}
+.menu__top{height:calc(var(--hh) - 2 * var(--htop));display:flex;align-items:center;justify-content:space-between}
+.menu__top img{width:88px;height:28px}
+.menu__close{height:40px;font-size:14px;letter-spacing:-0.03em;padding:0 6px}
+.menu nav{margin-top:auto;display:flex;flex-direction:column;border-bottom:1px solid var(--line-d)}
+.menu nav a{border-top:1px solid var(--line-d);padding:14px 0;font-size:clamp(30px,6vw,56px);letter-spacing:-0.045em;line-height:105%;display:flex;gap:20px;align-items:baseline}
+.menu nav a span{font-size:14px;letter-spacing:-0.03em;width:40px;flex:none}
+.menu__tel{margin-top:22px;font-size:18px;letter-spacing:-0.04em;color:rgba(255,255,255,.72)}
+.menu__tel a{color:#fff}
+
+.probe{position:fixed;left:8px;top:calc(var(--hh) + 8px);z-index:9999;font:600 12px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.8);padding:6px 8px;white-space:pre;pointer-events:none}
+
+/* ---------- medium screens: nav folds into Menu ---------- */
+@media (max-width:1199px){
+  .hd__nav{display:none}
+  .hd__menu{display:inline-flex;align-items:center}
+  .panel--right{grid-column:8/13}
+  .panel--left{grid-column:1/6}
+}
+
+/* ---------- phones (reference: <=768 gap 12 / margin 16, logo-only header; here mark + Menu + Book + Call) ---------- */
+@media (max-width:809.98px){
+  :root{--gap:12px;--margin:16px;--hh:64px;--htop:12px}
+  .hd__word{display:none}
+  .hd__logo{flex:0 0 auto}
+  .hd__act{border-left:0;padding-left:0;gap:6px}
+  .hd__mark,.hd__mark img,.menu__top img{width:76px;height:auto}
+  .btn{height:38px;padding:0 13px;font-size:15px}
+  .btn .ar{display:none}
+  .hd__menu{font-size:15px;padding:0 4px 0 6px}
+  .dl{display:none}.ml{display:inline}
+  .ruler{left:3px;width:9px;top:calc(var(--hh) + 14px);bottom:18px}
+  .ruler__maj{width:8px}
+  .hero-ui{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .hero-ui__left,.hero-ui__right{grid-column:1/-1}
+  .hero-ui__title{font-size:46px;line-height:96%}
+  .hero-ui__caption{font-size:15px;text-indent:0;margin-top:14px}
+  .hero-ui__right{min-height:0;margin-top:20px;gap:8px}
+  .hero-ui__text,.hero-ui__meta{font-size:15px}
+  .hero-ui__meta{column-gap:14px}
+  .grade{background:linear-gradient(0deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,0) 58%)}
+  .fcap{font-size:15px;bottom:calc(24px + env(safe-area-inset-bottom));gap:14px}
+  .panels{padding-top:calc(var(--hh) + 8px)}
+  .panel--right,.panel--left{grid-column:1/-1}
+  .panel__text{font-size:22px;text-indent:0}
+  .panel__bar{margin-bottom:18px}
+  .panel__body{gap:18px}
+  .specs{gap:8px;padding-top:10px}
+  .specs__row{grid-template-columns:6px 112px auto;font-size:13px}
+  .specs__value{text-align:left}
+  .sec{--pt:92px;padding-bottom:92px}
+  .sec__head{margin-bottom:36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .sec__head .meta{padding-bottom:0}
+  .sec__title{font-size:48px}
+  .meta{font-size:15px}
+  .lead{font-size:23px;text-indent:48px}
+  .body{font-size:16px;text-indent:48px}
+  .statement{--pt:100px;padding-bottom:100px}
+  .statement .meta,.statement blockquote,.statement .by{grid-column:1/-1}
+  .statement .meta{padding:0 0 18px}
+  .statement p.q{font-size:31px;text-indent:48px}
+  .statement .by{margin-top:26px}
+  .svc__row{grid-template-columns:34px 1fr 84px;column-gap:12px;padding:15px 0}
+  .svc__n{grid-column:1;font-size:14px;padding-top:4px}
+  .svc__name{grid-column:2;font-size:22px}
+  .svc__line{grid-column:2;grid-row:2;font-size:14.5px;text-indent:0;padding-top:6px;line-height:128%}
+  .svc__img{grid-column:3;grid-row:1/3;aspect-ratio:1/1}
+  .proof{--pt:76px;padding-bottom:76px}
+  .proof .figs{grid-template-columns:1fr 1fr;row-gap:36px}
+  .fig{padding:0 0 0 12px;gap:10px}
+  .fig:nth-child(3){padding-left:0}.fig:nth-child(3)::before{display:none}
+  .fig__n{font-size:68px}
+  .fig__l{font-size:14.5px}
+  .how__left,.how__steps{grid-column:1/-1}
+  .how__left{gap:0}
+  .how__cost{order:3;margin-top:36px}
+  .how__cost h3{font-size:26px}
+  .step{grid-template-columns:48px 1fr;padding:18px 0 20px}
+  .step .meta{padding-top:6px}
+  .step h3{font-size:27px}
+  .step p{font-size:15.5px;margin-top:8px}
+  .about__w{grid-column:1/-1;margin-bottom:28px}.about__fr{aspect-ratio:4/3}
+  .about__text{grid-column:1/-1;gap:24px}
+  .revs{grid-column:1/-1;grid-template-columns:1fr;row-gap:30px}
+  .rev{padding:0;gap:14px}.rev::before{display:none}
+  .rev p{font-size:20px;text-indent:36px;margin-top:10px}
+  .rev footer{font-size:14.5px}
+  .area__left,.map{grid-column:1/-1}
+  .map{margin-top:32px;font-size:15px}
+  .qa{grid-template-columns:34px 1fr;padding:18px 0 20px;column-gap:12px}
+  .qa .meta{grid-column:1;padding-top:3px}
+  .qa h3{grid-column:2;font-size:22px}
+  .qa p{grid-column:2;font-size:15.5px;text-indent:0;padding-top:8px}
+  .foot{--pt:72px}
+  .foot__col{grid-column:1/-1!important;padding:14px 0 0;margin-bottom:22px}
+  .foot__col::before{display:block!important;left:0;right:0;bottom:auto;width:auto;height:1px}
+  .foot__mark{margin-top:36px;font-size:19.4vw;white-space:normal;line-height:.88}
+  .foot__base{margin-top:28px}
+  .menu nav a{font-size:34px}
+}
+@media (max-width:359.98px){
+  .hero-ui__title{font-size:39px}
+  .btn{padding:0 9px;font-size:14px}
+  .hd__mark,.hd__mark img{width:64px}
+}
+@media (min-width:810px) and (max-height:640px){
+  .hero-ui__title{font-size:clamp(40px,10vh,96px)}
+  .hero-ui__right{min-height:0}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="hglass dark" id="hglass" aria-hidden="true"></div>
+<header class="hd hd--blend" id="hdBlend">
+  <div class="hd__col hd__logo"><a class="hd__word" href="#top">Climate Home Solutions</a></div>
+  <nav class="hd__col hd__nav" aria-label="Main"><a class="u" href="#services">Services</a><a class="u" href="#how">How it works</a></nav>
+  <nav class="hd__col hd__nav" aria-label="More"><a class="u" href="#reviews">Reviews</a><a class="u" href="#contact">Contact</a></nav>
+  <div class="hd__col hd__act">
+    <button class="hd__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="btn btn--book" href="book/"><span class="dl">Book online</span><span class="ml">Book</span></a>
+    <span class="btn btn--call ghost" aria-hidden="true"><span class="dl">Call (475) 228-4977</span><span class="ml">Call</span></span>
+  </div>
+  <span class="hd__line" aria-hidden="true"></span>
+</header>
+<div class="hd hd--solid">
+  <div class="hd__col hd__logo"><a class="hd__mark" href="#top" aria-label="Climate Home Solutions, back to top"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"></a></div>
+  <div class="hd__col hd__nav ghost" aria-hidden="true"><span>Services</span><span>How it works</span></div>
+  <div class="hd__col hd__nav ghost" aria-hidden="true"><span>Reviews</span><span>Contact</span></div>
+  <div class="hd__col hd__act">
+    <span class="hd__menu ghost" aria-hidden="true">Menu</span>
+    <span class="btn btn--book ghost" aria-hidden="true"><span class="dl">Book online</span><span class="ml">Book</span></span>
+    <a class="btn btn--call" href="tel:+14752284977"><span class="dl">Call (475) 228-4977</span><span class="ml">Call</span></a>
+  </div>
+</div>
+
+<div class="ruler" id="ruler" aria-hidden="true"><div class="ruler__scale" id="rulerScale"></div><div class="ruler__hg" id="rulerHg"></div><div class="ruler__mk" id="rulerMk"></div></div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu__top"><img src="../img/mark-roof-snowflake.png" alt="Climate Home Solutions" width="528" height="168"><button class="menu__close" id="menuClose" type="button">Close</button></div>
+  <nav aria-label="Menu">
+    <a href="#services"><span>(01)</span>Services</a>
+    <a href="#how"><span>(02)</span>How it works</a>
+    <a href="#about"><span>(03)</span>About</a>
+    <a href="#reviews"><span>(04)</span>Reviews</a>
+    <a href="#contact"><span>(05)</span>Where we work</a>
+    <a href="#faq"><span>(06)</span>Questions</a>
+  </nav>
+  <p class="menu__tel">Call or text <a class="u" href="tel:+14752284977">(475) 228-4977</a>, or <a class="u" href="book/">book online</a>.</p>
+</div>
+
+<main>
+<!-- HERO: film 1 "Switched on" scrubbed, a slow deep blur-dissolve into film 2 "Where the cold comes from", two service panels -->
+<section class="hero" id="hero" aria-label="A scroll-controlled film: a mini split Climate Home Solutions installed in a green room switches on as morning light comes in, then dissolves into a copper refrigerant line where frost creeps along the copper"
+  data-d1="../img/film-split-d/" data-m1="../img/film-split-m/" data-d2="../img/film-copper-d/" data-m2="../img/film-copper-m/" data-n1="96" data-n2="96">
+  <div class="hero__sticky" id="fpin">
+    <div class="hero__media intro" id="media">
+      <picture class="poster"><source media="(orientation: portrait)" srcset="../img/film-split-m/f000.jpg"><img src="../img/film-split-d/f000.jpg" alt="" fetchpriority="high" width="1280" height="720"></picture>
+      <canvas class="fcan" id="c2" aria-hidden="true"></canvas>
+      <canvas class="fcan" id="c1" aria-hidden="true"></canvas>
+      <div class="vig" aria-hidden="true"></div>
+      <div class="grade" id="grade" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-ui grid" id="heroUi">
+      <div class="hero-ui__left">
+        <h1 class="hero-ui__title" aria-label="Warm all winter. Cool all summer."><span class="ln" data-split="char" aria-hidden="true">Warm all winter.</span><span class="ln" data-split="char" data-cont aria-hidden="true">Cool all summer.</span></h1>
+        <p class="hero-ui__caption" data-split="word">Boilers, furnaces, heat pumps, mini splits and central air, from Aneudy Tavarez and his New Britain team.</p>
+      </div>
+      <div class="hero-ui__right">
+        <p class="hero-ui__text" data-split="word">★★★★★ 5.0 on Google from 7 reviews</p>
+        <div class="hero-ui__meta">
+          <span data-split="word">(Heating &amp; cooling)</span>
+          <span data-split="word">(New Britain, Connecticut)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fcap" id="fcap1" aria-hidden="true"><span data-split="word">(01)</span><span data-split="word">Switched on</span></div>
+    <div class="fcap" id="fcap2" aria-hidden="true"><span data-split="word">(02)</span><span data-split="word">Where the cold comes from</span></div>
+
+    <div class="panels grid" id="panels">
+      <div class="panel panel--right" id="panelRight">
+        <div class="panel__bar"></div>
+        <div class="panel__body">
+          <p class="panel__text" data-split="word">Cool rooms, whatever the summer brings.</p>
+          <div class="specs">
+            <div class="specs__row"><span class="specs__bar"></span><span>Central air</span><span class="specs__value">Install · Repair</span></div>
+            <div class="specs__row"><span class="specs__bar"></span><span>Mini splits</span><span class="specs__value">Ductless</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel--left" id="panelLeft">
+        <div class="panel__bar"></div>
+        <div class="panel__body">
+          <p class="panel__text" data-split="word">Heat that comes back on, all winter.</p>
+          <div class="specs">
+            <div class="specs__row"><span class="specs__bar"></span><span>Boilers</span><span class="specs__value">Gas · Combi</span></div>
+            <div class="specs__row"><span class="specs__bar"></span><span>Furnaces</span><span class="specs__value">Gas · Oil</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT: a black curtain whose edge swings flat over the copper film -->
+<section class="sec sec--dark statement grid" id="statement" data-tone="dark" data-blade="curtain" aria-label="A customer's words">
+  <i class="edge" aria-hidden="true"></i>
+  <p class="meta" data-split="mask" data-head>(Google)</p>
+  <blockquote>
+    <p class="q" data-split="mask" data-head>“Aneudy Tavarez answered his phone on a Saturday and came the next day on a Sunday morning.”</p>
+  </blockquote>
+  <p class="by meta fd">(Paula Pressman)</p>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec--pale grid" id="services" data-tone="pale" data-blade="r">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="sec__head"><p class="meta fd">(Index)</p><h2 class="sec__title" data-split="mask" data-head>Services</h2></div>
+  <ol class="svc" data-seq>
+    <li class="svc__row hl"><span class="svc__n fd">(01)</span><h3 class="svc__name mk">Air conditioning</h3><p class="svc__line fd">Central air installed, replaced and repaired.</p><img class="svc__img" src="../img/bryant-condenser-deck.jpg" alt="A Bryant central air condenser on its pad beside a white deck" loading="lazy" width="750" height="1000"></li>
+    <li class="svc__row hl"><span class="svc__n fd">(02)</span><h3 class="svc__name mk">Boilers</h3><p class="svc__line fd">Gas and combi, replaced or leak-fixed.</p><img class="svc__img" src="../img/gas-boiler-basement.jpg" alt="A gas boiler with new piping in a stone basement" loading="lazy" width="1290" height="1549"></li>
+    <li class="svc__row hl"><span class="svc__n fd">(03)</span><h3 class="svc__name mk">Furnaces</h3><p class="svc__line fd">Gas and oil, with new ductwork where needed.</p><img class="svc__img" src="../img/furnace-ductwork.jpg" alt="A new Bryant furnace with silver supply ductwork in a basement" loading="lazy" width="750" height="1000"></li>
+    <li class="svc__row hl"><span class="svc__n fd">(04)</span><h3 class="svc__name mk">Heat pumps</h3><p class="svc__line fd">Heat and cool from one outdoor unit.</p><img class="svc__img" src="../img/heat-pump-fenced.jpg" alt="An outdoor heat pump unit inside a small fence beside a house" loading="lazy" width="1290" height="1565"></li>
+    <li class="svc__row hl"><span class="svc__n fd">(05)</span><h3 class="svc__name mk">Ductless mini splits</h3><p class="svc__line fd">Quiet comfort where the ducts don't reach.</p><img class="svc__img" src="../img/mini-split-outdoor.jpg" alt="A mini split's outdoor unit mounted on a brick wall by a patio" loading="lazy" width="562" height="1000"></li>
+    <li class="svc__row hl"><span class="svc__n fd">(06)</span><h3 class="svc__name mk">Thermostats</h3><p class="svc__line fd">Fitted and set up with your system.</p></li>
+    <li class="svc__row hl"><span class="svc__n fd">(07)</span><h3 class="svc__name mk">Repairs and maintenance</h3><p class="svc__line fd">Tune-ups and fixes that keep it running.</p><img class="svc__img" src="../img/before-after-pipes.jpg" alt="Boiler piping before and after a repair" loading="lazy" width="1000" height="872"></li>
+  </ol>
+</section>
+
+<!-- PROOF FIGURES -->
+<section class="sec sec--dark proof grid" id="proof" data-tone="dark" data-blade="l" aria-label="At a glance">
+  <div class="figs" data-seq>
+    <div class="fig"><span class="tick fd" aria-hidden="true"></span><span class="fig__n mk"><span data-count="7">7</span></span><p class="fig__l fd">services under one roof</p></div>
+    <div class="fig"><span class="tick fd" aria-hidden="true"></span><span class="fig__n mk"><span data-count="6">6</span></span><p class="fig__l fd">days a week</p></div>
+    <div class="fig"><span class="tick fd" aria-hidden="true"></span><span class="fig__n mk"><span data-count="7" data-suffix="am">7am</span></span><p class="fig__l fd">start, Monday to Saturday</p></div>
+    <div class="fig"><span class="tick fd" aria-hidden="true"></span><span class="fig__n mk"><span data-count="3">3</span></span><p class="fig__l fd">fuels: gas, oil, electric</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS + WHAT IT COSTS -->
+<section class="sec sec--pale grid" id="how" data-tone="pale" data-blade="r">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="how__left">
+    <div><h2 class="sec__title" data-split="mask" data-head>How it works</h2></div>
+    <div class="how__cost hl" data-seq>
+      <h3 class="mk">What it costs</h3>
+      <p class="body fd" style="text-indent:0">Every home is different, so every job gets its own quote.</p>
+    </div>
+  </div>
+  <ol class="how__steps" data-seq>
+    <li class="step hl"><span class="meta fd">(01)</span><h3 class="mk">Call, text or book.</h3><p class="fd">Name, town, and the problem.</p></li>
+    <li class="step hl"><span class="meta fd">(02)</span><h3 class="mk">We take a look.</h3><p class="fd">Options explained in plain words.</p></li>
+    <li class="step hl"><span class="meta fd">(03)</span><h3 class="mk">You get a quote.</h3><p class="fd">A clear price before work starts.</p></li>
+    <li class="step hl"><span class="meta fd">(04)</span><h3 class="mk">Done properly.</h3><p class="fd">Fixed, and cleaned up after.</p></li>
+  </ol>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec--dark grid" id="about" data-tone="dark" data-blade="l">
+  <div class="about__w" data-seq><div class="about__fr"><img class="about__img" src="../img/orven-navien.jpg" alt="A Navien unit and furnace piping installed in a New Britain basement, with new copper and black pipe" loading="lazy" width="590" height="787"><span class="about__cap">(Basement, New Britain)</span></div></div>
+  <div class="about__text">
+    <div><p class="meta fd" style="margin-bottom:18px">(Owner-run)</p><h2 class="sec__title" data-split="mask" data-head>About</h2></div>
+    <div data-seq>
+      <p class="lead" data-split="mask">A local company, founded in New Britain by Aneudy Tavarez.</p>
+      <p class="body fd" style="margin-top:28px">You deal with the owner: he answers, explains what he finds and stands behind the work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec--pale grid" id="reviews" data-tone="pale" data-blade="r">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="sec__head"><p class="meta fd">(Google)</p><h2 class="sec__title" data-split="mask" data-head>Reviews</h2></div>
+  <div class="revs" data-seq>
+    <article class="rev"><div><span class="rev__stars fd" aria-label="5 stars">★★★★★</span><p class="fd">“My old boiler stopped working suddenly, so I called Aneudy. He came the same day to assess the situation but I had to get a new one. The next day, he replaced it. He worked fast and efficiently.”</p></div><footer class="hl fd"><span>Jaime Garay</span><span>(A year ago)</span></footer></article>
+    <article class="rev"><div><span class="rev__stars fd" aria-label="5 stars">★★★★★</span><p class="fd">“Had AC unit installed for a very reasonable price. Will refer to family and friends.”</p></div><footer class="hl fd"><span>Rosa Hernadez</span><span>(A year ago)</span></footer></article>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="sec sec--dark grid" id="contact" data-tone="dark" data-blade="l">
+  <div class="area__left" data-seq>
+    <p class="meta fd">(Area)</p>
+    <h2 class="sec__title" data-split="mask" data-head>Where we work</h2>
+    <p class="lead fd" style="text-indent:0">Based in New Britain, working in homes around central Connecticut.</p>
+    <p class="body fd">Not sure about your town? <a class="u" href="tel:+14752284977">Call or text</a>.</p>
+  </div>
+  <div class="map" data-seq role="img" aria-label="Service-area map goes here"><i></i><i></i><i></i><i></i><span class="fd">(Service-area map goes here)</span></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec--pale grid" id="faq" data-tone="pale" data-blade="r">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="sec__head"><p class="meta fd">(FAQ)</p><h2 class="sec__title" data-split="mask" data-head>Questions</h2></div>
+  <div class="faq" data-seq>
+    <div class="qa hl"><span class="meta fd">(01)</span><h3 class="mk">What do you work on?</h3><p class="fd">Every kind of heating and cooling, new installs to tune-ups.</p></div>
+    <div class="qa hl"><span class="meta fd">(02)</span><h3 class="mk">When are you open?</h3><p class="fd">Monday to Friday 7am to 6pm, Saturday 7am to 2pm.</p></div>
+    <div class="qa hl"><span class="meta fd">(03)</span><h3 class="mk">How do I get a quote?</h3><p class="fd">Call, text or book online, and we'll arrange a visit.</p></div>
+    <div class="qa hl"><span class="meta fd">(04)</span><h3 class="mk">Do you replace whole systems?</h3><p class="fd">Yes, including new ductwork where it's needed.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="sec sec--dark foot grid" id="foot" data-tone="dark" data-blade="l">
+  <div class="foot__cols">
+    <div class="foot__col"><p class="meta">(Contact)</p><a class="u" href="tel:+14752284977">(475) 228-4977, call or text</a><a class="u" href="mailto:climatehomesolutions@gmail.com">climatehomesolutions@gmail.com</a><a class="u" href="https://www.instagram.com/climatehomesolutions/" rel="noopener">Instagram</a></div>
+    <nav class="foot__col" aria-label="Footer"><p class="meta">(Pages)</p><a class="u" href="#services">Services</a><a class="u" href="#reviews">Reviews</a><a class="u" href="#how">How it works</a><a class="u" href="book/">Book online</a></nav>
+  </div>
+  <p class="foot__mark" id="footMark" aria-label="Climate Home Solutions">Climate Home Solutions</p>
+  <div class="foot__base"><span>Climate Home Solutions LLC · New Britain, Connecticut</span><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168" loading="lazy"></div>
+</footer>
+
+<script>
+(() => {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const io3 = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // the scrubbed curve, cubic in-out (.65,0,.35,1 family)
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const root = document.documentElement;
+  const QS = location.search;
+
+  /* ---------- split reveal (reference: words, chars; stagger capped so the last delay stays <= 0.5s) ---------- */
+  function splitReveal(el, mode, start) {
+    const text = el.textContent.trim();
+    el.textContent = '';
+    const words = text.split(/\s+/);
+    let i = start || 0;
+    words.forEach((w0, idx) => { let w = w0;
+      if (mode === 'char') {
+        const wd = document.createElement('span'); wd.className = 'wd';
+        for (const ch of Array.from(w)) { const s = document.createElement('span'); s.className = 'rw'; s.style.setProperty('--i', i++); s.textContent = ch; wd.appendChild(s); }
+        el.appendChild(wd);
+      } else if (mode === 'mask') {         // chapters: each word rises from behind its own mask, like light past a blade
+        if (w.startsWith('“')) { const h = document.createElement('span'); h.className = 'mw hang'; const hi = document.createElement('span'); hi.className = 'rm'; hi.style.setProperty('--i', i); hi.textContent = '“'; h.appendChild(hi); el.appendChild(h); w = w.slice(1); }
+        const m = document.createElement('span'); m.className = 'mw'; const s = document.createElement('span'); s.className = 'rm'; s.style.setProperty('--i', i++); s.textContent = w; m.appendChild(s); el.appendChild(m);
+      } else {
+        const s = document.createElement('span'); s.className = 'rw'; s.style.setProperty('--i', i++);
+        if (w.startsWith('“')) { const h = document.createElement('span'); h.className = 'hang'; h.textContent = '“'; s.appendChild(h); s.appendChild(document.createTextNode(w.slice(1))); }
+        else s.textContent = w;
+        el.appendChild(s);
+      }
+      if (idx < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return i;
+  }
+  let lastCharEnd = 0;
+  document.querySelectorAll('[data-split]').forEach((el) => {
+    const n = splitReveal(el, el.dataset.split, el.hasAttribute('data-cont') ? lastCharEnd : 0);
+    if (el.dataset.split === 'char') lastCharEnd = n;
+  });
+  const setStagger = (el, n, base) => el.style.setProperty('--stagger', Math.min(base, 0.5 / Math.max(1, n - 1)) + 's');
+  const title = document.querySelector('.hero-ui__title');
+  setStagger(title, title.querySelectorAll('.rw').length, 0.025);
+  document.querySelectorAll('[data-split="word"]').forEach((el) => setStagger(el, el.querySelectorAll('.rw').length, 0.06));
+  document.querySelectorAll('[data-split="mask"]').forEach((el) => setStagger(el, el.querySelectorAll('.rm').length, 0.06));
+
+  // masked lines: wrap contents once; rows get a 70ms stagger (capped at .5s)
+  document.querySelectorAll('.mk').forEach((el) => { const i = document.createElement('span'); i.className = 'mk__i'; while (el.firstChild) i.appendChild(el.firstChild); el.appendChild(i); });
+  document.querySelectorAll('[data-seq]').forEach((seq) => { [...seq.children].forEach((c, k) => c.style.setProperty('--d', Math.min(k * 0.07, 0.5) + 's')); });
+  // the footer wordmark: per-character rise from a mask, one mask per word
+  const fm = document.getElementById('footMark'); { let i = 0; const words = fm.textContent.trim().split(' '); fm.textContent = '';
+    words.forEach((w, k) => { const wl = document.createElement('span'); wl.className = 'wl'; wl.setAttribute('aria-hidden', 'true');
+      for (const ch of w) { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = ch; wl.appendChild(s); }
+      fm.appendChild(wl); if (k < words.length - 1) fm.appendChild(document.createTextNode(' ')); }); }
+
+  /* ---------- class toggles that must really animate: Chrome sometimes drops class-triggered transitions on fresh loads,
+     so check that something started and, if not, replay once two frames later ---------- */
+  function arm(el, cls, on) {
+    if (el.classList.contains(cls) === on) return;
+    el.classList.toggle(cls, on);
+    if (!on || !el.getAnimations) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!el.classList.contains(cls)) return;
+      if (el.getAnimations({ subtree: true }).length) return;
+      if ((el._replays || 0) >= 2) return; el._replays = (el._replays || 0) + 1;
+      el.classList.remove(cls); void el.offsetWidth; getComputedStyle(el).opacity;
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add(cls)));
+    }));
+  }
+
+  /* ---------- menu (opens through the same blade, top to bottom) ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const openMenu = (o) => { root.classList.toggle('menu-open', o); menuBtn.setAttribute('aria-expanded', o); if (o) document.getElementById('menuClose').focus(); else menuBtn.focus({ preventScroll: true }); };
+  menuBtn.addEventListener('click', () => openMenu(true));
+  document.getElementById('menuClose').addEventListener('click', () => openMenu(false));
+  document.getElementById('menu').querySelectorAll('a').forEach((a) => a.addEventListener('click', () => openMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) openMenu(false); });
+
+  /* ---------- counters: true figures count up when they arrive (stepped ~30fps, one shot, reset when they leave below) ---------- */
+  function runCount(el) {
+    const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1100; let last = -1, lastT = 0;
+    const step = (t) => { if (!el._counting) return; if (t - lastT < 32 && t - t0 < dur) { requestAnimationFrame(step); return; } lastT = t;
+      const v = Math.max(1, Math.round(to * (1 - Math.pow(1 - clamp((t - t0) / dur), 3)))); if (v !== last) { el.textContent = v + suf; last = v; }
+      if (t - t0 < dur) requestAnimationFrame(step); else { el.textContent = to + suf; el._counting = false; } };
+    el._counting = true; el.textContent = '1' + suf; requestAnimationFrame(step);
+  }
+
+  /* ---------- sequences inside a chapter: hairlines draw, masked lines rise, small text settles; reversible ---------- */
+  const seqIO = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target;
+    if (e.isIntersecting) { arm(el, 'in', true); if (el.classList.contains('figs')) el.querySelectorAll('[data-count]').forEach(runCount); }
+    else if (e.boundingClientRect.top > 0) { el.classList.remove('in'); el._replays = 0; el.querySelectorAll('[data-count]').forEach((c) => { c._counting = false; c.textContent = c.dataset.count + (c.dataset.suffix || ''); }); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-seq]').forEach((el) => seqIO.observe(el));
+  const splitIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) arm(e.target, 'reveal-active', true); else if (e.boundingClientRect.top > 0) e.target.classList.remove('reveal-active');
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-seq] [data-split]').forEach((el) => splitIO.observe(el));
+
+  /* ---------- the hero: two canvas films on one pinned stage ---------- */
+  const hero = document.getElementById('hero');
+  const pin = document.getElementById('fpin'), media = document.getElementById('media');
+  const c1 = document.getElementById('c1'), c2 = document.getElementById('c2');
+  const heroUi = document.getElementById('heroUi'), grade = document.getElementById('grade');
+  const fcap1 = document.getElementById('fcap1'), fcap2 = document.getElementById('fcap2');
+  const panelRight = document.getElementById('panelRight'), panelLeft = document.getElementById('panelLeft');
+  const textRight = panelRight.querySelector('.panel__text'), textLeft = panelLeft.querySelector('.panel__text');
+  const glass = document.getElementById('hglass'), hdBlend = document.getElementById('hdBlend');
+  const SCRUB1 = 3, FADE = 4, SCRUB2 = 5;            // stage heights: 13 in all (reference 3 + 3 + 5 + 1; the dissolve is one stage slower)
+  const BLUR1 = 128, BLUR2 = 56;                     // film 1 melts to 128px; film 2 condenses out of 56px
+  /* where each panel's paragraph may show (its top, in stage heights): on the black, off the copper line, below the header */
+  const ZONES = { land: { r: [0.28, 0.80], l: [0.12, 0.38] }, port: { r: [0.09, 0.23], l: [0.09, 0.23] } };
+  let ZONE = ZONES.land;
+  let portrait = innerHeight > innerWidth;
+  let W = 0, H = 0, dpr = 1, U = 1, VW = 1, heroTop = 0, O = 100;
+
+  function Film(canvas, base, n) {
+    const f = { canvas, ctx: canvas.getContext('2d'), base, N: n, frames: new Array(n), loaded: 0, frame: -1, key: '', draws: 0 };
+    f.load = (i) => new Promise((res) => {
+      if (f.frames[i]) return res();
+      const im = new Image(); im.decoding = 'async'; im.src = f.base + 'f' + String(i).padStart(3, '0') + '.jpg';
+      im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { f.frames[i] = im; f.loaded++; dirty = true; schedule(); res(); });
+      im.onerror = () => res();
+    });
+    f.near = (i) => { if (f.frames[i]) return f.frames[i]; for (let d = 1; d < f.N; d++) { if (f.frames[i - d]) return f.frames[i - d]; if (f.frames[i + d]) return f.frames[i + d]; } return null; };
+    f.cover = (im, alpha) => { const c = f.canvas, s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+      f.ctx.globalAlpha = alpha; f.ctx.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h); };
+    // locked / near-locked camera (split, copper): blend the two neighbouring frames for a smooth scrub
+    f.draw = (fp, blurPx) => {
+      const fi = fp * (f.N - 1), i0 = Math.floor(fi), t = fi - i0, a = f.near(i0), b = f.near(Math.min(f.N - 1, i0 + 1));
+      f.frame = Math.round(fi);
+      if (!a) return false;
+      const key = i0 + ':' + t.toFixed(3) + ':' + f.loaded + ':' + (blurPx || 0).toFixed(1) + ':' + f.canvas.width;
+      if (key === f.key) return false;
+      f.key = key; f.draws++;
+      if (blurPx > 0.4 && f.blurDraw(a, blurPx)) { f.ctx.globalAlpha = 1; return true; }
+      f.cover(a, 1); if (b && b !== a && t > .02) f.cover(b, t); f.ctx.globalAlpha = 1; return true;
+    };
+    return f;
+  }
+
+  /* Blur for the dissolve, drawn into the canvas (no live CSS filter on a full-screen layer): the held frame is shrunk to 1/8 of the
+     stage, box-blurred three times per level in JS (a Gaussian), cached once per frame and size, and the two nearest levels are
+     cross-faded while scaled up. */
+  const SIG = [0, 6, 16, 36, 72, 128];
+  function boxBlur(src, w, h, r) {
+    const out = new Uint8ClampedArray(src.length), tmp = new Uint8ClampedArray(src.length);
+    const pass = (inp, outp, horiz) => {
+      const len = horiz ? w : h, lines = horiz ? h : w, div = 2 * r + 1;
+      for (let l = 0; l < lines; l++) {
+        let sr = 0, sg = 0, sb = 0;
+        const idx = (k) => { k = k < 0 ? 0 : k >= len ? len - 1 : k; return horiz ? (l * w + k) * 4 : (k * w + l) * 4; };
+        for (let k = -r; k <= r; k++) { const j = idx(k); sr += inp[j]; sg += inp[j + 1]; sb += inp[j + 2]; }
+        for (let k = 0; k < len; k++) {
+          const o = idx(k); outp[o] = sr / div; outp[o + 1] = sg / div; outp[o + 2] = sb / div; outp[o + 3] = 255;
+          const a = idx(k - r), b = idx(k + r + 1); sr += inp[b] - inp[a]; sg += inp[b + 1] - inp[a + 1]; sb += inp[b + 2] - inp[a + 2];
+        }
+      }
+    };
+    let a = src;
+    for (let p = 0; p < 3; p++) { pass(a, tmp, true); pass(tmp, out, false); a = out.slice(); }
+    return a;
+  }
+  function attachBlur(f) {
+    let cacheKey = '', levels = [];
+    f.prep = (im) => {
+      const k = im.src + '|' + f.canvas.width + 'x' + f.canvas.height;
+      if (k !== cacheKey) {
+        cacheKey = k; levels = [];
+        const sw = Math.max(24, Math.round(W / 8)), sh = Math.max(24, Math.round(H / 8));
+        const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh; const sx = sc.getContext('2d', { willReadFrequently: true });
+        const s = Math.max(sw / im.naturalWidth, sh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+        sx.imageSmoothingQuality = 'high'; sx.drawImage(im, (sw - w) / 2, (sh - h) / 2, w, h);
+        const base = sx.getImageData(0, 0, sw, sh);
+        for (let L = 1; L < SIG.length; L++) {
+          const data = boxBlur(base.data, sw, sh, Math.max(1, Math.round(SIG[L] / 8)));
+          const lc = document.createElement('canvas'); lc.width = sw; lc.height = sh;
+          lc.getContext('2d').putImageData(new ImageData(data, sw, sh), 0, 0); levels[L] = lc;
+        }
+      }
+    };
+    f.blurDraw = (im, b) => {
+      f.prep(im);
+      let L = 0; while (L < SIG.length - 2 && b >= SIG[L + 1]) L++;
+      const t = clamp((b - SIG[L]) / (SIG[L + 1] - SIG[L]));
+      const ctx = f.ctx, c = f.canvas; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      if (L === 0) f.cover(im, 1); else { ctx.globalAlpha = 1; ctx.drawImage(levels[L], 0, 0, c.width, c.height); }
+      ctx.globalAlpha = t; ctx.drawImage(levels[L + 1], 0, 0, c.width, c.height); ctx.globalAlpha = 1;
+      return true;
+    };
+  }
+
+  let dirty = true, scheduled = false, f1, f2, lastTone = '', lastScrolled = null;
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(tick); } };
+  const probe = hero._probe = { get f1() { return f1 && { frame: f1.frame, loaded: f1.loaded, N: f1.N, draws: f1.draws }; }, get f2() { return f2 && { frame: f2.frame, loaded: f2.loaded, N: f2.N, draws: f2.draws }; }, p1: 0, p2: 0, p3: 0, worst: 0, rm: matchMedia('(prefers-reduced-motion: reduce)').matches, blades: [] };
+
+  /* ---------- the louver blade: every chapter arrives through one wide angled blade that swings flat (scrubbed, reversible) ---------- */
+  const blades = [...document.querySelectorAll('[data-blade]')].map((el) => {
+    const prev = el.tagName === 'FOOTER' ? document.querySelector('main').lastElementChild : el.previousElementSibling;
+    return { el, kind: el.dataset.blade, top: 0, key: '', open: false, dim: prev && prev.querySelector(':scope > .dim'), edge: el.querySelector(':scope > .edge'), dimKey: '', heads: [...el.querySelectorAll('[data-head]')], fades: [...el.querySelectorAll(':scope > .fd, :scope > .sec__head .fd, :scope > div > div > .fd')], p: 0 };
+  });
+  probe.blades = blades;
+  function placeBlade(b, sy) {
+    const top = b.top - sy; let p, L, R;
+    if (b.kind === 'curtain') {                     // over the pinned copper film: rises one full screen, its edge swinging flat
+      p = clamp((U - top) / U); const e = io3(p), S = Math.min(0.26 * VW, 0.45 * U);
+      L = S * (1 - e) < 1 ? 0 : S * (1 - e); R = 0;     // lies flat (and stops repainting) for the last few frames
+    } else {                                        // between chapters: the edge pivots about 70% across and lies flat by 28% of the screen
+      p = clamp((U - (top + O)) / (0.72 * U)); const e = io3(p), S = 2.4 * O;
+      L = O + S * (1 - e); R = O * e;
+      if (b.kind === 'l') { const t = L; L = R; R = t; }
+    }
+    b.p = p;
+    const key = L.toFixed(1) + '|' + R.toFixed(1);
+    if (key !== b.key) { b.key = key; b.el.style.clipPath = (b.kind === 'curtain' && L === 0) ? 'none' : `polygon(0 ${L.toFixed(1)}px,100% ${R.toFixed(1)}px,100% 100%,0 100%)`;
+      // the curtain's leading edge catches the light, so the blade reads even where it crosses the black of the film
+      if (b.edge) { const a = Math.atan2(R - L, VW), len = Math.hypot(VW, R - L); b.edge.style.transform = `translate(0,${(L + 1).toFixed(1)}px) rotate(${a.toFixed(5)}rad) scaleX(${(len / VW).toFixed(4)})`; b.edge.style.opacity = (p > 0 && p < 1 ? Math.min(1, 4 * (1 - p)) : 0).toFixed(3); } }
+    if (b.dim) { const d = (0.12 * Math.sin(Math.PI * p)).toFixed(3);   // the blade's shadow passes over the chapter it covers
+      if (d !== b.dimKey) { b.dimKey = d; b.dim.style.opacity = d; } }
+    // the chapter's headline condenses in once the blade is mostly open, and resets when it closes again
+    if (!b.open && p >= 0.55) { b.open = true; b.heads.forEach((h) => arm(h, 'reveal-active', true)); b.fades.forEach((h) => arm(h, 'in', true)); if (b.el.id === 'foot') arm(b.el, 'in', true); }
+    else if (b.open && p < 0.15) { b.open = false; b.heads.forEach((h) => h.classList.remove('reveal-active')); b.fades.forEach((h) => h.classList.remove('in')); if (b.el.id === 'foot') b.el.classList.remove('in'); }
+  }
+
+  /* ---------- the thermometer ruler ---------- */
+  const ruler = document.getElementById('ruler'), rulerHg = document.getElementById('rulerHg'), rulerMk = document.getElementById('rulerMk');
+  let RH = 1, maxY = 1, lastRuler = '';
+  function measureRuler() {
+    RH = ruler.clientHeight; maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    ruler.querySelectorAll('.ruler__maj').forEach((n) => n.remove());
+    const stops = [0, SCRUB1 * U, (SCRUB1 + FADE) * U, ...blades.map((b) => b.kind === 'curtain' ? b.top : b.top + O - 0.28 * U)];
+    for (const s of stops) { const m = document.createElement('div'); m.className = 'ruler__maj'; m.style.top = Math.round(clamp(s / maxY) * (RH - 1)) + 'px'; ruler.querySelector('.ruler__scale').appendChild(m); }
+  }
+
+  function size() {
+    const nowPortrait = innerHeight > innerWidth;
+    if (nowPortrait !== portrait && f1) { portrait = nowPortrait; for (const [f, d, m] of [[f1, hero.dataset.d1, hero.dataset.m1], [f2, hero.dataset.d2, hero.dataset.m2]]) { f.base = portrait ? m : d; f.frames = new Array(f.N); f.loaded = 0; f.key = ''; } startLoading(); }
+    W = pin.clientWidth; H = pin.clientHeight; U = pin.offsetHeight || innerHeight; VW = document.documentElement.clientWidth; ZONE = H > W ? ZONES.port : ZONES.land;
+    O = Math.min(0.07 * VW, 110);
+    dpr = Math.min(devicePixelRatio || 1, 3, 2560 / Math.max(W, H, 1));
+    const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    for (const c of [c1, c2]) if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+    heroTop = hero.getBoundingClientRect().top + scrollY;
+    for (const b of blades) { b.top = b.el.getBoundingClientRect().top + scrollY; b.key = ''; }
+    measureTones(); measurePanels(); measureRuler(); dirty = true; if (f1) { f1.key = ''; f2.key = ''; }
+  }
+
+  let tones = [];
+  function measureTones() { tones = blades.map((b) => ({ top: b.kind === 'curtain' ? b.top : b.top + O, tone: b.el.dataset.tone })); }
+
+  // panels travel with a 2D transform (measured once on resize, so scrolling never forces a layout)
+  let HH = 84, PH = new Map(), TOFF = 26;
+  function measurePanels() { HH = parseFloat(getComputedStyle(document.getElementById('panels')).paddingTop) || 84; for (const pn of [panelRight, panelLeft]) PH.set(pn, pn.offsetHeight); TOFF = textRight.offsetTop; }
+  /* a panel rises in, then drifts slowly while its words sit on the black (so they can be read), then leaves upward */
+  function placePanel(panel, sub, z) {
+    const h = PH.get(panel) || 400, start = U - HH + 60, end = -HH - h, hold = (z[0] + z[1]) / 2 * U - HH - TOFF, d = 0.05 * U;
+    let top;
+    if (sub < 0.3) { const t = sub / 0.3; top = start + (hold + d - start) * (1 - Math.pow(1 - t, 2)); }
+    else if (sub < 0.7) top = hold + d - 2 * d * (sub - 0.3) / 0.4;
+    else { const t = (sub - 0.7) / 0.3; top = hold - d + (end - hold + d) * t * t; }
+    const v = 'translateY(' + top.toFixed(1) + 'px)'; if (panel._t !== v) { panel._t = v; panel.style.transform = v; } return HH + top + TOFF;
+  }
+  function setReveal(el, on, exit) { if (on && !exit) arm(el, 'reveal-active', true); else el.classList.remove('reveal-active'); el.classList.toggle('reveal-exit', exit); }
+  function zoneReveal(panel, text, z, top) {
+    const lo = Math.max(z[0] * U, HH + 6), hi = z[1] * U, on = top <= hi && top >= lo, above = top < lo;
+    setReveal(text, on, above); panel.classList.toggle('on', on);
+  }
+  const setO = (el, v) => { const s = v.toFixed(3); if (el._o !== s) { el._o = s; el.style.opacity = s; } };
+  const setT = (el, v) => { if (el._t !== v) { el._t = v; el.style.transform = v; } };
+
+  let introDone = false;
+  function tick() {
+    scheduled = false;
+    const t0 = performance.now();
+    const sy = scrollY, y = sy - heroTop;
+    const p1 = clamp(y / (SCRUB1 * U)), p2 = clamp((y - SCRUB1 * U) / (FADE * U)), p3 = clamp((y - (SCRUB1 + FADE) * U) / (SCRUB2 * U));
+    probe.p1 = p1; probe.p2 = p2; probe.p3 = p3;
+
+    if (y < 12.2 * U) {
+      // film 1 scrubbed over p1; in the dissolve it holds its last frame and melts (blur builds first, then it fades)
+      if (p2 < 1) { if (f1.draw(p1, BLUR1 * io3(p2))) root.classList.add('f1ready'); }
+      const o1 = 1 - smooth(0.22, 1, p2);
+      setO(c1, o1); c1.style.visibility = o1 <= 0 ? 'hidden' : 'visible';
+      setO(grade, o1);
+      // film 2 condenses out of its own blur and settles from 1.08 to 1, then scrubs over the first 80% of p3
+      if (p2 > 0) f2.draw(clamp(p3 / 0.8), BLUR2 * (1 - smooth(0.35, 1, p2))); else f2.frame = 0;
+      const out = smooth(0.8, 1, p3);                 // the curtain closes over it: the copper recedes and dims
+      // film 2 stays composited (at 2%, under the opaque film 1) from load, so its first visible frame costs nothing new
+      setO(c2, Math.max(p2 > 0 ? 0 : 0.02, smooth(0.12, 0.88, p2) * (1 - 0.55 * out)));
+      setT(c2, 'scale(' + (1.08 - 0.08 * io3(p2)).toFixed(4) + ')');
+      if (introDone) setT(media, out > 0 ? 'scale(' + (1 - 0.06 * out).toFixed(4) + ')' : 'none');   // the copper chapter recedes as the curtain closes
+
+      // hero UI: on screen from load (owner rule), leaves at p1 0.8 -> 1 (fade, lift, word dissolve)
+      const uiFade = clamp((p1 - 0.8) / 0.2);
+      setO(heroUi, 1 - uiFade);
+      setT(heroUi, uiFade > 0 ? `translateY(${(-120 * uiFade).toFixed(1)}px)` : 'none');
+      heroUi.style.visibility = uiFade >= 1 ? 'hidden' : 'visible';
+      if (introDone) { if (uiFade <= 0.15) { heroUi.classList.remove('reveal-exit'); arm(heroUi, 'reveal-active', true); } else { heroUi.classList.remove('reveal-active'); heroUi.classList.add('reveal-exit'); } }
+      // film captions: (01) names film 1 as the UI leaves, (02) names film 2 as it resolves
+      setReveal(fcap1, p1 > 0.86 && p2 < 0.42, p2 >= 0.42);
+      setReveal(fcap2, p2 > 0.55, p3 > 0.1);
+      // spec panels slide through; each paragraph shows only while it sits on the black, never on the copper line or under the header
+      const subR = clamp(p3 / 0.44), subL = clamp((p3 - 0.46) / 0.44);   // slower than the reference, so a reader can follow
+      const tR = placePanel(panelRight, subR, ZONE.r), tL = placePanel(panelLeft, subL, ZONE.l);
+      zoneReveal(panelRight, textRight, ZONE.r, tR); zoneReveal(panelLeft, textLeft, ZONE.l, tL);
+    }
+
+    for (const b of blades) placeBlade(b, sy);   // cheap: each writes only when its edge actually moved
+
+    // header: the frost follows what is under it (dark over the films and black chapters, pale over pale); its hairline draws in once you scroll
+    let tone = 'dark'; const yy = sy + 40; for (const t of tones) if (t.top <= yy) tone = t.tone;
+    if (tone !== lastTone) { lastTone = tone; glass.classList.toggle('dark', tone === 'dark'); }
+    const sc = sy > 24; if (sc !== lastScrolled) { lastScrolled = sc; hdBlend.classList.toggle('scrolled', sc); }
+
+    // thermometer: the mercury rises cold to warm, the marker rides the scale
+    const pr = clamp(sy / maxY), rk = (pr * 1000) | 0;
+    if (rk + '' !== lastRuler) { lastRuler = rk + ''; rulerHg.style.clipPath = `inset(0 0 ${(100 - pr * 100).toFixed(2)}% 0)`; rulerMk.style.transform = `translateY(${(pr * (RH - 1)).toFixed(1)}px)`; }
+
+    dirty = false;
+    const dt = performance.now() - t0; if (dt > probe.worst) probe.worst = dt;
+  }
+
+  let loadToken = 0;
+  async function startLoading() {
+    const tok = ++loadToken; tok0 = tok;
+    const order = (f, steps) => { const q = []; for (const st of steps) for (let i = 0; i < f.N; i += st) if (!q.includes(i)) q.push(i); return q; };
+    const run = async (f, q) => { for (let k = 0; k < q.length; k += 6) { if (tok !== loadToken) return; await Promise.all(q.slice(k, k + 6).map(f.load)); } };
+    await f1.load(0); await f1.load(f1.N - 1); await f2.load(0);
+    warm();
+    await run(f1, order(f1, [8])); await run(f2, [f2.N - 1, ...order(f2, [8])]);
+    await run(f1, order(f1, [4, 2, 1])); await run(f2, order(f2, [4, 2, 1]));
+  }
+
+  /* ---------- warm-up while the visitor reads the first screen: prepare film 1's dissolve blur and run film 2's draw paths once
+     (sharp and blurred) on its canvas, which sits hidden under film 1. Arrival at the dissolve then does nothing for the first time. ---------- */
+  function warm() {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+    idle(() => {
+      if (tok0 !== loadToken) return;
+      const a = f1.frames[f1.N - 1], z = f2.frames[0];
+      if (a) f1.prep(a);
+      if (z && scrollY - heroTop < SCRUB1 * U) { f2.key = ''; f2.draw(0, BLUR2); f2.key = ''; f2.draw(0, 0); f2.key = ''; }
+      // the spec panels are drawn once inside the frame while every part of them is still transparent, so their first real entrance is cheap
+      if (scrollY - heroTop < SCRUB1 * U) {
+        for (const pn of [panelRight, panelLeft]) { pn._t = ''; pn.style.transform = 'translateY(' + Math.round(U * 0.3) + 'px)'; }
+        requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => { for (const pn of [panelRight, panelLeft]) pn._t = ''; schedule(); })));
+      }
+    }, { timeout: 1500 });
+  }
+  let tok0 = 0;
+
+  /* ---------- the opening: the film opens through a louver slit (1.5s), then the headline condenses in (from .35s) ---------- */
+  function intro() {
+    const atTop = scrollY < 10;
+    const finish = () => { if (introDone) return; introDone = true; media.classList.remove('intro'); media.style.clipPath = ''; media.style.transform = ''; media._t = ''; schedule(); };
+    if (!atTop || !media.animate) { finish(); return; }
+    const a = media.animate([
+      { clipPath: 'polygon(0% 54%,100% 47%,100% 47%,0% 54%)', transform: 'scale(1.1)' },
+      { clipPath: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%)', transform: 'scale(1)' }
+    ], { duration: 1500, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    media.classList.remove('intro');
+    a.onfinish = () => { a.cancel(); finish(); };
+    setTimeout(() => { arm(heroUi, 'reveal-active', true); }, 350);
+    setTimeout(finish, 2600);   // safety: never leave the film clipped
+  }
+
+  try {
+    f1 = Film(c1, portrait ? hero.dataset.m1 : hero.dataset.d1, +hero.dataset.n1);
+    f2 = Film(c2, portrait ? hero.dataset.m2 : hero.dataset.d2, +hero.dataset.n2);
+    attachBlur(f1); attachBlur(f2);
+    root.classList.add('live');
+    size();
+    startLoading();
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', () => { size(); schedule(); });
+    addEventListener('load', () => { size(); schedule(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { size(); schedule(); });
+    intro();
+    schedule();
+  } catch (err) { root.classList.remove('live'); media.classList.remove('intro'); hero._probeErr = String(err && err.message || err); }
+
+  /* ?probe: a small readout for checking a real phone; never shown to ordinary visitors */
+  if (/[?&]probe\b/.test(QS)) {
+    const box = document.createElement('div'); box.className = 'probe'; document.body.appendChild(box);
+    let fc = 0, ft = performance.now(), jank = 0, prev = performance.now(), l1 = 0, l2 = 0;
+    const loop = (t) => { fc++; if (t - prev > 34) jank++; prev = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    setInterval(() => { const now = performance.now(), fps = Math.round(fc * 1000 / (now - ft)); fc = 0; ft = now; const a = probe.f1 || {}, b = probe.f2 || {};
+      const d1 = a.draws - l1, d2 = b.draws - l2; l1 = a.draws; l2 = b.draws;
+      box.textContent = `film ${root.classList.contains('live') ? 'RUNNING' : 'OFF'}  reduce-motion ${probe.rm ? 'on' : 'off'}\nfilm1 frame ${a.frame} of ${a.N}  loaded ${a.loaded}  draws ${d1}/s\nfilm2 frame ${b.frame} of ${b.N}  loaded ${b.loaded}  draws ${d2}/s\np1 ${probe.p1.toFixed(2)} p2 ${probe.p2.toFixed(2)} p3 ${probe.p3.toFixed(2)}\nscreen ${fps} fps  slow ${jank}  worst ${probe.worst.toFixed(1)}ms\ncanvas ${c1.width}x${c1.height} dpr ${dpr.toFixed(2)}` + (hero._probeErr ? '\nERROR ' + hero._probeErr : ''); }, 1000);
+  }
+})();
+</script>
+</body>
+</html>

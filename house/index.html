@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en" data-season="heat">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Climate Home Solutions | Heating &amp; cooling in New Britain, CT</title>
+<meta name="description" content="Heating and cooling in New Britain, Connecticut, owner-run by Aneudy Tavarez. 5.0 on Google from 7 reviews. Call or text (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3f5288">
+<script>(function(){var q=new URLSearchParams(location.search).get('season'),s=(q==='heat'||q==='cool')?q:null;try{s=s||sessionStorage.getItem('chs-season')}catch(e){}if(s!=='heat'&&s!=='cool'){var m=new Date().getMonth()+1;s=(m>=5&&m<=9)?'cool':'heat'}try{sessionStorage.setItem('chs-season',s)}catch(e){}document.documentElement.dataset.season=s})()</script>
+<link rel="icon" href="../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="fetch" href="../img/films-r5.json" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<!-- Variation J, "Your house, this season" (round 5). Company first, by season. Opening chapter: the seasonal house film
+     (street, window, room) read from ../img/films-r5.json at runtime, with a real Google review settling word by word over it. -->
+<style>
+/* ================= HERO + THE HOUSE FILM: one pinned stage; scroll is the playhead ================= */
+.cin { position: relative; z-index: 30; height: 720vh; height: 720lvh; }
+.cin__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.hero__t { position: absolute; z-index: 8; left: 4%; top: var(--ht, 150px); width: 42%; color: var(--hero-ink); will-change: transform, opacity; transition: color 1s var(--e-out); }
+.hero__t .eyebrow { color: var(--hero-sub); margin-bottom: clamp(16px, 1.6vw, 26px); animation: fade-in 1s var(--e-out) 0.45s both; }
+.hero__h1 { margin: 0; font-size: var(--F, clamp(80px, 9.4vw, 178px)); font-weight: 200; line-height: 0.88; letter-spacing: -0.04em; }
+.hero__h1 .ml { padding: 0.1em 0.08em 0.18em; margin: -0.1em -0.08em -0.18em; }
+.hero__h1 .ml + .ml { margin-top: -0.28em; }
+.hero__h1 .mi { animation: line-rise 1.3s var(--e-out) both; animation-delay: calc(0.12s + var(--i) * 0.09s); }
+.hero__sub { margin: clamp(22px, 2.2vw, 34px) 0 0; max-width: 470px; color: var(--hero-sub); font-size: clamp(16px, 1.16vw, 20px); font-weight: 400; line-height: 1.45; animation: fade-in 1s var(--e-out) 0.55s both; }
+.hero__rate { display: flex; align-items: center; gap: 12px; margin: clamp(20px, 2vw, 30px) 0 0; font-size: 15px; line-height: 1.3; animation: fade-in 1s var(--e-out) 0.65s both; }
+.hero__rate::before { content: ""; width: 1px; height: 38px; background: currentColor; opacity: 0.3; }
+.hero__rate b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.hero__rate .stars { display: block; }
+.film { position: absolute; inset: 0; z-index: 3; transform-origin: 0 0; will-change: transform, opacity; }
+.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: fade-in 1.3s var(--e-out) 0.2s both; }
+.film__vig { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 80% 74% at 50% 46%, transparent 48%, rgb(4 6 12 / 0.55) 100%); }
+.film__shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(0deg, rgb(6 8 14 / 0.72) 0%, rgb(6 8 14 / 0.3) 34%, rgb(6 8 14 / 0) 56%); }
+.stamp { position: absolute; z-index: 7; left: clamp(24px, 4.5vw, 80px); top: calc(clamp(96px, 13vh, 130px)); margin: 0; color: rgb(255 255 255 / 0.82); opacity: 0; will-change: opacity; text-shadow: 0 1px 14px rgb(0 0 0 / 0.3); }
+.beats { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.beat { position: absolute; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(86px, 13vh, 150px)); width: min(820px, calc(100% - 48px)); color: #ffffff; visibility: hidden; will-change: transform, opacity; }
+.beat .eyebrow { color: rgb(255 255 255 / 0.74); margin-bottom: 14px; }
+.beat blockquote { margin: 0; font-size: clamp(30px, 3.3vw, 60px); font-weight: 240; line-height: 1.1; letter-spacing: -0.03em; text-shadow: 0 1px 26px rgb(0 0 0 / 0.22); hanging-punctuation: first last; }
+.bw { opacity: 0.22; }
+.beat__by { position: absolute; z-index: 6; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(36px, 6vh, 72px)); margin: 0; color: #ffffff; font-size: 14px; font-weight: 600; opacity: 0; will-change: opacity; text-shadow: 0 1px 12px rgb(0 0 0 / 0.3); }
+.beat__by span { color: rgb(255 255 255 / 0.7); font-weight: 450; }
+.beat__by .stars { margin-right: 8px; }
+
+/* ================= THE STAGE (Shinta): the problem creeps in from below, then relief falls from above with the answer.
+   In heating season the problem layer is cold night and the relief is warm; in cooling season, ember heat and cool relief. ================= */
+.pain { position: relative; z-index: 20; margin-top: -200vh; margin-top: -200lvh; padding: 0 20px; }
+.pstage { position: sticky; top: 0; height: 100vh; height: 100lvh; z-index: 1; overflow: hidden; margin: 0 -20px; }
+.pstage.cool { z-index: 3; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+.player { position: absolute; left: 0; right: 0; top: 0; height: 140%; will-change: transform; }
+.pl-dark { transform: translateY(100vh); background: linear-gradient(180deg, color-mix(in srgb, var(--dark-a) 0%, transparent) 0%, color-mix(in srgb, var(--dark-a) 86%, transparent) 18%, var(--dark-a) 28.6%, var(--dark-b) 100%); }
+.pl-dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: radial-gradient(80% 70% at 50% 100%, var(--dark-glow), transparent 70%); }
+.pl-cool { height: 115%; transform: translateY(-115vh); background: linear-gradient(180deg, var(--relief) 0%, var(--relief) 86%, var(--relief-edge) 93%, transparent 100%); }
+.ph-wrap { position: absolute; inset: 0; }
+.ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 20px; text-align: center; }
+.ph .h2x { width: min(100%, 760px); margin: 0; font-size: clamp(30px, 4.2vw, 64px); font-weight: 270; line-height: 1.06; letter-spacing: -0.035em; }
+.ph.lt { color: #121418; }
+.ph.dk { color: #f4f1ec; clip-path: inset(100% 0 0 0); }
+.ph.cl { color: var(--nink); clip-path: inset(0 0 100% 0); }
+.ph.cl .h2x { width: min(100%, 880px); font-size: clamp(40px, 5.4vw, 88px); font-weight: 230; }
+#phClT { will-change: transform, opacity; }
+.pain-lead { height: 100vh; height: 100lvh; }
+.pain-scroll { position: relative; z-index: 2; max-width: 1280px; height: 2250px; margin: 0 auto; }
+.prow { position: relative; height: 360px; }
+.pc { position: absolute; top: 73px; margin: 0; padding: 24px 26px; border-radius: 16px; background: color-mix(in srgb, var(--dark-b) 70%, #2a3142); border: 1px solid rgb(255 255 255 / 0.08); color: #f4f1ec; box-shadow: 0 24px 60px -30px rgb(10 12 20 / 0.5); will-change: transform; --to: var(--tod); }
+.pc .h5 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+.pain-spacer, .pain-tail { height: 450px; }
+@supports (animation-timeline: view()) {
+  .pain-scroll { view-timeline: --pt block; }
+  .pc { animation: pcDrift linear both; animation-timeline: --pt; animation-range: entry 0% exit 0%; }
+}
+@keyframes pcDrift { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
+
+/* ================= WHAT'S GOING ON AT HOME? (the need picker) ================= */
+.need { position: relative; z-index: 21; padding: clamp(40px, 4vw, 80px) 0 var(--sec); }
+.need__pool { position: absolute; left: -10%; top: 6%; width: 70%; height: 80%; pointer-events: none; background: radial-gradient(closest-side, var(--accent-soft), transparent); opacity: 0.9; will-change: transform; }
+.need__grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(36px, 5vw, 96px); width: min(100% - 96px, 1500px); margin: 0 auto; align-items: start; }
+.need__head .eyebrow { color: #5d6780; margin-bottom: 18px; }
+.need__head h2 { margin: 0; color: var(--nink); font-size: clamp(36px, 4.2vw, 76px); font-weight: 240; line-height: 1.02; letter-spacing: -0.035em; }
+.need__head p { margin: 20px 0 0; max-width: 470px; color: var(--body); font-size: clamp(16px, 1.1vw, 19px); line-height: 1.5; }
+.need__list { margin: clamp(28px, 3vw, 46px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+.need__list li { border-bottom: 1px solid var(--hair); }
+.nb { display: grid; grid-template-columns: 38px minmax(0, 1fr) 22px; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 14px 0; border: 0; background: none; text-align: left; cursor: pointer; color: #5c6478; }
+.nb small { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #8a91a2; }
+.nb span { font-size: clamp(18px, 1.35vw, 24px); font-weight: 340; line-height: 1.25; letter-spacing: -0.015em; transition: color 600ms var(--e-out), transform 700ms var(--e-out); }
+.nb svg { width: 18px; height: 18px; opacity: 0; transform: translateX(-6px); transition: opacity 500ms var(--e-out), transform 700ms var(--e-out); }
+.nb:hover span { transform: translateX(3px); color: var(--nink); }
+.nb[aria-expanded="true"] span { color: var(--nink); font-weight: 420; }
+.nb[aria-expanded="true"] small { color: var(--accent); }
+.nb[aria-expanded="true"] svg { opacity: 1; transform: none; }
+.answer { position: sticky; top: 104px; border-radius: 26px; overflow: hidden; background: rgb(255 255 255 / 0.58); border: 1px solid rgb(16 21 33 / 0.08); box-shadow: 0 40px 80px -48px rgb(13 23 51 / 0.45); }
+.ans__ph { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #d9d4cc; }
+.ans__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ans__ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 22px 16px; color: #ffffff; font-size: 13px; font-weight: 500; line-height: 1.4; background: linear-gradient(0deg, rgb(8 10 16 / 0.62), transparent); }
+.ans__b { padding: clamp(22px, 2.2vw, 34px); }
+.ans__b .eyebrow { color: var(--accent); }
+.ans__b h3 { margin: 10px 0 0; color: var(--nink); font-size: clamp(24px, 2vw, 36px); font-weight: 280; line-height: 1.14; letter-spacing: -0.025em; }
+.ans__q { margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--hair); }
+.ans__q blockquote { margin: 0; color: #22283a; font-size: clamp(17px, 1.2vw, 21px); font-weight: 320; line-height: 1.45; }
+.ans__q p { margin: 10px 0 0; font-size: 13.5px; font-weight: 600; color: var(--nink); }
+.ans__q p span { font-weight: 450; color: var(--mute); }
+.answer .acts { margin-top: 24px; }
+
+/* ================= SERVICES (AeroCore scroller, kept): bento lifts in, the photo irises in for the row you read ================= */
+.capwrap { position: relative; z-index: 40; }
+.caphold { height: 30vh; height: 30svh; }
+.capabilities { position: sticky; top: var(--capTop, 0px); padding: clamp(40px, 5vw, 96px) clamp(16px, 3.8vw, 72px) clamp(32px, 2.6vw, 48px); color: #111111; transform-origin: 50% 70%; will-change: transform, opacity; }
+.capabilities__header { max-width: var(--max); margin: 0 auto clamp(26px, 3vw, 48px); }
+.capabilities__header h2 { max-width: 1320px; margin: 0; font-size: clamp(32px, 3.6vw, 66px); font-weight: 250; line-height: 1.04; letter-spacing: -0.03em; }
+.capabilities__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); max-width: var(--max); min-height: clamp(560px, 64vh, 720px); margin: 0 auto; }
+.capabilities__stack { display: grid; grid-template-rows: minmax(210px, 0.74fr) minmax(270px, 1fr); gap: clamp(14px, 1.25vw, 22px); min-width: 0; }
+.cap-card { position: relative; overflow: hidden; border: 1px solid rgb(40 34 24 / 0.08); border-radius: 18px; background: rgb(255 255 255 / 0.62); box-shadow: 0 24px 60px -24px rgb(60 46 24 / 0.16); will-change: transform, opacity; }
+.cap-card__label { position: relative; z-index: 1; color: #7a7f80; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; }
+.svc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.svc__media { position: relative; min-height: 100%; overflow: hidden; background: #2a2622; will-change: clip-path; }
+.svc__media > img, .svc__brand { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.svc__media .was, .svc__media .is-on { visibility: visible; }
+.svc__media .was { z-index: 0; }
+.svc__media .is-on { z-index: 1; }
+.svc__brand { display: grid; place-items: center; align-content: center; background: radial-gradient(circle at 50% 40%, #13246a 0%, #000b42 70%); }
+.svc__brand img { position: static; width: 46%; height: auto; }
+.svc__brand img + img { width: 38%; margin-top: -2%; }
+.svc__shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(5 12 14 / 0.32), transparent 30%); pointer-events: none; }
+.svc__media .cap-card__label { position: absolute; z-index: 3; top: 24px; left: 24px; color: rgb(255 255 255 / 0.86); }
+.svc__body { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 26px 26px 22px; }
+.svc__now { margin: 4px 0 0; color: #3a3f41; font-size: clamp(16px, 1.1vw, 19px); font-weight: 340; line-height: 1.45; }
+.svc__now b { display: block; margin-bottom: 10px; color: #111111; font-size: clamp(28px, 2.3vw, 42px); font-weight: 260; line-height: 1.02; letter-spacing: -0.03em; }
+.svc__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+.svc__row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0; border: 0; border-bottom: 1px solid var(--hair); background: none; font: inherit; text-align: left; cursor: pointer; color: #7a7f80; }
+.svc__row b { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgb(18 35 35 / 0.2); transition: background-color 600ms var(--e-out), transform 600ms var(--e-out); }
+.svc__row strong { color: #3a4242; font-size: clamp(14px, 0.98vw, 16px); font-weight: 480; transition: color 600ms var(--e-out), transform 700ms var(--e-out); }
+.svc__row svg { width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity 500ms var(--e-out), transform 700ms var(--e-out); }
+.svc__row:hover strong { transform: translateX(3px); }
+.svc__row.is-on strong { color: #111111; font-weight: 620; }
+.svc__row.is-on b { background: var(--accent); transform: scale(1.3); }
+.svc__row.is-on svg { opacity: 1; transform: none; }
+.cap-card--quote { display: flex; flex-direction: column; justify-content: space-between; padding: 26px; }
+.cap-card--quote blockquote { margin: clamp(18px, 2vw, 30px) 0 16px; color: #22282a; font-size: clamp(20px, 1.55vw, 28px); font-weight: 280; line-height: 1.34; letter-spacing: -0.012em; }
+.cap-card--quote p { margin: 0; color: #111111; font-size: 14px; font-weight: 600; }
+.cap-card--metric { display: block; min-height: 320px; color: #ffffff; background: #2a2622; }
+.cap-card--metric > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); will-change: transform; }
+.cap-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 12 14 / 0.34), transparent 40%), linear-gradient(0deg, rgb(5 12 14 / 0.84), transparent 62%); }
+.cap-card__metric { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 26px; text-shadow: 0 12px 32px rgb(0 0 0 / 0.3); }
+.cap-card__metric strong { font-size: clamp(36px, 3.4vw, 64px); font-weight: 200; line-height: 0.96; letter-spacing: -0.035em; }
+.cap-card__metric span { max-width: 440px; color: rgb(255 255 255 / 0.88); font-size: clamp(15px, 1.02vw, 18px); line-height: 1.45; }
+.cap-card__metric em { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+.cap-card__metric em svg { width: 16px; height: 16px; transition: transform 700ms var(--e-out); }
+.cap-card--metric:hover em svg { transform: translateX(3px); }
+
+/* ================= HIS OWN JOBS: the dark band rises over the services as they step back; photos drift in depth ================= */
+.work { position: relative; z-index: 80; padding: clamp(56px, 6vw, 110px) clamp(16px, 3.8vw, 72px) clamp(60px, 6vw, 110px); border-radius: 32px; color: #f7f8f8; overflow: hidden; background: radial-gradient(circle at 86% 6%, var(--accent-soft), transparent 40%), radial-gradient(circle at 10% 100%, rgb(120 150 210 / 0.14), transparent 40%), linear-gradient(180deg, #0f1216 0%, #16181b 100%); }
+.work__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; max-width: var(--max); margin: 0 auto clamp(30px, 4vw, 64px); }
+.work__head h2 { margin: 0; font-size: clamp(32px, 3.6vw, 66px); font-weight: 250; line-height: 1.04; letter-spacing: -0.03em; }
+.work__head .eyebrow { color: rgb(247 248 248 / 0.56); margin-bottom: 16px; }
+.work__head a { color: #ffffff; font-size: 15px; font-weight: 600; }
+.work__strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.3vw, 22px); max-width: var(--max); margin: 0 auto; }
+.wt { margin: 0; }
+.wt:nth-child(even) { margin-top: clamp(30px, 5vw, 90px); }
+.wt__ph { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #22252a; }
+.wt__ph img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.wt figcaption { margin-top: 14px; }
+.wt figcaption b { display: block; color: rgb(247 248 248 / 0.56); font-size: 11px; font-weight: 650; letter-spacing: 0.18em; text-transform: uppercase; }
+.wt figcaption span { display: block; margin-top: 6px; color: rgb(247 248 248 / 0.9); font-size: clamp(15px, 1.05vw, 18px); font-weight: 380; line-height: 1.4; }
+
+/* ================= WHAT IT COSTS, then the logo lock (MVN) ================= */
+.cost { position: relative; z-index: 46; color: #161616; }
+.adam { position: relative; z-index: 47; height: 2800px; }
+.adam .stick { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; z-index: 1; }
+.sbg { position: absolute; inset: 0; background: #111318; }
+.warm { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: linear-gradient(180deg, color-mix(in srgb, var(--tone-in) 70%, #fff) 0%, var(--tone-in) 100%); transform: translateY(100%); will-change: transform; }
+.warm i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--flame); }
+html[data-season="cool"] .warm i { background: #2fbfd2; }
+.say { position: absolute; left: 50%; top: 50%; z-index: 2; width: 78%; max-width: 1100px; transform: translate(-50%, -50%) scale(0); opacity: 0; mix-blend-mode: difference; color: #fafafa; text-align: center; will-change: transform; }
+.say blockquote { margin: 0; font-size: clamp(28px, 3.6vw, 58px); font-weight: 300; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.say .oq { margin-left: -0.42em; }
+.say .cq { margin-right: -0.42em; }
+.say p { margin: 24px 0 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; opacity: 0; }
+.mkk { position: absolute; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.mkk.ice { bottom: calc(50% + var(--g, 150px)); }
+.mkk.fl { top: calc(50% + var(--g, 150px)); }
+.mkk img { height: auto; will-change: transform; }
+.mkk.ice img { width: min(560px, 44vw); transform: translateX(-1600px); }
+.mkk.fl img { width: min(469px, 36.8vw); transform: translateX(1600px); }
+#bwarm { position: fixed; left: 0; top: 0; width: 6px; height: 6px; z-index: 1; opacity: 0.02; pointer-events: none; }
+#bwarm i { position: absolute; inset: 0; background: #111318; }
+#bwarm b { position: absolute; inset: 0; background: #fafafa; mix-blend-mode: difference; will-change: transform; }
+
+/* ================= REVIEWS, MAP, QUESTIONS ================= */
+.close { position: relative; z-index: 50; color: #161616; }
+.close__block { padding: clamp(80px, 8vw, 150px) 0 0; }
+.close__block:last-child { padding-bottom: clamp(80px, 8vw, 150px); }
+.gbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin: 0 0 clamp(22px, 2.4vw, 36px); }
+.gbar strong { font-size: clamp(64px, 6.4vw, 120px); font-weight: 200; line-height: 0.86; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.gbar span { color: #5a554c; font-size: 16px; }
+.gbar a { font-size: 15px; font-weight: 600; }
+.rlist { margin: 0; padding: 0; list-style: none; }
+.rlist li { position: relative; display: grid; grid-template-columns: minmax(150px, 0.8fr) auto minmax(110px, 0.5fr) minmax(0, 1.3fr); align-items: baseline; gap: 10px 26px; padding: 16px 0; }
+.rlist li > i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgb(16 21 33 / 0.2), var(--accent-soft)); transform-origin: left; }
+.rlist b { font-size: clamp(16px, 1.1vw, 19px); font-weight: 560; }
+.rlist time, .rlist em { color: #6d675c; font-size: 14px; font-style: normal; }
+.rlist span { color: #33312b; font-size: clamp(15px, 1.02vw, 17px); }
+.map { position: relative; margin-top: clamp(30px, 3vw, 52px); border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: #10141a; border: 1px solid rgb(60 46 24 / 0.16); background: radial-gradient(120% 90% at 50% 60%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.12)); }
+.map img.sat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.map__plate { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; color: #4f4a40; text-align: center; }
+.map__plate img { width: 64px; height: auto; opacity: 0.9; }
+.map__plate b { color: #141414; font-size: clamp(24px, 2.2vw, 38px); font-weight: 250; letter-spacing: -0.02em; }
+.map__plate span { font-size: 11px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.map__ring { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); border: 1px solid rgb(16 21 33 / 0.12); box-shadow: inset 0 0 0 40px rgb(255 255 255 / 0.08); }
+.map__ring + .map__ring { width: 26%; border-color: rgb(16 21 33 / 0.18); }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1080px) {
+  .capabilities__grid { grid-template-columns: 1fr; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .svc { min-height: 600px; }
+  .need__grid { grid-template-columns: 1fr; width: min(100% - 48px, 760px); }
+  .answer { position: relative; top: auto; }
+  .work__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .rlist li { grid-template-columns: 1fr auto; }
+  .rlist span { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .hero__t { left: 5%; width: 90%; }
+  .hero__h1 { font-size: var(--F, clamp(64px, 19vw, 120px)); }
+  .hero__t .eyebrow { font-size: 10.5px; letter-spacing: 0.12em; white-space: nowrap; margin-bottom: 14px; }
+  .hero__sub { max-width: 340px; margin-top: 16px; font-size: 15px; }
+  .hero__rate { margin-top: 14px; font-size: 14px; }
+  .hero__rate::before { height: 30px; }
+  .stamp { left: 24px; top: 86px; }
+  .beat { left: 22px; width: calc(100% - 44px); }
+  .beat blockquote { font-size: clamp(27px, 7.4vw, 40px); }
+  .beat__by { left: 22px; font-size: 13px; }
+}
+@media (max-width: 809.98px) {
+  .pain-scroll { height: 2110px; }
+  .prow { height: 338px; }
+  .pc { padding: 18px 20px; --to: var(--tom); }
+  .pc .h5 { font-size: 19px; }
+  .pain-spacer, .pain-tail { height: 422px; }
+  .ph .h2x { max-width: 340px; }
+  .adam { height: 2300px; }
+}
+@media (max-width: 760px) {
+  .need__grid { width: min(100% - 32px, 760px); }
+  .need__list .answer { margin: 4px 0 18px; border-radius: 18px; }
+  .ans__ph { aspect-ratio: 16 / 11; }
+  .nb { min-height: 58px; grid-template-columns: 30px minmax(0, 1fr) 20px; }
+  .nb span { font-size: 18px; }
+  .capabilities__header { margin-bottom: 22px; }
+  .svc { grid-template-columns: 1fr; grid-template-rows: 172px auto; min-height: 0; }
+  .svc__body { gap: 12px; }
+  .svc__row { min-height: 36px; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cap-card--quote { padding: 16px; }
+  .cap-card--quote blockquote { margin: 12px 0 10px; font-size: 16px; line-height: 1.36; }
+  .cap-card--quote p { font-size: 13px; }
+  .cap-card--metric { min-height: 230px; }
+  .cap-card__metric { padding: 16px; gap: 6px; }
+  .cap-card__metric strong { font-size: 26px; }
+  .cap-card__metric span { font-size: 13.5px; }
+  .cap-card__metric em { font-size: 11px; }
+  .cap-card__label { font-size: 9.5px; letter-spacing: 0.16em; }
+  .svc__media .cap-card__label { top: 16px; left: 16px; }
+  .work { border-radius: 24px; }
+  .work__strip { gap: 12px; }
+  .wt:nth-child(even) { margin-top: 34px; }
+  .wt figcaption span { font-size: 14px; }
+  .map { aspect-ratio: 9 / 14; }
+  .answer .btn { padding: 0 15px; min-height: 46px; }
+  .cap-card__metric span { display: none; }
+  .cap-card__metric strong { font-size: 24px; }
+}
+@media (max-width: 560px) {
+  .capabilities { padding-top: 36px; padding-bottom: 40px; }
+  .capabilities__header h2, .work__head h2 { font-size: clamp(29px, 8.4vw, 40px); }
+  .need__head h2 { font-size: clamp(36px, 10.6vw, 48px); }
+  .svc__body { padding: 18px 18px 14px; }
+  .svc__now { margin: 0; font-size: 15px; line-height: 1.42; }
+  .svc__now b { margin-bottom: 6px; font-size: 27px; }
+}
+</style>
+</head>
+<body data-base="./">
+<div class="temp" aria-hidden="true"><div class="temp__band temp__band--heat"></div><div class="temp__band temp__band--cool"></div><div class="temp__grain"></div><div class="temp__mark"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img src="../img/mark-flame.png" alt="" width="442" height="132"></div></div>
+<div class="wash" id="wash" aria-hidden="true"></div>
+<div id="bwarm" aria-hidden="true"><i></i><b></b></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="./" aria-label="Climate Home Solutions, home">
+    <span class="bmark" aria-hidden="true"><img class="r" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img class="f" src="../img/mark-flame.png" alt="" width="442" height="132"></span>
+    <span class="brand__name">Climate Home Solutions</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="heating/">Heating</a><a href="cooling/">Cooling</a><a href="work/">Our work</a><a href="#reviews">Reviews</a>
+  </nav>
+  <div class="nav__act">
+    <div class="sw" role="group" aria-label="Season: heating or cooling"><button type="button" data-season="heat" aria-pressed="true" aria-label="Heating"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="l">Heating</span><span class="s">Heat</span></button><button type="button" data-season="cool" aria-pressed="false" aria-label="Cooling"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><span class="l">Cooling</span><span class="s">Cool</span></button><i></i></div>
+    <a class="cta cta--call" href="tel:+14752284977"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+    <a class="cta cta--book" href="book/" data-book><span class="l" data-book-label>Book a heating visit</span><span class="s">Book</span></a>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="heating/">Heating</a><a href="cooling/">Cooling</a><a href="work/">Our work</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a>
+</nav>
+
+<main>
+  <!-- HERO + THE HOUSE FILM -->
+  <section class="cin" id="top" aria-labelledby="hero-title">
+    <div class="cin__stage" id="stage">
+      <div class="hero__t" id="hTitle">
+        <p class="eyebrow">Heating &amp; cooling · New Britain, Connecticut</p>
+        <h1 class="hero__h1" id="hero-title" aria-label="Warm all winter."><span class="ml"><span class="mi" style="--i:0" id="h1a">Warm all</span></span><span class="ml"><span class="mi" style="--i:1" id="h1b">winter.</span></span></h1>
+        <p class="hero__sub" id="hSub">Furnaces, boilers and heat pumps, repaired or replaced. Owner-run by Aneudy Tavarez.</p>
+        <p class="hero__rate"><span><span class="stars" aria-hidden="true">★★★★★</span><b id="rate">5.0</b> on Google from 7 reviews</span></p>
+      </div>
+      <!-- the window into the house: a framed film that grows to fill the screen, then plays street → window → room -->
+      <div class="film" id="film" role="img" aria-label="A New England house at dusk in winter. As you scroll, the camera moves from the street to the warm front window and into the living room.">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div class="film__vig" id="fvig"></div>
+        <div class="film__shade" id="fshade"></div>
+      </div>
+      <p class="eyebrow stamp" id="stamp" aria-hidden="true">Your house, this winter</p>
+      <div class="beats" id="beats" aria-live="off"></div>
+      <p class="beat__by" id="beatBy"></p>
+    </div>
+  </section>
+
+  <!-- THE STAGE (Shinta) -->
+  <section class="pain" id="pain" aria-label="Why people call">
+    <div class="pstage" id="pstage">
+      <div class="player pl-dark" id="plDark"></div>
+      <div class="ph-wrap" id="phWrap">
+        <div class="ph lt" id="phLt"><h2 class="h2x">It usually starts with a house that doesn't feel right.</h2></div>
+        <div class="ph dk" id="phDk" aria-hidden="true"><p class="h2x">It usually starts with a house that doesn't feel right.</p></div>
+      </div>
+    </div>
+    <div class="pstage cool" id="pcool">
+      <div class="player pl-cool" id="plCool"></div>
+      <div class="ph cl" id="phCl"><p class="h2x" id="phClT">Then you call Aneudy.</p></div>
+    </div>
+    <div class="pain-lead" aria-hidden="true"></div>
+    <div class="pain-scroll" id="painScroll">
+      <div class="prow"><div class="pc" style="--tod:300px;--tom:100px" data-d="left:32px;width:384px;top:73px" data-m="left:10px;width:250px;top:31px"><h3 class="h5"></h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:910px;width:321px;top:102px" data-m="left:calc(100% - 250px);width:250px;top:71px"><h3 class="h5"></h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-300px;--tom:-300px" data-d="left:498px;width:284px;top:102px" data-m="left:33px;width:240px;top:87px"><h3 class="h5"></h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:150px;--tom:-200px" data-d="left:138px;width:276px;top:102px" data-m="left:calc(100% - 250px);width:236px;top:91px"><h3 class="h5"></h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:865px;width:300px;top:102px" data-m="left:0px;width:236px;top:88px"><h3 class="h5"></h3></div></div>
+      <div class="pain-spacer"></div>
+    </div>
+    <div class="pain-tail"></div>
+  </section>
+
+  <!-- WHAT'S GOING ON AT HOME? -->
+  <section class="need" id="need" aria-labelledby="need-title">
+    <div class="need__pool" data-depth="60" aria-hidden="true"></div>
+    <div class="need__grid">
+      <div class="need__head">
+        <p class="eyebrow" data-rise data-heat="This winter" data-cool="This summer">This winter</p>
+        <h2 id="need-title" data-lines>What's going on at home?</h2>
+        <p data-rise>Pick the one that sounds like your house. You'll see how it gets fixed, and you can book that exact visit.</p>
+        <ul class="need__list" id="needList"></ul>
+      </div>
+      <div class="need__side" id="needSide">
+        <article class="answer" id="ans" aria-live="polite" data-iris="26px">
+          <figure class="ans__ph" id="ansPh"><img id="ansImg" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1999" height="2400"><figcaption id="ansCap"></figcaption></figure>
+          <div class="ans__b">
+            <p class="eyebrow">How it gets fixed</p>
+            <h3 id="ansDoes"></h3>
+            <figure class="ans__q"><blockquote id="ansQ"></blockquote><p id="ansWho"></p></figure>
+            <div class="acts">
+              <a class="btn btn--dark" id="ansBook" href="book/" data-book data-need=""><span>Book this visit</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--line" href="tel:+14752284977">Call</a>
+              <a class="btn btn--line" href="sms:+14752284977">Text</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY PEOPLE CHOOSE HIM: Shinta's folder trays; every point true and attributed -->
+  <section class="trays-sec" id="why" aria-labelledby="why-title">
+    <div class="trays-head">
+      <p class="eyebrow" data-rise>Why people choose him</p>
+      <h2 id="why-title" data-lines>One owner, and a lot of five-star words.</h2>
+    </div>
+    <div class="tray-c tabrow" role="tablist" aria-label="Why people choose him" id="tabrow">
+      <button role="tab" id="tb-1" aria-controls="w-1" aria-selected="true" data-i="0" style="background:var(--k1)">Owner</button>
+      <button role="tab" id="tb-2" aria-controls="w-2" aria-selected="false" data-i="1" style="background:var(--k2)">Quick</button>
+      <button role="tab" id="tb-3" aria-controls="w-3" aria-selected="false" data-i="2" style="background:var(--k3)">Quotes</button>
+      <button role="tab" id="tb-4" aria-controls="w-4" aria-selected="false" data-i="3" style="background:var(--k4)">Done right</button>
+    </div>
+    <div id="trays">
+      <div class="tray on" id="w-1" role="tabpanel" aria-labelledby="tb-1"><div class="tray-c">
+        <div class="fold"><button class="tab" type="button" data-i="0" style="left:0;background:var(--k1)">01&nbsp;&nbsp;The owner</button></div>
+        <div class="tray-card first" style="background:var(--k1);border-radius:0 32px 32px 32px">
+          <div class="tray-l">
+            <div><h3>You deal with Aneudy, the owner.</h3><p class="ans">Aneudy Tavarez founded Climate Home Solutions and runs it. When you call, it's his business on the line.</p></div>
+            <div class="num"><strong>6 of 7</strong><span>Google reviews mention him by name</span></div>
+          </div>
+          <div class="tray-r tph card"><img src="../img/house-card.jpg" alt="Aneudy Tavarez's business card: CEO and founder of Climate Home Solutions LLC" width="1024" height="599" loading="lazy" style="object-position:30% 50%"></div>
+          <span class="tray-dim"></span>
+        </div>
+      </div></div>
+      <div class="tray" id="w-2" role="tabpanel" aria-labelledby="tb-2"><div class="tray-c">
+        <div class="fold"><button class="tab" type="button" data-i="1" style="left:25%;background:var(--k2)">02&nbsp;&nbsp;Quick</button></div>
+        <div class="tray-card" style="background:var(--k2)">
+          <div class="tray-l">
+            <div><h3>Quick when the house can't wait.</h3><p class="ans">Call or text, six days a week. Weekday hours run 7 AM to 6 PM.</p></div>
+            <div class="num"><strong>7–2</strong><span>on Saturdays, too</span></div>
+          </div>
+          <figure class="tray-r tray-q"><blockquote id="fastQ"></blockquote><p id="fastWho"></p></figure>
+          <span class="tray-dim"></span>
+        </div>
+      </div></div>
+      <div class="tray" id="w-3" role="tabpanel" aria-labelledby="tb-3"><div class="tray-c">
+        <div class="fold"><button class="tab" type="button" data-i="2" style="left:50%;background:var(--k3)">03&nbsp;&nbsp;Clear quotes</button></div>
+        <div class="tray-card" style="background:var(--k3)">
+          <div class="tray-l">
+            <div><h3>A clear quote, at a fair price.</h3><p class="ans">The house gets a look first, then a price for your home, not a guess over the phone.</p></div>
+            <div class="num"><strong>1</strong><span>visit to look, before any quote</span></div>
+          </div>
+          <figure class="tray-r tray-q"><blockquote><span class="hang">“</span>His pricing was better than the other quotes I got and priced a better unit.”</blockquote><p>Nora Peck<span>★★★★★ Google review</span></p></figure>
+          <span class="tray-dim"></span>
+        </div>
+      </div></div>
+      <div class="tray" id="w-4" role="tabpanel" aria-labelledby="tb-4"><div class="tray-c">
+        <div class="fold"><button class="tab" type="button" data-i="3" style="left:75%;background:var(--k4)">04&nbsp;&nbsp;Done right</button></div>
+        <div class="tray-card last" style="background:var(--k4);border-radius:32px 0 32px 32px">
+          <div class="tray-l">
+            <div><h3>Careful work, and he stands behind it.</h3><p class="ans">“…very detail-oriented in everything they do…” — Oscar Quispe, Google review.</p></div>
+            <div class="num"><strong>5</strong><span>brands in recent installs: Bryant, Navien, Mitsubishi, Samsung, Bosch</span></div>
+          </div>
+          <figure class="tray-r tray-q"><blockquote><span class="hang">“</span>He also promised to stand behind his work.”</blockquote><p>I M<span>★★★★★ Google review, Local Guide</span></p></figure>
+          <span class="tray-dim"></span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- SERVICES (AeroCore scroller), then his own jobs rising over it -->
+  <div class="capwrap" id="capwrap">
+    <section class="capabilities" id="services" aria-labelledby="services-title">
+      <div class="capabilities__header"><h2 id="services-title" data-lines>Everything that keeps your home comfortable.</h2></div>
+      <div class="capabilities__grid">
+        <article class="cap-card svc" id="svc" data-lift="0">
+          <div class="svc__media" id="svcMedia"></div>
+          <div class="svc__body">
+            <p class="svc__now" id="svcNow" aria-live="polite"></p>
+            <ul class="svc__list" id="svcList"></ul>
+          </div>
+        </article>
+        <div class="capabilities__stack">
+          <article class="cap-card cap-card--quote" data-lift="1">
+            <span class="cap-card__label">Google review</span>
+            <blockquote id="cardQ"></blockquote>
+            <p id="cardWho"></p>
+          </article>
+          <a class="cap-card cap-card--metric" id="svcPage" href="heating/" data-lift="2">
+            <img id="roomImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1280" height="720" style="object-position:50% 50%" data-settle>
+            <div class="cap-card__shade" aria-hidden="true"></div>
+            <div class="cap-card__metric"><strong data-heat="Heating, in detail" data-cool="Cooling, in detail">Heating, in detail</strong><span>What gets done, how a visit goes, and good things to know.</span><em><span data-heat="The heating page" data-cool="The cooling page">The heating page</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <div class="caphold" aria-hidden="true"></div>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__head">
+        <div><p class="eyebrow" data-rise>Our own jobs</p><h2 id="work-title" data-lines>Real installs, close up.</h2></div>
+        <a class="tlink" href="work/" data-rise>See all our work</a>
+      </div>
+      <div class="work__strip" id="strip"></div>
+    </section>
+  </div>
+
+  <section class="cost" aria-labelledby="cost-title">
+    <div class="grid2 blk">
+      <p class="eyebrow" data-rise>What it costs</p>
+      <div class="blk__main">
+        <h2 id="cost-title" data-lines>Every home is different, so every job gets its own quote.</h2>
+        <p data-rise><a class="tlink" href="sms:+14752284977">Text for a quote</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="adam" id="lock" aria-label="What a customer said">
+    <div class="stick" id="stick">
+      <div class="sbg" aria-hidden="true"></div>
+      <div class="warm" id="warm" aria-hidden="true"><i></i></div>
+      <div class="mkk ice" aria-hidden="true"><img id="ice" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"></div>
+      <figure class="say" id="say"><blockquote><span class="oq">“</span>Aneudy Tavarez answered his phone on a Saturday and came the next day on a Sunday morning.<span class="cq">”</span></blockquote><p id="sayby">Paula Pressman, Google review</p></figure>
+      <div class="mkk fl" aria-hidden="true"><img id="flm" src="../img/mark-flame.png" alt="" width="442" height="132"></div>
+    </div>
+  </section>
+
+  <section class="close" aria-label="Reviews, where we work and questions">
+    <div class="grid2 close__block" id="reviews">
+      <p class="eyebrow" data-rise>Every review</p>
+      <div class="blk__main">
+        <div class="gbar" data-rise><strong>5.0</strong><span>Seven Google reviews, every one five stars.</span><a class="tlink" href="https://www.google.com/maps/place/Climate+Home+Solutions+LLC/" target="_blank" rel="noopener">Read them on Google</a></div>
+        <ul class="rlist">
+          <li data-rise><b>Paula Pressman</b><em class="stars" aria-label="5 stars">★★★★★</em><time>5 months ago</time><span>A/C broke in the heat, fixed that weekend</span><i data-draw></i></li>
+          <li data-rise><b>Nora Peck</b><em class="stars" aria-label="5 stars">★★★★★</em><time>6 months ago</time><span>Quote, then a new HVAC unit installed</span><i data-draw></i></li>
+          <li data-rise><b>I M</b><em class="stars" aria-label="5 stars">★★★★★</em><time>a year ago</time><span>Bryant furnace, condenser and thermostat</span><i data-draw></i></li>
+          <li data-rise><b>Jaime Garay</b><em class="stars" aria-label="5 stars">★★★★★</em><time>a year ago</time><span>Old boiler replaced</span><i data-draw></i></li>
+          <li data-rise><b>Yabreisy Martinez</b><em class="stars" aria-label="5 stars">★★★★★</em><time>a year ago</time><span>New heating system and maintenance</span><i data-draw></i></li>
+          <li data-rise><b>Rosa Hernadez</b><em class="stars" aria-label="5 stars">★★★★★</em><time>a year ago</time><span>A/C unit installed</span><i data-draw></i></li>
+          <li data-rise><b>Oscar Quispe</b><em class="stars" aria-label="5 stars">★★★★★</em><time>a year ago</time><span>Several problems solved, review in Spanish</span><i data-draw></i></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2 close__block" id="area">
+      <p class="eyebrow" data-rise>Where we work</p>
+      <div class="blk__main">
+        <h2 data-lines>Based in New Britain, Connecticut.</h2>
+        <p data-rise>Not sure we cover your town? <a class="tlink" href="tel:+14752284977">Call</a> or <a class="tlink" href="sms:+14752284977">text</a>.</p>
+        <figure class="map" id="map" data-iris="18px">
+          <picture><source media="(max-width: 760px)" srcset="../img/r5-map-m.webp" width="986" height="1752"><img class="sat" src="../img/r5-map-d.webp" alt="Satellite view of Connecticut at golden hour with the Climate Home Solutions mark on New Britain, where the company is based" width="2336" height="1314" loading="lazy" data-settle></picture>
+        </figure>
+      </div>
+    </div>
+    <div class="grid2 close__block" id="faq">
+      <p class="eyebrow" data-rise>Questions</p>
+      <dl class="blk__main faq"><i data-draw></i>
+        <div class="faq__item" data-rise><dt>Can I text instead of calling?</dt><dd>Yes. Text the same number with your name, your town and what the system is doing.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Do you work on oil heat?</dt><dd>Yes, gas and oil furnaces, plus gas and combi boilers.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Should I repair or replace?</dt><dd>It depends on the system's age and condition. You get a look at it and a plain explanation of both options.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Do you install whole systems?</dt><dd>Yes: furnace, condenser and thermostat together, or one piece at a time.</dd><i data-draw></i></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="site-footer__glow" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div><h2 data-rise>Call or text<br><a href="tel:+14752284977">(475) 228-4977</a></h2></div>
+      <nav class="site-footer__nav" aria-label="Pages"><p>Pages</p><a href="heating/">Heating</a><a href="cooling/">Cooling</a><a href="work/">Our work</a><a href="book/" data-book><span data-book-label>Book a heating visit</span></a></nav>
+      <nav class="site-footer__nav" aria-label="Reach us"><p>Reach us</p><a href="mailto:climatehomesolutions@gmail.com">Email</a><a href="https://www.instagram.com/climatehomesolutions/" target="_blank" rel="noopener">Instagram</a></nav>
+    </div>
+    <a class="site-footer__brand" href="#top" aria-label="Climate Home Solutions, back to top">
+      <span class="site-footer__mark" id="flogo" aria-hidden="true"><canvas></canvas></span>
+      <span class="site-footer__word" id="fword" aria-hidden="true">Climate Home</span>
+    </a>
+    <div class="site-footer__legal"><p>© 2026 Climate Home Solutions LLC · New Britain, Connecticut</p><p>Demo site</p></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(() => {
+const H = window.HOUSE, { clamp, lerp, easeOutCubic, io3, sm, $, $$, esc, set, E_OUT, phoneMQ } = H;
+/* the enhanced job stills come in two sizes: 1200 px for most frames, 2400 px where a frame is large on a sharp screen */
+const SRCSET = (img, sizes) => /^r5-job-/.test(img) ? ` srcset="${I}house-${img.replace('.webp', '-1200.webp')} 1200w, ${I + img} 2400w" sizes="${sizes}"` : '';
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const I = '../img/';
+
+/* =====================================================================================================
+   THE SEASONS. Everything that changes with the switch lives here; everything else stays.
+   Reviews are word for word from ../claim-ledger.md (Google, read 2026-12-10; Dontay S. is a Yelp excerpt via the MapQuest feed).
+   No sentence appears twice on the page in one season. Needs and their order: ../research/seasonal-intent.md.
+   ===================================================================================================== */
+const S = {
+  heat: {
+    h1: ['Warm all', 'winter.'], sub: 'Furnaces, boilers and heat pumps, repaired or replaced. Owner-run by Aneudy Tavarez.',
+    film: 'r5-winter-house', stamp: 'Your house, this winter', aria: 'A New England house at dusk in winter. As you scroll, the camera moves from the street to the warm front window and into the living room.',
+    beats: [ { k: 'The problem', t: '“My old boiler stopped working suddenly, so I called Aneudy.' }, { k: 'The call', t: 'He came the same day to assess the situation but I had to get a new one.' }, { k: 'The fix', t: 'The next day, he replaced it.”' } ],
+    by: 'Jaime Garay', byNote: 'Google review',
+    pain: ['The furnace won’t come on.', 'The boiler stopped without warning.', 'One room never feels right.', 'The heat runs, but the house stays cold.', 'You need a quote, fast.'],
+    needs: [
+      { id: 'no-heat', say: 'No heat this morning. The furnace or boiler stopped.', does: 'Gas and oil furnaces and boilers get diagnosed and repaired, or replaced when they can’t be saved.', q: 'He worked fast and efficiently.', who: 'Jaime Garay', src: 'Google review', img: 'r5-job-boiler-3.webp', w: 1999, h: 2400, pos: '50% 45%', alt: 'A floor-standing gas boiler with a copper supply manifold and yellow valves, beside a water heater', cap: 'Gas boiler and manifold in a basement boiler room' },
+      { id: 'leak', say: 'The boiler is leaking.', does: 'Leaks found and fixed at the boiler and its piping, in single homes and multi-family buildings.', q: 'He also fixed a leak in a boiler in a multi-family building.', who: 'I M', src: 'Google review', img: 'before-after-pipes.jpg', w: 1000, h: 872, pos: '50% 60%', alt: 'Boiler piping before, rusted, and after, rebuilt with new fittings', cap: 'Rusted boiler piping, before and after the repair' },
+      { id: 'replace', say: 'The old system is dying. I need a replacement.', does: 'New gas and oil furnaces, boilers and combi boilers, installed with new piping and controls.', q: 'I recently had a new heating system installed and maintenance done on my machines.', who: 'Yabreisy Martinez', src: 'Google review', img: 'r5-job-boiler-1.webp', w: 2179, h: 2400, pos: '50% 35%', alt: 'A wall-hung boiler on a plywood board with copper near-boiler piping, a red circulator pump and an expansion tank', cap: 'Wall-hung boiler with copper near-boiler piping' },
+      { id: 'heat-pump', say: 'Oil is so expensive. Is a heat pump worth it?', does: 'Heat pumps that heat in winter and cool in summer, installed, with a plain answer on whether one suits your house.', q: 'Honest, Knowledgeable and explains what’s going on as they work…', who: 'Dontay S.', src: 'Yelp review', img: 'r5-job-heatpump-1.webp', w: 1978, h: 2400, pos: '45% 40%', alt: 'A two-fan outdoor heat pump on a stand behind a chain-link fence', cap: 'Two-fan outdoor heat pump behind a protective fence' },
+      { id: 'cold-room', say: 'One room never warms up.', does: 'A ductless mini split heats just that room, with its own controls, and no new ductwork.', q: '…they solved all the problems I had…', who: 'Oscar Quispe', src: 'Google review, translated', img: 'r5-job-minisplit-1.webp', w: 1800, h: 2400, pos: '50% 30%', alt: 'A Mitsubishi ductless wall unit high on a green wall', cap: 'Ductless wall unit installed in a green room' }
+    ],
+    fast: { q: 'He came that day and had a quote to me within 24 business hours.', who: 'Nora Peck' },
+    card: { q: 'Had AC unit installed for a very reasonable price.', who: 'Rosa Hernadez' },
+    svc: ['furnace', 'boiler', 'heatpump', 'minisplit', 'thermostat', 'ducts', 'repair', 'ac'],
+    strip: [
+      { img: 'furnace-plenum.jpg', w: 750, h: 1000, pos: '50% 50%', kind: 'Furnaces & ducts', cap: 'A furnace and its new plenum, ducts wrapped in silver', alt: 'A furnace with its new supply plenum and silver-wrapped ductwork in an unfinished basement' },
+      { img: 'r5-job-furnace-1.webp', w: 1800, h: 2400, pos: '50% 45%', kind: 'Furnaces & ducts', cap: 'Bryant gas furnace with new galvanized plenum and return', alt: 'A Bryant gas furnace with a galvanized supply plenum, trunk and return drop, against brick and plaster walls' },
+      { img: 'r5-job-condensers-1.webp', w: 2043, h: 2400, pos: '50% 62%', kind: 'AC & condensers', cap: 'Two outdoor condensers set side by side on pads', alt: 'Two outdoor condensers on pads beside a stucco and shingle wall' },
+      { img: 'r5-job-condensers-2.webp', w: 1800, h: 2400, pos: '50% 70%', kind: 'AC & condensers', cap: 'Bryant condenser on a new pad beside the porch', alt: 'A Bryant condenser on a concrete pad beside a porch with a white lattice skirt' }
+    ]
+  },
+  cool: {
+    h1: ['Cool all', 'summer.'], sub: 'Central air, heat pumps and mini splits, repaired or installed. Owner-run by Aneudy Tavarez.',
+    film: 'r5-summer-house', stamp: 'Your house, this summer', aria: 'The same New England house on a hot July afternoon. As you scroll, the camera moves from the street to the front window and into a cool, bright living room.',
+    beats: [ { k: 'What she needed', t: '“I called him to get a quote on installing a new HVAC unit.' }, { k: 'The call', t: 'He came that day and had a quote to me within 24 business hours.' }, { k: 'The install', t: 'When we scheduled the install he came on the day I wanted as scheduled, did all the work he said he was going to do very efficiently.”' } ],
+    by: 'Nora Peck', byNote: 'Google review',
+    pain: ['The house hit the 90s and the A/C quit.', 'The A/C runs, but the air isn’t cold.', 'One room never feels right.', 'The bedroom is too hot to sleep.', 'You need a quote, fast.'],
+    needs: [
+      { id: 'no-ac', say: 'The AC broke and it’s 90 in the house.', does: 'The air conditioning gets diagnosed and fixed, from the outdoor condenser to the thermostat.', q: 'He promptly diagnosed and fixed the problem with our air conditioner.', who: 'Paula Pressman', src: 'Google review', img: 'r5-job-condensers-1.webp', w: 2043, h: 2400, pos: '50% 62%', alt: 'Two outdoor condensers on pads beside a stucco and shingle wall', cap: 'Two outdoor condensers set side by side on pads' },
+      { id: 'not-cooling', say: 'The AC runs but isn’t cooling.', does: 'The whole system gets checked, explained in plain words, and repaired where it’s keeping the air warm.', q: 'Honest, Knowledgeable and explains what’s going on as they work…', who: 'Dontay S.', src: 'Yelp review', img: 'house-job-condenser-pad.jpg', w: 360, h: 640, pos: '50% 55%', alt: 'A grey outdoor condenser on a level pad beside a house', cap: 'A condenser set level on its pad' },
+      { id: 'new-ac', say: 'I need a new AC. What will it cost?', does: 'New central air and condenser installs, quoted after he sees your house.', q: 'Aneudy did a good job installing Bryant unit (furnace, condenser, thermostat, etc) and it looks really good.', who: 'I M', src: 'Google review', img: 'r5-job-condensers-2.webp', w: 1800, h: 2400, pos: '50% 70%', alt: 'A Bryant condenser on a concrete pad beside a porch with a white lattice skirt', cap: 'Bryant condenser on a new pad beside the porch' },
+      { id: 'ductless', say: 'I want AC in rooms without ducts.', does: 'Ductless mini splits cool, and heat, one room or several, with no ductwork to add.', q: '…they solved all the problems I had…', who: 'Oscar Quispe', src: 'Google review, translated', img: 'r5-job-minisplit-3.webp', w: 2047, h: 2400, pos: '50% 40%', alt: 'A Samsung WindFree ductless wall unit under crown moulding, reading 68 degrees', cap: 'Samsung WindFree ductless wall unit' },
+      { id: 'tune-up', say: 'The AC needs a cleaning or tune-up.', does: 'Cleaning and tune-ups that keep the A/C running well through the hot weeks.', q: 'Aneudy provided an excellent, professional and efficient service.', who: 'Yabreisy Martinez', src: 'Google review', img: 'r5-job-minisplit-1.webp', w: 1800, h: 2400, pos: '50% 30%', alt: 'A Mitsubishi ductless wall unit high on a green wall', cap: 'Ductless wall unit installed in a green room' }
+    ],
+    fast: { q: 'He came the same day to assess the situation… The next day, he replaced it.', who: 'Jaime Garay' },
+    card: { q: 'Had AC unit installed for a very reasonable price.', who: 'Rosa Hernadez' },
+    svc: ['ac', 'heatpump', 'minisplit', 'ducts', 'thermostat', 'repair', 'furnace', 'boiler'],
+    strip: [
+      { img: 'r5-job-heatpump-1.webp', w: 1978, h: 2400, pos: '45% 40%', kind: 'Heat pumps', cap: 'Two-fan outdoor heat pump behind a protective fence', alt: 'A two-fan outdoor heat pump on a stand behind a chain-link fence' },
+      { img: 'r5-job-furnace-1.webp', w: 1800, h: 2400, pos: '50% 45%', kind: 'Furnaces & ducts', cap: 'Bryant gas furnace with new galvanized plenum and return', alt: 'A Bryant gas furnace with a galvanized supply plenum, trunk and return drop, against brick and plaster walls' },
+      { img: 'furnace-plenum.jpg', w: 750, h: 1000, pos: '50% 50%', kind: 'Furnaces & ducts', cap: 'A furnace and its new plenum, ducts wrapped in silver', alt: 'A furnace with its new supply plenum and silver-wrapped ductwork in an unfinished basement' },
+      { img: 'r5-job-boiler-3.webp', w: 1999, h: 2400, pos: '50% 45%', kind: 'Boilers', cap: 'Gas boiler and manifold in a basement boiler room', alt: 'A floor-standing gas boiler with a copper supply manifold and yellow valves, beside a water heater' }
+    ]
+  }
+};
+const SVC = {
+  ac: { t: 'Air conditioning', d: 'New central air, replacements and repairs, so the house stays cool through a heat wave.', img: 'house-job-bryant-pad.jpg', w: 480, h: 452, pos: '50% 45%', alt: 'A new Bryant condenser on a concrete pad and gravel' },
+  boiler: { t: 'Boilers', d: 'Gas and combi boilers replaced, repaired and leak-fixed, in houses and multi-family buildings.', img: 'r5-job-boiler-2.webp', w: 1800, h: 2400, pos: '50% 40%', alt: 'A Navien wall-hung boiler with copper piping, two circulator pumps and PVC venting on a dark board' },
+  furnace: { t: 'Furnaces', d: 'Gas and oil furnaces installed, or brought back to life.', img: 'r5-job-furnace-3.webp', w: 1800, h: 2400, pos: '58% 60%', alt: 'A Bryant furnace with PVC venting in a whitewashed stone basement, foil-wrapped ducts overhead' },
+  heatpump: { t: 'Heat pumps', d: 'One outdoor unit that heats in winter and cools in summer.', img: 'house-job-bosch-outdoor.jpg', w: 360, h: 468, pos: '40% 30%', alt: 'A Bosch outdoor heat pump unit mounted on a wall bracket' },
+  ducts: { t: 'Ductwork', d: 'New supply ducts fitted with new equipment, so warm and cool air reach every room.', img: 'r5-job-furnace-2.webp', w: 1223, h: 2400, pos: '50% 45%', alt: 'A Bryant furnace with PVC intake and exhaust pipes and a foil-wrapped supply trunk under the joists' },
+  minisplit: { t: 'Ductless mini splits', d: 'Quiet heating and cooling for rooms the main system doesn’t reach.', img: 'r5-job-minisplit-2.webp', w: 1350, h: 2400, pos: '50% 35%', alt: 'An outdoor mini-split unit on a wall bracket under a covered walkway, its line set in a cover to the ground' },
+  thermostat: { t: 'Thermostats', d: 'New thermostats fitted and set up with your system, so it runs when you need it.', brand: true },
+  repair: { t: 'Repairs and maintenance', d: 'Cleaning, tune-ups and fixes that keep the system you have running well.', img: 'house-job-furnace-before-after.jpg', w: 640, h: 528, pos: '50% 50%', alt: 'An old furnace before, and a new Goodman furnace after, in the same spot' }
+};
+
+let season = H.season;
+const cin = $('.cin'), stage = $('#stage'), title = $('#hTitle'), filmEl = $('#film'), can = $('#cv'), ctx = can.getContext('2d');
+const vig = $('#fvig'), shade = $('#fshade'), stamp = $('#stamp'), beatsEl = $('#beats'), beatBy = $('#beatBy');
+const probe = { mode: '', film: '', frame: -1, loaded: {}, draws: 0, worst: 0, rm: matchMedia('(prefers-reduced-motion: reduce)').matches };
+
+/* ---------- one config for every film-tied position (retune here once the real frames land) ---------- */
+const PH = { gs: 0.06, ge: 0.92, f1: 5.2, se: 6.1 };              /* screen heights: window grows gs→ge, film plays ge→f1, steps back f1→se */
+/* where each beat holds, as fractions of the film's scroll, per season, tuned to the real films (2026-12-11, 120 frames each).
+   Winter: street 0-40, porch and window 44-85, through the glass into the room 87-119.
+   Summer: street 0-31, a small jump near frame 34-36, porch and window 41-85, through the glass 88-104, room 105-119. */
+const BEATS = { heat: [[0.03, 0.32], [0.37, 0.68], [0.73, 0.98]], cool: [[0.03, 0.25], [0.34, 0.66], [0.72, 0.98]] };
+/* the playhead: scroll fraction -> film fraction. Summer passes its small jump (frames 31-41) in a sliver of scroll, with no caption on it */
+const FRAME_MAP = { heat: [[0, 0], [1, 1]], cool: [[0, 0], [0.26, 31 / 119], [0.30, 41 / 119], [1, 1]] };
+const mapF = (p, mp) => { for (let k = 1; k < mp.length; k++) { const [p0, f0] = mp[k - 1], [p1, f1] = mp[k]; if (p <= p1) return f0 + (f1 - f0) * (p - p0) / Math.max(1e-6, p1 - p0); } return 1; };
+const GROW_FRAMES = 0.03;                                         /* the film advances this far while the window grows */
+
+/* ---------- hero ---------- */
+const rate = $('#rate'); { const t0 = performance.now() + 500; rate.textContent = '0.0'; const f = t => { const p = clamp((t - t0) / 1100); rate.textContent = (5 * easeOutCubic(p)).toFixed(1); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function paintHero(replay) {
+  const c = S[season];
+  $('#h1a').textContent = c.h1[0]; $('#h1b').textContent = c.h1[1]; $('#hero-title').setAttribute('aria-label', c.h1.join(' '));
+  $('#hSub').textContent = c.sub; stamp.textContent = c.stamp; filmEl.setAttribute('aria-label', c.aria);
+  if (replay) $$('#hero-title .mi').forEach(m => { m.style.animation = 'none'; void m.offsetWidth; m.style.animation = ''; });
+}
+let SW = 1, SH = 1, dpr = 1, HR = { x: 0, y: 0, w: 1, h: 1 }, portrait = innerHeight > innerWidth;
+function placeHero() {
+  const W = innerWidth, Hh = stage.clientHeight || innerHeight, ph = W <= 860;
+  if (ph) {
+    const top = Math.max(84, Hh * 0.1); title.style.setProperty('--ht', top + 'px');
+    const tb = top + title.offsetHeight + 22;
+    HR = { x: 16, y: tb, w: W - 32, h: Math.max(180, Hh - tb - 18) };
+  } else {
+    const y0 = Math.max(104, Hh * 0.13), y1 = Hh - Math.max(26, Hh * 0.05), x0 = W * 0.475, x1 = W - Math.max(24, W * 0.035);
+    HR = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    title.style.setProperty('--ht', Math.max(120, y0 + (y1 - y0) * 0.5 - title.offsetHeight * 0.5) + 'px');
+  }
+}
+function sizeCanvas() {
+  SW = stage.clientWidth; SH = stage.clientHeight;
+  dpr = Math.min(devicePixelRatio || 1, 3, 1920 / Math.max(SW, SH, 1));
+  const cw = Math.round(SW * dpr), chh = Math.round(SH * dpr);
+  if (cw !== can.width || chh !== can.height) { can.width = cw; can.height = chh; }
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  const np = innerHeight > innerWidth; if (np !== portrait) { portrait = np; resetFilms(); }
+  lastKey = '';
+}
+
+/* ---------- the films: the season in view first, then the other season (coarse) so the switch has frames at once, then HD ---------- */
+const FILM = { heat: null, cool: null }; let man = null, busy = false, lastKey = '', dirty = true;
+const onFrame = (f) => { probe.loaded[f.name] = f.loaded + '/' + f.n + (f.hd === 'done' ? ' hd' : ''); dirty = true; H.kick(); };
+function resetFilms() { if (!man) return; for (const s of ['heat', 'cool']) { const sp = man[S[s].film]; FILM[s] = sp ? H.makeFilm(s, sp, portrait, onFrame) : null; } busy = false; pump(); }
+function pump() {
+  if (busy || !man) return;
+  const cur = FILM[season], oth = FILM[season === 'heat' ? 'cool' : 'heat'], s = G.SH ? (scrollY - G.cinTop) / G.SH : 0;
+  /* before the visitor scrolls, only a coarse set (first, last, every 8th: about 16 frames) loads; the rest once they start */
+  const job = cur && cur.base === 'idle' ? [cur, false, true] :
+    cur && cur.base === 'coarse' && scrolled ? [cur, false, false] :
+    oth && oth.base === 'idle' && scrolled ? [oth, false, true] :
+    cur && cur.hd === 'idle' && cur.spec.hd && s > PH.gs ? [cur, true, false] : null; /* HD only once the visitor starts into the film */
+  if (!job) return;
+  busy = true; const [f, hd, coarse] = job;
+  f.load(hd, coarse).then(() => { busy = false; pump(); }).catch(() => { busy = false; });
+}
+let scrolled = false; addEventListener('scroll', () => { if (scrolled) return; scrolled = true; pump(); }, { passive: true });
+H.manifest().then(m => { man = m; if (!m) return; resetFilms(); paintRoom(); });
+/* the "in detail" card shows the last frame of this season's film: the room (a generated scene, never captioned as his job) */
+const fmtF = (pat, i) => pat.replace(/%0(\d+)d/, (mm, w) => String(i).padStart(+w, '0'));
+function paintRoom() { if (!man) return; const sp = man[S[season].film]; if (!sp) return; const im = $('#roomImg'); im.loading = 'lazy';
+  im.src = I + (portrait ? sp.m : sp.d) + '/' + fmtF(sp.webpPattern && sp.hd ? sp.webpPattern : sp.pattern || 'f%03d.jpg', sp.n - 1);
+  im.alt = season === 'cool' ? 'A cool, bright living room on a summer afternoon' : 'A warm living room on a winter evening'; }
+
+/* draw the window at grow progress e (0 = framed in the hero, 1 = full screen) */
+function paintFilm(s) {
+  const f = FILM[season]; const n = f ? f.n : 96;
+  const g = io3(clamp((s - PH.gs) / (PH.ge - PH.gs))), p = clamp((s - PH.ge) / (PH.f1 - PH.ge));
+  const fi = s < PH.ge ? g * GROW_FRAMES : lerp(GROW_FRAMES, 1, mapF(p, FRAME_MAP[season])), i = Math.round(fi * (n - 1));
+  const im = f ? f.near(i) : null;
+  const x = lerp(HR.x, 0, g), y = lerp(HR.y, 0, g), w = lerp(HR.w, SW, g), h = lerp(HR.h, SH, g), r = lerp(phoneMQ.matches ? 18 : 22, 0, g);
+  const key = season + '|' + i + '|' + (im ? im.src : '') + '|' + x.toFixed(1) + ',' + y.toFixed(1) + ',' + w.toFixed(1) + ',' + h.toFixed(1);
+  if (key === lastKey && !dirty) return p;
+  lastKey = key; dirty = false;
+  ctx.clearRect(0, 0, can.width, can.height);
+  if (im) {
+    const k = dpr; ctx.save(); ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x * k, y * k, w * k, h * k, r * k); else ctx.rect(x * k, y * k, w * k, h * k);
+    ctx.clip(); H.coverInto(ctx, im, x * k, y * k, w * k, h * k, 1, 1 + 0.06 * (1 - g)); ctx.restore();
+  } else { /* still loading: a calm tone in the window's place, never an empty grey slot */
+    const k = dpr; ctx.save(); ctx.fillStyle = season === 'heat' ? '#1d2a4a' : '#c9a061'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x * k, y * k, w * k, h * k, r * k); else ctx.rect(x * k, y * k, w * k, h * k); ctx.fill(); ctx.restore(); }
+  probe.film = season; probe.frame = i; probe.draws++;
+  return p;
+}
+
+/* ---------- the review rides the film: three beats, each lights word by word, then lifts away ---------- */
+let beats = [];
+function paintBeats() {
+  const c = S[season];
+  beatsEl.innerHTML = c.beats.map((b, k) => `<div class="beat" data-k="${k}"><p class="eyebrow">${esc(b.k)}</p><blockquote>${b.t.split(/\s+/).map(w => `<span class="bw">${esc(w)}</span>`).join(' ')}</blockquote></div>`).join('');
+  beatBy.innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span>${esc(c.by)} <span>· ${esc(c.byNote)}</span>`;
+  beats = $$('.beat', beatsEl).map((el, k) => ({ el, a: BEATS[season][k][0], b: BEATS[season][k][1], words: $$('.bw', el), last: '' }));
+}
+function paintCaps(p, on) {
+  let shadeV = 0;
+  for (const bt of beats) {
+    const { a, b } = bt, span = Math.min(0.07, (b - a) * 0.25);
+    let y = 1, op = 0;
+    if (on) { const inn = easeOutCubic(clamp((p - a) / span)), out = easeOutCubic(clamp((p - (b - span)) / span)); y = out > 0 ? -out : 1 - inn; op = Math.min(inn, 1 - out); }
+    const vis = on && op > 0.001, lit = clamp((p - a - span * 0.5) / ((b - a) * 0.62)) * (bt.words.length + 2);
+    const key = vis + '/' + y.toFixed(3) + '/' + op.toFixed(3) + '/' + lit.toFixed(2);
+    if (vis) shadeV = Math.max(shadeV, op);
+    if (key === bt.last) continue; bt.last = key;
+    set(bt.el, 'visibility', vis ? 'visible' : 'hidden');
+    if (vis) { set(bt.el, 'transform', `translateY(${(y * 34).toFixed(2)}px)`); set(bt.el, 'opacity', op.toFixed(3)); bt.words.forEach((w, k) => set(w, 'opacity', (0.22 + 0.78 * clamp(lit - k)).toFixed(2))); }
+  }
+  const byOp = on ? Math.min(easeOutCubic(clamp((p - 0.02) / 0.06)), 1 - easeOutCubic(clamp((p - 0.95) / 0.05))) : 0;
+  set(beatBy, 'opacity', byOp.toFixed(3));
+  return Math.max(shadeV, byOp);
+}
+
+/* ---------- the stage's five messages, in this season's order ---------- */
+const pcs = $$('.pc'), sdt = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+const paintPain = () => pcs.forEach((c, k) => { c.querySelector('h3').textContent = S[season].pain[k]; });
+let trayPhone = matchMedia('(max-width: 809.98px)').matches;
+const placeCards = () => pcs.forEach(c => { (trayPhone ? c.dataset.m : c.dataset.d).split(';').forEach(kv => { const i = kv.indexOf(':'); c.style[kv.slice(0, i).trim()] = kv.slice(i + 1).trim(); }); c._to = parseFloat(c.style.getPropertyValue(trayPhone ? '--tom' : '--tod')); });
+
+/* ---------- what's going on at home? ---------- */
+const needList = $('#needList'), ans = $('#ans'), needSide = $('#needSide'), ansImg = $('#ansImg'), ansPh = $('#ansPh');
+let needOpen = 0;
+const iris = (el, im, dur = 1100) => { el.animate([{ clipPath: 'inset(46% 46% 46% 46% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { duration: dur, easing: E_OUT }); if (im) im.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: dur + 300, easing: E_OUT }); };
+function paintNeeds() {
+  const N = S[season].needs;
+  if (ans.parentElement !== needSide) needSide.appendChild(ans); /* the panel may sit inside the list on phones: take it out before the list is redrawn */
+  needList.innerHTML = N.map((n, k) => `<li><button class="nb" type="button" id="nb-${n.id}" aria-expanded="${k === needOpen}" aria-controls="ans" data-k="${k}"><small>${String(k + 1).padStart(2, '0')}</small><span>${esc(n.say)}</span>${ARROW}</button></li>`).join('');
+  fillAns(false);
+  placeAns();
+}
+function fillAns(animate) {
+  const n = S[season].needs[needOpen];
+  ansImg.srcset = /^r5-job-/.test(n.img) ? `${I}house-${n.img.replace('.webp', '-1200.webp')} 1200w, ${I + n.img} 2400w` : ''; ansImg.sizes = '(max-width: 1080px) 92vw, 46vw';
+  ansImg.src = I + n.img; ansImg.width = n.w; ansImg.height = n.h; ansImg.alt = n.alt; ansImg.style.objectPosition = n.pos;
+  $('#ansCap').textContent = n.cap; $('#ansDoes').textContent = n.does;
+  $('#ansQ').innerHTML = `<span class="hang">“</span>${esc(n.q.replace(/^…/, '…'))}”`;
+  $('#ansWho').innerHTML = `${esc(n.who)} <span>· ★★★★★ ${esc(n.src)}</span>`;
+  const b = $('#ansBook'); b.dataset.need = n.id; H.paintSeasonBits();
+  ans.setAttribute('aria-labelledby', 'nb-' + n.id);
+  if (animate) { iris(ansPh, ansImg); $('.ans__b', ans).animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: E_OUT }); }
+}
+/* on phones the answer opens under the row you picked (an accordion); on wider screens it sits beside the list */
+function placeAns() {
+  const narrow = matchMedia('(max-width: 760px)').matches;
+  if (narrow) { const li = needList.children[needOpen]; if (li && ans.parentElement !== li) li.appendChild(ans); }
+  else if (ans.parentElement !== needSide) needSide.appendChild(ans);
+}
+function openNeed(k, focus) {
+  if (k === needOpen) return;
+  needOpen = k; $$('.nb', needList).forEach((b, j) => b.setAttribute('aria-expanded', String(j === k)));
+  const narrow = matchMedia('(max-width: 760px)').matches, before = narrow ? $$('.nb', needList)[k].getBoundingClientRect().top : 0;
+  placeAns(); fillAns(true);
+  if (narrow) { const after = $$('.nb', needList)[k].getBoundingClientRect().top; if (Math.abs(after - before) > 2) scrollBy(0, after - before); }
+  if (focus) $$('.nb', needList)[k].focus();
+  H.rebuild();
+}
+needList.addEventListener('click', e => { const b = e.target.closest('.nb'); if (b) openNeed(+b.dataset.k); });
+needList.addEventListener('keydown', e => { const b = e.target.closest('.nb'); if (!b) return; const n = S[season].needs.length, k = +b.dataset.k;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); openNeed((k + 1) % n, true); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); openNeed((k + n - 1) % n, true); }
+  else if (e.key === 'Home') { e.preventDefault(); openNeed(0, true); } else if (e.key === 'End') { e.preventDefault(); openNeed(n - 1, true); } });
+
+/* ---------- trays (phones tap a tab; desktop pushes each tray home as you scroll) ---------- */
+const trays = $$('.tray'), trow = $$('#tabrow button');
+const showTray = i => { if (trays[i].classList.contains('on')) return; trays.forEach((p, k) => p.classList.toggle('on', k === i)); trow.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  const c = trays[i].querySelector('.tray-card'), fr = trays[i].querySelector('.tray-r'); c.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: E_OUT }); iris(fr, fr.querySelector('img'), 1200); };
+trow.forEach(b => b.addEventListener('click', () => showTray(+b.dataset.i)));
+$('#tabrow').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const k = trow.findIndex(b => b.getAttribute('aria-selected') === 'true'), n = (k + (e.key === 'ArrowRight' ? 1 : 3)) % 4; showTray(n); trow[n].focus(); });
+$$('.fold .tab').forEach(b => b.addEventListener('click', () => { const P = G.trays; if (!P) return; const p = P[+b.dataset.i]; scrollTo({ top: p.top - p.st + 2, behavior: 'smooth' }); }));
+function paintFast() { const c = S[season]; $('#fastQ').innerHTML = `<span class="hang">“</span>${esc(c.fast.q)}”`; $('#fastWho').innerHTML = `${esc(c.fast.who)}<span>★★★★★ Google review</span>`;
+  $('#cardQ').innerHTML = `<span class="hang">“</span>${esc(c.card.q)}”`; $('#cardWho').textContent = c.card.who; }
+
+/* ---------- services: this season's order; the photo irises in for the row you point at, or the row you're reading ---------- */
+const svcMediaEl = $('#svcMedia'), svcList = $('#svcList'), svcNow = $('#svcNow'), svcCard = $('#svc');
+svcMediaEl.innerHTML = Object.entries(SVC).map(([id, v]) => v.brand ? `<div class="svc__brand" data-id="${id}" aria-hidden="true"><img src="${I}mark-roof-snowflake.png" alt="" width="528" height="168"><img src="${I}mark-flame.png" alt="" width="442" height="132"></div>` : `<img data-id="${id}" src="${I + v.img}"${SRCSET(v.img, '(max-width: 760px) 92vw, 30vw')} alt="${esc(v.alt)}" width="${v.w}" height="${v.h}" loading="lazy" style="object-position:${v.pos}">`).join('') + '<div class="svc__shade"></div><span class="cap-card__label">Services</span>';
+let svcOrder = [], svcActive = 0, svcScrollIdx = -1, svcHover = false;
+const svcMedia = id => svcMediaEl.querySelector(`[data-id="${id}"]`);
+function paintSvc() {
+  svcOrder = S[season].svc; svcActive = 0; svcScrollIdx = -1;
+  svcList.innerHTML = svcOrder.map((id, k) => `<li><button class="svc__row${k ? '' : ' is-on'}" type="button" data-i="${k}"><b></b><strong>${esc(SVC[id].t)}</strong>${ARROW}</button></li>`).join('');
+  $$('[data-id]', svcMediaEl).forEach(m => { m.classList.remove('was'); m.classList.toggle('is-on', m.dataset.id === svcOrder[0]); });
+  svcNow.innerHTML = `<b>${esc(SVC[svcOrder[0]].t)}</b><span>${esc(SVC[svcOrder[0]].d)}</span>`;
+  $$('.svc__row', svcList).forEach(r => { r.addEventListener('mouseenter', () => setSvc(+r.dataset.i)); r.addEventListener('focus', () => setSvc(+r.dataset.i)); r.addEventListener('click', () => setSvc(+r.dataset.i)); });
+  $('#svcPage').href = season === 'cool' ? 'cooling/' : 'heating/';
+}
+function setSvc(i) {
+  if (i === svcActive) return;
+  const was = svcMedia(svcOrder[svcActive]), now = svcMedia(svcOrder[i]);
+  $$('[data-id]', svcMediaEl).forEach(m => { m.classList.toggle('was', m === was); m.classList.toggle('is-on', m === now); });
+  iris(now, now.tagName === 'IMG' ? now : now.firstElementChild);
+  svcActive = i; $$('.svc__row', svcList).forEach((r, k) => r.classList.toggle('is-on', k === i));
+  svcNow.innerHTML = `<b>${esc(SVC[svcOrder[i]].t)}</b><span>${esc(SVC[svcOrder[i]].d)}</span>`;
+  svcNow.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: E_OUT });
+}
+svcCard.addEventListener('mouseenter', () => svcHover = true); svcCard.addEventListener('mouseleave', () => svcHover = false);
+
+/* ---------- his own jobs, in this season's order ---------- */
+const strip = $('#strip');
+function paintStrip() { strip.innerHTML = S[season].strip.map((t, k) => `<figure class="wt"><div class="wt__ph"><img src="${I + t.img}"${SRCSET(t.img, '(max-width: 1080px) 46vw, 24vw')} alt="${esc(t.alt)}" width="${t.w}" height="${t.h}" loading="lazy" style="object-position:${t.pos}" data-par="${k % 2 ? 1 : -1}"></div><figcaption><b>${esc(t.kind)}</b><span>${esc(t.cap)}</span></figcaption></figure>`).join(''); }
+
+/* ---------- the map: the typographic plate until the Flow satellite still lands (../img/r5-map-{d,m}.webp; see NOTES.md) ---------- */
+
+/* =====================================================================================================
+   SCRUBBED SEQUENCES on the shared timeline, plus one frame function for the film, stage, trays, lock and services
+   ===================================================================================================== */
+const G = H.G; const capSec = $('#services'), capwrap = $('#capwrap'), work = $('#work'), pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll');
+const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
+const lockEl = $('#lock'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
+const rel = (el, box) => el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+H.natTop = el => el.closest && el.closest('#services') ? G.capTop + rel(el, capSec) : null;
+H.bandPoints = M => [[0, 'translateY(0%)'], [G.cinTop + PH.se * G.SH, 'translateY(-14%)'], [G.needTop || 0, 'translateY(-26%)'], [G.capTop || 0, 'translateY(-40%)'], [G.aTop || 0, 'translateY(-58%)'], [M, 'translateY(-80%)']].sort((a, b) => a[0] - b[0]);
+H.resizeFns.push(soft => { if (soft) { sizeCanvas(); return; } placeHero(); trayPhone = matchMedia('(max-width: 809.98px)').matches; placeCards(); placeAns(); });
+H.builders.unshift(({ M, V, mk }) => {
+  const docTop = H.docTop;
+  /* services' reading height is fixed so swapping rows never shifts the layout */
+  svcNow.style.minHeight = ''; let mh = 0; const keep = svcNow.innerHTML;
+  Object.values(SVC).forEach(v => { svcNow.innerHTML = `<b>${esc(v.t)}</b><span>${esc(v.d)}</span>`; mh = Math.max(mh, svcNow.offsetHeight); }); svcNow.innerHTML = keep; svcNow.style.minHeight = mh + 'px';
+  G.V = V; G.SH = stage.clientHeight; G.cinTop = docTop(cin);
+  G.pTop = docTop(pain); G.pH = pain.offsetHeight; G.psh = pstage.offsetHeight; G.trTop = docTop(ptrack); G.trH = ptrack.offsetHeight;
+  G.needTop = docTop($('#need'));
+  const capH = capSec.offsetHeight; document.documentElement.style.setProperty('--capTop', Math.min(24, V - capH) + 'px');
+  G.capTop = docTop(capwrap); G.svcTop = G.capTop + rel(svcCard, capSec); G.svcH = svcCard.offsetHeight;
+  G.workTop = docTop(work); G.workBot = G.workTop + work.offsetHeight;
+  G.aTop = docTop(lockEl); G.aH = lockEl.offsetHeight; G.ash = stick.offsetHeight; G.footTop = docTop($('#contact'));
+  lockEl.style.setProperty('--g', (say.offsetHeight / 2 + (phoneMQ.matches ? 24 : 34)) + 'px');
+  G.xi = innerWidth / 2 + ice.offsetWidth / 2 + 40; G.xf = innerWidth / 2 + flm.offsetWidth / 2 + 40;
+  if (!trayPhone) { const b = docTop($('#trays')); let acc = 0; G.trays = trays.map(p => { const t = b + acc; acc += p.offsetHeight; return { top: t, st: parseFloat(getComputedStyle(p).top) || 0, h: p.querySelector('.tray-card').offsetHeight, el: p.firstElementChild, dim: p.querySelector('.tray-dim'), fr: p.querySelector('.tray-r'), img: p.querySelector('.tray-r img') }; }); }
+  else G.trays = null;
+  /* the hero text rises away as the window grows */
+  const z0 = G.cinTop + PH.gs * G.SH, z1 = G.cinTop + PH.ge * G.SH;
+  mk(title, { transform: 'translateY(0px)', opacity: 1 }, { transform: 'translateY(-160px)', opacity: 0 }, z0, lerp(z0, z1, 0.5));
+  /* services bento lifts in, its first photo irises open as the card arrives */
+  $$('[data-lift]').forEach(c => { const top = H.natTop(c) ?? docTop(c), k = +c.dataset.lift;
+    mk(c, { transform: 'translateY(110px) scale(0.965)' }, { transform: 'translateY(0px) scale(1)' }, top - V * 1.0 + k * V * 0.05, top - V * 0.5 + k * V * 0.05);
+    mk(c, { opacity: 0 }, { opacity: 1 }, top - V * 1.0 + k * V * 0.05, top - V * 0.72 + k * V * 0.05); });
+  { const top = H.natTop(svcMediaEl); mk(svcMediaEl, { clipPath: 'inset(46% 46% 46% 46% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, top - V * 0.92, top - V * 0.42); }
+  if (trayPhone) { const fr = $('#w-1 .tray-r'), top = docTop(fr); mk(fr, { clipPath: 'inset(46% 46% 46% 46% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)' }, top - V * 0.95, top - V * 0.45); }
+  /* the dark band of his jobs rises: the services step back (scale down, dim) under it; its photos drift in depth */
+  mk(capSec, { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.92)', opacity: 0.28 }, G.workTop - V, G.workTop - V * 0.12);
+  $$('.wt').forEach((t, k) => { const top = docTop(t), im = t.querySelector('img'), d = k % 2 ? 1 : -1;
+    mk(t, { opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'translateY(0px)' }, top - V * 0.98 + k * V * 0.04, top - V * 0.55 + k * V * 0.04);
+    mk(im, { transform: `translateY(${-24 * d}px) scale(1.12)` }, { transform: `translateY(${24 * d}px) scale(1.02)` }, top - V, top + t.offsetHeight, 'linear'); });
+  sizeCanvas();
+});
+
+let stageLight = false;
+H.frames.push((y, moved) => {
+  const t0 = performance.now(), vh = G.V || innerHeight, SHp = G.SH || vh;
+  const s = (y - G.cinTop) / SHp;
+  if (!moved && !dirty) return;
+  /* --- the film --- */
+  let filmDark = false;
+  if (s < PH.se + 0.2) {
+    set(filmEl, 'visibility', 'visible');
+    const p = paintFilm(s), on = s >= PH.ge - 0.02 && s < PH.f1 + 0.05;
+    set(vig, 'opacity', sm(clamp((s - PH.ge + 0.3) / 0.4)).toFixed(3));
+    const sh = paintCaps(p, on); set(shade, 'opacity', sm(clamp(sh * 1.3)).toFixed(3));
+    set(stamp, 'opacity', (Math.min(sm(clamp((s - PH.ge + 0.15) / 0.3)), 1 - sm(clamp((p - 0.9) / 0.1))) * (on ? 1 : 0)).toFixed(3));
+    const u = clamp((s - PH.f1) / (PH.se - PH.f1));
+    if (u > 0) { const k2 = Math.max(0.02, 1 - u * 0.9), ay = phoneMQ.matches ? 70 : 90;
+      set(filmEl, 'transform', `translate(${(SW / 2 * (1 - k2)).toFixed(2)}px, ${(ay * (1 - k2)).toFixed(2)}px) scale(${k2.toFixed(5)})`);
+      set(filmEl, 'clipPath', `inset(0px 0px round ${(Math.min(1, u * 4) * 24 / k2).toFixed(2)}px)`);
+      set(filmEl, 'opacity', (1 - clamp((u - 0.35) / 0.45)).toFixed(3));
+    } else { set(filmEl, 'transform', 'none'); set(filmEl, 'clipPath', 'none'); set(filmEl, 'opacity', ''); }
+    set(pstage, 'opacity', u >= 1 ? '1' : sm(clamp((u - 0.5) / 0.45)).toFixed(3));
+    filmDark = s > PH.ge - 0.3 && s < PH.f1 + (PH.se - PH.f1) * 0.55;
+  } else { set(filmEl, 'visibility', 'hidden'); paintCaps(0, false); set(pstage, 'opacity', '1'); }
+  if (!moved) { probe.mode = 'film'; return; }
+  pump();
+
+  /* --- the stage: the problem creeps in from below, then relief falls from above with "Then you call Aneudy." --- */
+  const relP = y - (G.pTop + G.V), relC = y - G.pTop, PS = G.psh, R = G.pH - PS;
+  const d = io3(clamp((relP + 0.12 * vh) / (0.85 * vh))), c = io3(clamp((relC - (R - 1.0 * vh)) / (0.9 * vh)));
+  const Td = PS * (1 - 1.4 * d), dEdge = clamp(Td + 0.2 * PS, 0, PS), Tc = -1.15 * PS * (1 - c), cEdge = clamp(Tc + 1.075 * PS, 0, PS);
+  set(plDark, 'transform', `translateY(${Td.toFixed(1)}px)`); set(plCool, 'transform', `translateY(${Tc.toFixed(1)}px)`);
+  set(phLt, 'clipPath', `inset(0 0 ${(PS - dEdge).toFixed(1)}px 0)`); set(phDk, 'clipPath', `inset(${dEdge.toFixed(1)}px 0 0 0)`);
+  set(phWrap, 'clipPath', cEdge > 0 ? `inset(${cEdge.toFixed(1)}px 0 0 0)` : 'none'); set(phCl, 'clipPath', `inset(0 0 ${(PS - cEdge).toFixed(1)}px 0)`);
+  { const out = io3(clamp(c / 0.35)), inn = io3(clamp((c - 0.35) / 0.55));
+    set(phWrap, 'opacity', out ? (1 - out).toFixed(3) : ''); set(phWrap, 'transform', out ? `translateY(${(-26 * out).toFixed(1)}px)` : '');
+    set(phClT, 'opacity', inn.toFixed(3)); set(phClT, 'transform', `translateY(${(-30 * (1 - inn)).toFixed(1)}px)`); }
+  if (!sdt) { const pp = clamp((y + vh - G.trTop) / G.trH); pcs.forEach(el => set(el, 'transform', `translateY(${(pp * el._to).toFixed(1)}px)`)); }
+  const painDark = dEdge < 38 && cEdge < 38 && relC > -vh && relC < G.pH;
+
+  /* --- trays: each arriving tray pushes the ones behind it back a step; its right panel irises in as it docks --- */
+  if (G.trays) { const P = G.trays, k = P.map(p => { const span = Math.min(p.h, vh * 0.7); return io3(clamp((y - (p.top - p.st - span)) / span)); });
+    P.forEach((p, i) => { let sum = 0; for (let j = i + 1; j < P.length; j++) sum += k[j];
+      set(p.el, 'transform', sum ? `translateY(${(-12 * sum).toFixed(1)}px)` : ''); set(p.dim, 'opacity', (0.2 * Math.min(1, sum)).toFixed(3));
+      const kk = sm(clamp(k[i] * 1.15)), q = (46 * (1 - kk)).toFixed(2);
+      set(p.fr, 'clipPath', kk >= 1 ? 'inset(0% 0% 0% 0% round 24px)' : `inset(${q}% ${q}% ${q}% ${q}% round ${(10 + 14 * kk).toFixed(1)}px)`);
+      if (p.img) set(p.img, 'transform', `scale(${(1.06 - 0.06 * kk).toFixed(4)})`); }); }
+
+  /* --- the logo lock (MVN): the halves arrive on one curve and lock as the words reach full size; then the season's inside light rises --- */
+  { const qq = clamp((y - G.aTop) / Math.max(1, G.aH - G.ash), -0.4, 1), q = clamp(qq), t = clamp((qq + 0.3) / 0.9), e = io3(t);
+    set(ice, 'transform', e < 1 ? `translateX(${(-(1 - e) * G.xi).toFixed(2)}px)` : 'none'); set(flm, 'transform', e < 1 ? `translateX(${((1 - e) * G.xf).toFixed(2)}px)` : 'none');
+    set(say, 'transform', `translate(-50%,-50%) scale(${e.toFixed(4)})`); set(say, 'opacity', clamp((e - 0.05) / 0.25).toFixed(3));
+    const b = easeOutCubic(clamp((q - 0.6) / 0.08)); set(sayby, 'opacity', b.toFixed(3)); set(sayby, 'transform', b < 1 ? `translateY(${((1 - b) * 12).toFixed(2)}px)` : 'none');
+    const w = io3(clamp((q - 0.66) / 0.26)); set(warm, 'transform', w < 1 ? `translateY(${((1 - w) * 100).toFixed(3)}%)` : 'none'); set(wline, 'opacity', (1 - clamp((w - 0.8) / 0.2)).toFixed(3));
+    stageLight = (1 - w) * G.ash < (phoneMQ.matches ? 44 : 52); }
+
+  /* --- services follow the reader unless the pointer is over the card --- */
+  { const st = G.svcTop - y; if (st < vh && st + G.svcH > 0) { const n = svcOrder.length, idx = Math.min(n - 1, Math.floor(clamp((vh * 0.4 - st) / (G.svcH * 0.8)) * n)); if (idx !== svcScrollIdx) { svcScrollIdx = idx; if (!svcHover) setSvc(idx); } } }
+
+  H._dark = filmDark || painDark;
+  const dt = performance.now() - t0; if (dt > probe.worst) probe.worst = dt; probe.mode = 'page';
+});
+H.darkAt = line => H._dark || (line > G.workTop && line < G.workBot) || (line > G.aTop && line < G.aTop + G.aH && !stageLight) || line > G.footTop;
+
+/* ---------- the season changes everything listed in S at once, under the wash ---------- */
+function paintAll(replay) { season = H.season; paintHero(replay); paintBeats(); paintPain(); needOpen = 0; paintNeeds(); paintFast(); paintSvc(); paintStrip(); }
+H.onSeason(() => { paintAll(true); paintRoom(); lastKey = ''; dirty = true; pump(); H.full(); });
+paintAll(false);
+placeHero(); placeCards();
+H.start();
+setTimeout(() => { const w = $('#bwarm'); if (w) w.remove(); }, 2500);
+
+/* ?probe: a readout for checking a real phone; never shown to ordinary visitors */
+if (/[?&]probe\b/.test(location.search)) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;font:600 12px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.78);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.body.appendChild(box); let lastD = 0, fc = 0, ft = performance.now(), jank = 0, prev = performance.now();
+  const loop = t => { fc++; if (t - prev > 34) jank++; prev = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  setInterval(() => { const now = performance.now(), fps = Math.round(fc * 1000 / (now - ft)); fc = 0; ft = now; const dd = probe.draws - lastD; lastD = probe.draws;
+    box.textContent = `season ${season}  reduce-motion ${probe.rm ? 'on' : 'off'}\n${probe.film} frame ${probe.frame}\nloaded ${Object.entries(probe.loaded).map(([k, v]) => k + ' ' + v).join('  ')}\nscreen ${fps} fps  film draws ${dd}/s\nslow ${jank}  worst ${probe.worst.toFixed(1)}ms  canvas ${can.width}x${can.height}`; }, 1000);
+}
+window.__house = { probe, FILM, G, PH, S };
+})();
+</script>
+</body>
+</html>

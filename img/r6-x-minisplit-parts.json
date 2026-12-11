@@ -1,0 +1,56 @@
+{
+ "unit": "minisplit",
+ "aspect": "16:9",
+ "image": "r6-x-minisplit-exp.webp",
+ "measuredOn": "the exploded key still (centres as fractions of width and height, top-left origin). The film is built to end on this key; re-checked against the installed film's last frame when it lands (see \"checkedOnFilm\").",
+ "checkedOnFilm": true,
+ "parts": [
+  {
+   "name": "Back chassis and drain pan",
+   "x": 0.12,
+   "y": 0.55
+  },
+  {
+   "name": "Air louvre",
+   "x": 0.33,
+   "y": 0.665
+  },
+  {
+   "name": "Blower wheel",
+   "x": 0.31,
+   "y": 0.53
+  },
+  {
+   "name": "Fan motor",
+   "x": 0.475,
+   "y": 0.57
+  },
+  {
+   "name": "Evaporator coil",
+   "x": 0.44,
+   "y": 0.43
+  },
+  {
+   "name": "Control board",
+   "x": 0.565,
+   "y": 0.615
+  },
+  {
+   "name": "Air filters",
+   "x": 0.67,
+   "y": 0.46
+  },
+  {
+   "name": "Front panel",
+   "x": 0.83,
+   "y": 0.42
+  }
+ ],
+ "phone": {
+  "mode": "letterbox",
+  "x0": 0.04,
+  "w": 0.92,
+  "bandHeight": 0.3439,
+  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
+ }
+}

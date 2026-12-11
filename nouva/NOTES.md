@@ -1,0 +1,12 @@
+# Nouva demo: Climate Home Solutions (2026-12-10)
+- Kept from the reference (framer21-nouva rebuild): #080c12 page, #0e131d hairline cards (16/10/12 radii), Onest 400/500 only, two-tone H2s (#99a0b0 second clause), 6% grain, 1120 container and 96px section padding, roll-label buttons, Lenis 1.4.
+- Kept motion: hero photo scale 1.2→1 + word-by-word 3px blur reveal on the H1, radial-mask hero with 0.4× parallax and fade to 0.5, springy y32 fade-ups, count-up stat cards (middle cards stepped +48px), the pinned three-card stack (card N scales 1→0.9 as N+1 rises), the "us" card sliding in from x+128, testimonial wall with bottom fade, two-column FAQ, photo CTA banner.
+- Header: Nouva layout (logo left, 4 centred links, buttons right) in a frosted bar (blur 10px, hairline) on every width; it holds the only Call (flame orange) + Book pair. Phone: mark + name, Call, Book, menu (Nouva drop panel).
+- Stack on phones stays pinned (native sticky, 2D scale) instead of Nouva's unpinned mobile stack, so phones match desktop. Parallax, fade and stack scale run on CSS scroll timelines where supported (1:1 with the iPhone scroller), JS fallback otherwise; all entrances use Web Animations and run with Reduce Motion on.
+- Section mapping: stats → 4 proof figures; feature stack → Heating / Cooling / Comfort in every room; bento (tall photo + 2×3 icon cards) → the 7 services (phone: one compact list, 1,080px); comparison card → owner/about + Paula's review; CTA banner → "What it costs" with a Text button (not a second Call/Book).
+- Added (not in the reference): numbered 4-step "How it works" on a straight rule, service-area section with an empty framed map slot, footer with hours and contact.
+- Dropped: "Three shifts" card row (too many card sections), pricing tiers, toggle, logo ticker, all Nouva/SaaS copy and the template's images; grain is an inline SVG instead of the Framer PNG.
+- Entrance delays capped at 0.5s and fades at 1s (reference used up to 0.8–1.0s); hero image intro shortened from 2.4s to 2s. Scroll-cue bob is stepped (~30fps) and pauses when the hero is off screen.
+- Open for Bobby: 5.0 and 7 reviews appear in the hero line and again in the stat cards (the brief asks for both; owner lessons flag repeated facts). Reviews run 6 cards (1,746px tall on a phone). No licence, prices, financing or dealer status: none in the brief.
+
+- Review fix (lead): proof cards no longer repeat the 5.0 rating and 7 reviews (shown once, in the hero); now 7 services, 7am, 6 days, 3 fuels. Dropped "when it breaks" (implied emergency cover).

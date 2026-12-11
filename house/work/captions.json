@@ -1,0 +1,110 @@
+{
+ "r5-job-boiler-2.webp": {
+  "kind": "Boilers",
+  "headline": "Navien wall-hung boiler install.",
+  "note": "Copper piping, two circulator pumps and the venting sit in clean, level lines on a dark board. Neat runs are easier to trace when something ever needs a look.",
+  "alt": "A Navien wall-hung boiler with copper piping, two circulator pumps, an expansion tank and PVC venting"
+ },
+ "r5-job-boiler-1.webp": {
+  "kind": "Boilers",
+  "headline": "Wall-hung boiler with copper near-boiler piping.",
+  "note": "Every pipe runs square on its board, with the circulator and separator where a technician can reach them.",
+  "alt": "A wall-hung boiler on a plywood board with copper near-boiler piping, a red circulator pump, a blue hydraulic separator and an expansion tank"
+ },
+ "r5-job-boiler-3.webp": {
+  "kind": "Boilers",
+  "headline": "Gas boiler and manifold in a basement boiler room.",
+  "note": "The copper supply manifold and its valves are set out in order beside the water heater. Clear work like this makes every later service quicker.",
+  "alt": "A floor-standing gas boiler with its front panel open, a copper supply manifold with yellow valves and an expansion tank, beside a water heater"
+ },
+ "r5-job-furnace-1.webp": {
+  "kind": "Furnaces & ducts",
+  "headline": "Bryant gas furnace with new galvanized plenum and return.",
+  "note": "The supply plenum and trunk are built to fit the space and shaped around the brick, so the warm air goes where it should.",
+  "alt": "A Bryant gas furnace with a galvanized supply plenum and trunk, a return drop and a flue pipe, against brick and plaster walls"
+ },
+ "r5-job-furnace-3.webp": {
+  "kind": "Furnaces & ducts",
+  "headline": "Bryant furnace in a stone-walled basement.",
+  "note": "PVC venting rises straight from the unit, with foil-wrapped ducts overhead. A tidy install leaves the rest of the basement free to use.",
+  "alt": "A Bryant furnace with PVC venting in a whitewashed stone basement, foil-wrapped ducts overhead"
+ },
+ "r5-job-furnace-2.webp": {
+  "kind": "Furnaces & ducts",
+  "headline": "Bryant furnace with insulated supply trunk.",
+  "note": "Two white PVC pipes run straight up and out of the way, and the supply trunk under the joists is wrapped in foil.",
+  "alt": "A Bryant furnace with PVC intake and exhaust pipes and a foil-wrapped supply trunk under the joists"
+ },
+ "furnace-plenum.jpg": {
+  "kind": "Furnaces & ducts",
+  "headline": "A furnace and plenum, ducts wrapped in silver.",
+  "note": "Wrapped ducts keep more of the warmth inside them on its way upstairs.",
+  "alt": "A furnace with its new supply plenum and silver-wrapped ductwork in an unfinished basement"
+ },
+ "r5-job-condensers-1.webp": {
+  "kind": "AC & condensers",
+  "headline": "Two outdoor condensers set side by side on pads.",
+  "note": "Each sits level on its own pad, with its line set and disconnect run neatly up the wall. Two systems, one tidy corner of the yard.",
+  "alt": "Two outdoor condensers on pads beside a stucco and shingle wall, with line sets, disconnects and white downspouts"
+ },
+ "r5-job-condensers-2.webp": {
+  "kind": "AC & condensers",
+  "headline": "Bryant condenser on a new pad beside the porch.",
+  "note": "It sits level on a concrete pad, clear of the lattice, with space all round. An outdoor unit that can move air freely has an easier summer.",
+  "alt": "A Bryant condenser on a concrete pad beside a porch with a white lattice skirt"
+ },
+ "house-job-bryant-pad.jpg": {
+  "kind": "AC & condensers",
+  "headline": "A new Bryant condenser on a fresh pad.",
+  "note": "A concrete pad on a bed of gravel keeps the unit level and well drained.",
+  "alt": "A new Bryant condenser on a concrete pad and gravel"
+ },
+ "house-job-condenser-pad.jpg": {
+  "kind": "AC & condensers",
+  "headline": "A condenser tucked against the house.",
+  "note": "Lines and wiring come in low and tight to the wall, out of the way of the mower.",
+  "alt": "A grey condenser on a level pad beside a house"
+ },
+ "r5-job-heatpump-1.webp": {
+  "kind": "Heat pumps",
+  "headline": "Two-fan outdoor heat pump behind a protective fence.",
+  "note": "The outdoor unit stands on its own frame in a fenced corner: protected, and still easy to reach for service.",
+  "alt": "A two-fan outdoor heat pump on a stand behind a chain-link fence, its line set running to the wall"
+ },
+ "house-job-bosch-outdoor.jpg": {
+  "kind": "Heat pumps",
+  "headline": "A Bosch outdoor unit on a wall bracket.",
+  "note": "Mounted up off the ground, with its lines in a neat cover down the siding.",
+  "alt": "A Bosch ductless outdoor unit on a wall bracket"
+ },
+ "r5-job-minisplit-1.webp": {
+  "kind": "Mini splits",
+  "headline": "Ductless wall unit installed in a green room.",
+  "note": "Set high and level so the air spreads across the room. One room, its own comfort.",
+  "alt": "A Mitsubishi ductless wall unit high on a green wall, under a ceiling light"
+ },
+ "r5-job-minisplit-3.webp": {
+  "kind": "Mini splits",
+  "headline": "Samsung WindFree ductless wall unit.",
+  "note": "Fitted under the crown moulding, with no lines in sight.",
+  "alt": "A Samsung WindFree ductless wall unit under crown moulding, its display reading 68 degrees"
+ },
+ "r5-job-minisplit-2.webp": {
+  "kind": "Mini splits",
+  "headline": "Outdoor mini-split condenser on a wall bracket.",
+  "note": "Mounted off the ground under the walkway roof, its line set runs down in a neat cover.",
+  "alt": "An outdoor mini-split unit on a wall bracket under a covered walkway, with a line-set cover to the ground"
+ },
+ "before-after-pipes.jpg": {
+  "kind": "Before & after",
+  "headline": "Rusted boiler piping, rebuilt.",
+  "note": "Before: corroded steel fittings. After: new fittings and a clean run. Catching it at this stage helps head off a leak.",
+  "alt": "Boiler piping before, rusted, and after, rebuilt with new fittings"
+ },
+ "house-job-furnace-before-after.jpg": {
+  "kind": "Before & after",
+  "headline": "An old furnace out, a new Goodman in.",
+  "note": "The same corner of the basement, with a new furnace, new venting and new connections.",
+  "alt": "An old furnace before, and a new Goodman furnace after, in the same spot"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "unit": "boiler",
+ "aspect": "16:9",
+ "image": "r6-x-boiler-exp.webp",
+ "measuredOn": "the exploded key still (centres as fractions of width and height, top-left origin). The film is built to end on this key; re-checked against the installed film's last frame when it lands (see \"checkedOnFilm\").",
+ "checkedOnFilm": true,
+ "parts": [
+  {
+   "name": "Back frame on the wall",
+   "x": 0.3,
+   "y": 0.42
+  },
+  {
+   "name": "Expansion vessel",
+   "x": 0.39,
+   "y": 0.4
+  },
+  {
+   "name": "Flue connection",
+   "x": 0.5,
+   "y": 0.21
+  },
+  {
+   "name": "Fan and premix burner",
+   "x": 0.53,
+   "y": 0.27
+  },
+  {
+   "name": "Heat exchanger",
+   "x": 0.505,
+   "y": 0.4
+  },
+  {
+   "name": "Plate heat exchanger (hot water)",
+   "x": 0.475,
+   "y": 0.61
+  },
+  {
+   "name": "Gas valve and diverter valve",
+   "x": 0.52,
+   "y": 0.625
+  },
+  {
+   "name": "Circulating pump",
+   "x": 0.575,
+   "y": 0.6
+  },
+  {
+   "name": "Control board",
+   "x": 0.615,
+   "y": 0.43
+  },
+  {
+   "name": "Pipework and isolation valves",
+   "x": 0.32,
+   "y": 0.72
+  },
+  {
+   "name": "Front casing and controls",
+   "x": 0.765,
+   "y": 0.42
+  }
+ ],
+ "phone": {
+  "mode": "letterbox",
+  "x0": 0.12,
+  "w": 0.78,
+  "bandHeight": 0.4056,
+  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
+ }
+}

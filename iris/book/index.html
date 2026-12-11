@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book online | Climate Home Solutions</title>
+<meta name="description" content="Online booking comes with the full site. For now, call or text Climate Home Solutions on (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Manrope:wght@500&family=Open+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* Same grammar as the home page: entrances on --ein, the script line writes on, words rise out of masks,
+   fills sweep in on hover. Full daylight (the footer's 7:00 colour). */
+:root{--gold:#CB9D06;--flame:#f7701f;--ein:cubic-bezier(.16,1,.3,1);--day:#fdf6eb;--day0:#f8efe0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Open Sans',system-ui,sans-serif;background:linear-gradient(180deg,var(--day0),var(--day));color:#000;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.07)}
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px}
+.logo img{height:26px;width:auto}
+.logo span{font-size:9px;font-weight:600;letter-spacing:.26em;text-transform:uppercase}
+.sweep{position:relative;overflow:hidden;isolation:isolate}
+.sweep::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%;transition:transform .7s var(--ein)}
+.sweep:hover::before,.sweep:focus-visible::before{transform:scaleX(1);transform-origin:0 50%}
+.call{display:flex;align-items:center;height:38px;padding:0 15px;background:var(--flame);color:#fff;font-size:13px;font-weight:600}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 110px;gap:26px}
+.s{font-family:'Luxurious Script',cursive;font-size:46px;line-height:1.3;padding:0 .3em}
+h1{font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.4vw,54px);line-height:1.18;letter-spacing:-.005em;max-width:880px}
+.btn{display:inline-flex;align-items:center;padding:13px 34px;background:#000;color:#fff;font-family:'Manrope',sans-serif;font-size:14px;letter-spacing:.03em;margin-top:8px}
+.back{position:relative;font-size:14px;color:rgba(0,0,0,.6);padding-bottom:3px;transition:color .4s var(--ein)}
+.back::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.4;transform-origin:0 50%;transition:transform .7s var(--ein)}
+.back:hover{color:var(--gold)}
+.back:hover::after{transform:scaleX(0);transform-origin:100% 50%}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .03em .16em;margin:-.08em -.03em -.16em}
+.wi{display:inline-block}
+.bar{background:#000;color:rgba(255,255,255,.42);font-size:12px;padding:16px 40px}
+@media (max-width:767.98px){.nav,.bar{padding-left:16px;padding-right:16px}.s{font-size:40px}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="../"><img src="../../img/mark-roof-snowflake.png" alt="" width="528" height="168"><span>Climate Home Solutions</span></a><a class="call sweep" href="tel:+14752284977">Call (475) 228-4977</a></header>
+<main>
+  <p class="s" id="s">Book online</p>
+  <h1 id="h">Online booking comes with the full site. For now, call or text (475) 228-4977.</h1>
+  <a class="btn sweep" id="b" href="sms:+14752284977">Text (475) 228-4977</a>
+  <a class="back" id="k" href="../">Back to the home page</a>
+</main>
+<div class="bar">© 2026 Climate Home Solutions LLC · New Britain, Connecticut</div>
+<script>
+(() => {
+  const EIN = 'cubic-bezier(.16,1,.3,1)';
+  const run = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'both', easing: EIN }, o)); a.onfinish = () => { el.style.opacity = el.style.transform = el.style.clipPath = ''; a.cancel(); }; setTimeout(() => { if (a.playState === 'running' || a.playState === 'paused') a.finish(); }, (o.delay || 0) + o.duration + 600); };
+  const h = document.getElementById('h'), words = [];
+  const txt = h.textContent; h.textContent = '';
+  txt.split(/\s+/).forEach((w, i) => { if (i) h.appendChild(document.createTextNode(' ')); const m = document.createElement('span'); m.className = 'wm'; const s = document.createElement('span'); s.className = 'wi'; s.textContent = w; m.appendChild(s); h.appendChild(m); words.push(s); });
+  document.getElementById('s').style.clipPath = 'inset(-40% 104% -40% -6%)';
+  words.forEach(w => w.style.transform = 'translateY(110%)');
+  ['b', 'k'].forEach(id => document.getElementById(id).style.opacity = '0');
+  const go = () => {
+    run(document.getElementById('s'), [{ clipPath: 'inset(-40% 104% -40% -6%)' }, { clipPath: 'inset(-40% -6% -40% -6%)' }], { duration: 1500, easing: 'cubic-bezier(.45,.05,.25,1)' });
+    let top = null, line = -1; words.forEach(w => { const t = w.parentNode.offsetTop; if (t !== top) { top = t; line++; } run(w, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1150, delay: 250 + line * 90 }); });
+    ['b', 'k'].forEach((id, i) => run(document.getElementById(id), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: 650 + i * 90 }));
+  };
+  let done = false; const once = () => { if (!done) { done = true; go(); } };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(once); setTimeout(once, 2000);
+})();
+</script>
+</body>
+</html>

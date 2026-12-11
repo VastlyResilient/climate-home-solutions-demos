@@ -1,0 +1,67 @@
+{
+ "unit": "heatpump",
+ "aspect": "16:9",
+ "image": "r6-x-heatpump-exp.webp",
+ "measuredOn": "the exploded key still (centres as fractions of width and height, top-left origin). The film is built to end on this key; re-checked against the installed film's last frame when it lands (see \"checkedOnFilm\").",
+ "checkedOnFilm": true,
+ "parts": [
+  {
+   "name": "Fan guard",
+   "x": 0.5,
+   "y": 0.08
+  },
+  {
+   "name": "Fan blade",
+   "x": 0.505,
+   "y": 0.155
+  },
+  {
+   "name": "Fan motor",
+   "x": 0.5,
+   "y": 0.235
+  },
+  {
+   "name": "Top panel",
+   "x": 0.5,
+   "y": 0.29
+  },
+  {
+   "name": "Louvred cabinet",
+   "x": 0.5,
+   "y": 0.42
+  },
+  {
+   "name": "Outdoor coil",
+   "x": 0.5,
+   "y": 0.63
+  },
+  {
+   "name": "Compressor",
+   "x": 0.497,
+   "y": 0.795
+  },
+  {
+   "name": "Reversing valve",
+   "x": 0.548,
+   "y": 0.765
+  },
+  {
+   "name": "Service valves",
+   "x": 0.598,
+   "y": 0.8
+  },
+  {
+   "name": "Base pan and pad",
+   "x": 0.5,
+   "y": 0.87
+  }
+ ],
+ "checkedNote": "film-r6-x-heatpump last frame matches the key: mean difference 2.8 levels, no shift or scale.",
+ "phone": {
+  "mode": "letterbox",
+  "x0": 0.285,
+  "w": 0.43,
+  "bandHeight": 0.7358,
+  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
+ }
+}

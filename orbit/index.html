@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Climate Home Solutions | Heating &amp; cooling in New Britain, CT</title>
+<meta name="description" content="Heat pumps, boilers, furnaces, mini splits and central air in New Britain, Connecticut. 5.0 on Google from 7 reviews. Call or text (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7191d0">
+<link rel="icon" href="../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/r4-hero-heatpump.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="fetch" href="../img/films-r4.json" crossorigin>
+<!-- Variation H, "Around the heat pump" (round 4, 2026-12-10). Built only from the parts Bobby loved:
+     AeroCore landing, services scroller and footer · Shinta pain stage, "Then you call Aneudy.", word-by-word review, folder tabs
+     · MVN logo lock with Paula's quote · Orven's film-to-film blur dissolve. One type family (Geist), AeroCore's sky-to-sand spine.
+     Cinematic chapter: hero heat pump cut-out -> scroll-scrubbed orbit film with callouts pinned to parts -> the room film
+     blur-dissolving into "Where the cold comes from". Image method everywhere: focus pull (baked blurred twin -> sharp, 1.04 -> 1). -->
+<script>
+/* =====================================================================================================================
+   ORBIT CONFIG: the only numbers to retune when the final films land. Open the page with ?probe to read the frame number.
+   u, v = a point in the film frame (0..1 from the left / top of the frame). d = the 16:9 desktop frames, m = the 9:16 phone window.
+   ===================================================================================================================== */
+window.ORBIT = {
+  /* where the unit sits in the orbit film's FIRST frame (r4-orbit pick 2b, three-quarter start): centre (u, v) and height of the
+     whole outline the cut-out has (cabinet + line set + cover), as a share of the frame height. The cut-out glides onto it and dissolves. */
+  match: { d: { u: 0.52, v: 0.565, h: 0.625 }, m: { u: 0.50, v: 0.56, h: 0.61 } },
+  /* callouts pinned to parts: [frame, u, v] keyframes (0..119), linear in between. Each shows from its first to its last keyframe,
+     fading over `fade` frames at both ends. side: where the label sits; it flips if it would leave the screen.
+     film: 'A' = orbit (default), 'B' = room. Checked frame by frame against film-r4-orbit-d/-m and film-r4-room-d/-m (2026-12-11). */
+  fade: 4,
+  callouts: {
+    coil:  { side: 'l', d: [[17, 0.42, 0.54], [26, 0.42, 0.54], [39, 0.40, 0.55]], m: [[17, 0.20, 0.55], [39, 0.20, 0.55]] },
+    fan:   { side: 'r', d: [[40, 0.50, 0.285], [64, 0.50, 0.285]], m: [[40, 0.47, 0.29], [64, 0.44, 0.29]] },
+    comp:  { side: 'r', d: [[64, 0.64, 0.50], [90, 0.625, 0.50]], m: [[64, 0.85, 0.50], [90, 0.83, 0.50]] },
+    lines: { side: 'r', d: [[92, 0.645, 0.75], [118, 0.63, 0.765]], m: [[92, 0.72, 0.845], [118, 0.70, 0.84]] },   /* phone window: the line-set cover the lines run in (the bare copper is outside the 9:16 crop) */
+    room:  { film: 'B', side: 'l', d: [[4, 0.73, 0.19], [60, 0.73, 0.19], [116, 0.73, 0.16]], m: [[4, 0.63, 0.19], [60, 0.60, 0.19], [116, 0.57, 0.18]] }
+  },
+  /* the room film pushes slowly toward its small wall unit (scale 1 -> roomPush about the unit) */
+  roomPush: 1.16,
+  /* phones: frame stride per film. The orbit's 9:16 WebP set is 12.6 MB for 120 frames, over the ~12 MB phone budget, so
+     phones take every 2nd frame (6.3 MB); room (11 MB) and copper (8.5 MB) keep every frame. */
+  phoneStride: { 'r4-orbit': 2 }
+};
+</script>
+<style>
+/* One motion grammar: entrances --e-out over 0.9-1.4s, every scroll-linked move --e-scrub, staggers 70-90ms.
+   Only transform, opacity and clip-path move. 2D transforms only inside sticky stages (iOS). Nothing is gated by Reduce Motion. */
+:root {
+  color-scheme: light;
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --hero-blue: #7191d0;
+  --sand: #e8cfa8;
+  --max: 1820px;
+  --navy: #000b42;
+  --nink: #0d1733;
+  --ice2: #8af4ec;
+  --iceblue: #4f74e8;
+  --flame: #f7701f;
+  --cool: #e2e7ef;
+  --ember: #14100d;
+  --night: #07090d;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-scrub: cubic-bezier(0.65, 0, 0.35, 1);
+  --hair: rgb(20 24 30 / 0.1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #7191d0; }
+body { margin: 0; min-height: 100%; background: var(--sand); color: #0a0a0a; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button { font: inherit; color: inherit; }
+svg.i { width: 1em; height: 1em; flex: 0 0 auto; }
+:focus-visible { outline: 2px solid var(--iceblue); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, .tw { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* masked line rise (every headline on the page) */
+.ml { display: block; overflow: hidden; padding: 0.08em 0 0.16em; margin: -0.08em 0 -0.16em; }
+.ml + .ml { margin-top: -0.24em; }
+.mi { display: block; }
+.eyebrow { margin: 0; color: #2a2620; font-size: clamp(11px, 0.8vw, 13px); font-weight: 650; letter-spacing: 0.2em; line-height: 1.6; text-transform: uppercase; }
+
+/* ================= THE SPINE: one fixed band, sky at the top of the page warming to sand by the footer ================= */
+.thermo { position: fixed; left: 0; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.thermo__band { height: 500%; background: linear-gradient(180deg, #6f8fd0 0%, #9cafd6 9%, #dfe3ea 18.5%, #e2e8f1 27%, #e9ecef 40%, #eeece7 52%, #f1e9dd 64%, #f0e0c8 76%, #ead3b0 88%, #e3c59c 100%); will-change: transform; }
+main { position: relative; z-index: 1; }
+#services, #know, #reviews, #area, #faq, #cost { scroll-margin-top: 72px; }
+
+/* ================= HEADER (AeroCore: frosted bar, frosted pill once scrolled; light text over dark chapters) ================= */
+.nav { position: fixed; top: 0; left: 50%; z-index: 100; display: grid; grid-template-columns: minmax(220px, 1fr) auto minmax(180px, 1fr); align-items: center; gap: 32px; width: min(100% - 96px, var(--max)); padding: 16px; color: #ffffff; transform: translate(-50%, 0); background-color: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); border: 1px solid rgb(255 255 255 / 0.3); border-top-color: transparent; border-radius: 0 0 18px 18px; transition: background-color 500ms var(--e-out), color 500ms var(--e-out), transform 700ms var(--e-out), box-shadow 500ms var(--e-out), border-color 500ms var(--e-out), padding 700ms var(--e-out), border-radius 700ms var(--e-out); }
+.nav.is-scrolled { transform: translate(-50%, 14px); background-color: rgb(255 255 255 / 0.62); color: #111111; padding: 10px 12px 10px 24px; border-radius: 40px; border-color: rgb(0 0 0 / 0.07); box-shadow: 0 12px 30px -12px rgb(40 30 10 / 0.12); }
+.nav.is-scrolled.is-dark { background-color: rgb(10 14 26 / 0.36); color: #ffffff; border-color: rgb(255 255 255 / 0.14); box-shadow: none; }
+.brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-width: 0; }
+.brand img { width: auto; height: 30px; }
+.brand__name { font-size: 21px; font-weight: 520; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+.nav__links { display: flex; align-items: center; justify-content: center; gap: clamp(22px, 2.55vw, 44px); font-size: 14px; font-weight: 560; line-height: 20px; white-space: nowrap; }
+.nav__links a { position: relative; opacity: 0.88; transition: opacity 400ms var(--e-out); }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 700ms var(--e-out); }
+.nav__links a:hover { opacity: 1; }
+.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__act { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 17px; border-radius: 6px; font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; transition: background-color 500ms var(--e-out), transform 500ms var(--e-out), color 500ms var(--e-out), box-shadow 500ms var(--e-out); }
+.cta:hover { transform: translateY(-1px); }
+.cta--call { background: var(--flame); color: #1a0a00; }
+.cta--call:hover { box-shadow: 0 10px 24px -10px rgb(247 112 31 / 0.7); }
+.cta--book { background: rgb(233 240 255 / 0.9); color: #111111; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42); }
+.cta--book:hover { background: #ffffff; }
+.nav.is-scrolled .cta--book { background: #111111; color: #ffffff; box-shadow: none; }
+.nav.is-scrolled .cta--book:hover { background: #2a2a2a; }
+.nav.is-scrolled.is-dark .cta--book { background: rgb(233 240 255 / 0.92); color: #111111; }
+.cta .s, .nav__menu { display: none; }
+.cta svg.i { font-size: 16px; }
+.nav__menu { width: 44px; height: 44px; border: 0; border-radius: 6px; padding: 0; background: transparent; color: inherit; cursor: pointer; align-items: center; justify-content: center; }
+.nav__menu svg { width: 22px; height: 22px; }
+.menu { position: fixed; z-index: 99; left: 16px; right: 16px; top: 84px; padding: 10px 22px 16px; border-radius: 22px; background: rgb(255 255 255 / 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 22px 60px rgb(21 34 34 / 0.14); color: #111111; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 400ms var(--e-out), transform 700ms var(--e-out), visibility 0s linear 400ms; }
+.menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 400ms var(--e-out), transform 700ms var(--e-out); }
+.menu a { display: block; padding: 14px 0; border-bottom: 1px solid rgb(0 0 0 / 0.08); font-size: 24px; font-weight: 300; letter-spacing: -0.01em; }
+.menu a:last-child { border-bottom: 0; }
+
+/* ================= HERO + THE ORBIT CHAPTER: one pinned stage. Line 1 in front of the heat pump, row 2 behind it.
+   Scrolling opens the film window from the unit's own outline, the cut-out glides onto the unit in the film and dissolves,
+   then the camera circles the unit (scrubbed), blur-dissolves into the room, and the room into the frosted copper. ================= */
+.hero { position: relative; height: 1540vh; }
+.hero__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.hero__glow { position: absolute; inset: 0; background: radial-gradient(circle at 52% 26%, rgb(255 255 255 / 0.24), transparent 36%); pointer-events: none; }
+.hero__title { position: absolute; top: var(--t1, 168px); left: 4%; z-index: 10; margin: 0; width: 96vw; color: #ffffff; pointer-events: none; will-change: transform, opacity; }
+.hero__eyebrow { margin: 0 0 clamp(14px, 1.3vw, 22px) 0.06em; font-size: clamp(11px, 0.8vw, 13px); font-weight: 620; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; color: rgb(255 255 255 / 0.92); opacity: 0; }
+.hero.go .hero__eyebrow { animation: fade-in 1s var(--e-out) 0.45s both; }
+.hero__eyebrow span { display: block; }
+.hero__eyebrow span + span + span { margin-top: 9px; }
+.hero__eyebrow .dot { display: none; }
+.hero__h1 { margin: 0; font-weight: 200; line-height: 0.88; letter-spacing: -0.035em; text-shadow: 0 2px 36px rgb(30 42 74 / 0.2); }
+.hero__title-line { display: block; font-size: var(--F); white-space: nowrap; }
+.hero .mk { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.12em 0.08em 0.18em; margin: -0.12em -0.08em -0.18em; }
+.hero.is-open .mk { overflow: visible; }
+.hero .mk .mi { display: block; transform: translateY(112%); }
+.hero.go .mk .mi { animation: line-rise 1.3s var(--e-out) both; animation-delay: calc(0.12s + var(--i) * 0.09s); }
+.hero__title-row { position: absolute; top: var(--t2, 330px); left: 4%; z-index: 2; display: flex; align-items: baseline; gap: var(--gap2, 120px); color: #ffffff; font-weight: 200; line-height: 0.88; letter-spacing: -0.035em; text-shadow: 0 2px 36px rgb(30 42 74 / 0.16); pointer-events: none; translate: var(--x2, 0px) 0; will-change: transform, opacity; }
+:root { --F: clamp(96px, 10.4vw, 196px); }
+.engine-visual { position: absolute; z-index: 3; left: 0; top: 0; width: var(--cw, 600px); height: var(--ch, 600px); transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
+.engine-visual .engine-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+.hero.go .engine-img { animation: unit-in 1.4s var(--e-out) both; }
+/* a soft contact shadow under the unit, static (no live filter) */
+.engine-ground { position: absolute; left: var(--gx, 10%); right: var(--gr, 10%); top: var(--gy, 96%); height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(24 32 64 / 0.34), rgb(24 32 64 / 0.12) 60%, transparent); opacity: 0; }
+.hero.go .engine-ground { animation: fade-in 1.2s var(--e-out) 0.25s both; }
+.hero__caption { position: absolute; z-index: 4; left: clamp(24px, 3.85vw, 78px); bottom: 30px; display: inline-flex; align-items: center; gap: 22px; max-width: 280px; margin: 0; color: rgb(28 30 40 / 0.78); font-size: 15px; font-weight: 400; line-height: 22px; will-change: transform, opacity; }
+.hero__caption > span { opacity: 0; }
+.hero.go .hero__caption > span { animation: fade-in 1s var(--e-out) 0.5s both; }
+.hero__caption::before { content: ""; display: block; flex: 0 0 1px; width: 1px; height: 44px; background: rgb(42 42 42 / 0.28); opacity: 0; transition: opacity 1s var(--e-out) 0.5s; }
+.hero.go .hero__caption::before { opacity: 1; }
+.hero__caption .stars { display: block; color: var(--flame); letter-spacing: 0.14em; font-size: 12px; }
+.hero__caption b { font-weight: 600; font-variant-numeric: tabular-nums; }
+@keyframes line-rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes unit-in { from { opacity: 0; transform: translateY(5%) scale(1.04); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* the film: three canvases (orbit, room, copper); the window opens by clip-path, blur is drawn into the canvas */
+.film { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--night); clip-path: inset(50% 50% round 18px); visibility: hidden; transform-origin: 50% 40%; will-change: clip-path, transform, opacity; }
+.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; will-change: opacity, transform; }
+.film__vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 46%, rgb(6 6 10 / 0.5) 100%); }
+.film__grade { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(0deg, rgb(6 8 14 / 0.66) 0%, rgb(6 8 14 / 0.22) 34%, rgb(6 8 14 / 0) 56%), linear-gradient(90deg, rgb(6 8 14 / 0.34) 0%, rgb(6 8 14 / 0) 48%); will-change: opacity; }
+
+/* callouts pinned to parts of the unit: a dot on the part, a straight hairline, a label (2D transforms only) */
+.cos { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.co { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
+.co__dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 5px rgb(255 255 255 / 0.22), 0 0 18px rgb(138 244 236 / 0.55); }
+.co__ln { position: absolute; left: 0; top: 0; width: 100px; height: 1px; background: rgb(255 255 255 / 0.72); transform-origin: 0 50%; }
+.co__lb { position: absolute; left: 0; top: 0; width: var(--lw, 300px); color: #ffffff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 16px rgb(0 0 0 / 0.6); padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / 0.5); }
+.co__lb b { display: block; font-size: 11px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 0.78); }
+.co__lb span { display: block; margin-top: 10px; font-size: clamp(17px, 1.22vw, 21px); font-weight: 340; line-height: 1.38; letter-spacing: -0.008em; }
+.co__lb small { display: block; margin-top: 8px; font-size: 11px; color: rgb(255 255 255 / 0.55); letter-spacing: 0.02em; }
+
+/* know-how captions riding the films (no panel behind them: a baked grade gradient and a soft text shadow) */
+.kc { position: absolute; z-index: 7; left: clamp(32px, 4.5vw, 80px); bottom: calc(clamp(58px, 9vh, 96px)); max-width: min(620px, 86vw); color: #ffffff; pointer-events: none; text-shadow: 0 1px 18px rgb(0 0 0 / 0.35); }
+.kc h2 { margin: 0; font-size: clamp(40px, 4.8vw, 88px); font-weight: 200; line-height: 1.02; letter-spacing: -0.035em; }
+.kc .kc__k { margin: 0 0 14px; font-size: 11px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 0.74); }
+.kc .kc__t { margin: 18px 0 0; max-width: 500px; font-size: clamp(16px, 1.1vw, 19px); font-weight: 360; line-height: 1.55; color: rgb(255 255 255 / 0.88); }
+.kc .kc__k + .kc__t { margin-top: 0; font-size: clamp(22px, 1.9vw, 34px); font-weight: 280; line-height: 1.24; letter-spacing: -0.015em; color: #ffffff; }
+.kc .kc__s { display: block; margin-top: 12px; font-size: 11px; color: rgb(255 255 255 / 0.55); }
+.kc .mi { transform: translateY(145%); transition: transform 1.1s var(--e-out); }
+.kc.is-past .mi { transform: translateY(-145%); }
+.kc.is-on .mi { transform: none; transition-delay: calc(0.08s + var(--i, 0) * 0.07s); }
+.kc .fd { opacity: 0; transform: translateY(12px); transition: opacity 0.6s var(--e-out), transform 1.1s var(--e-out); }
+.kc.is-on .fd { opacity: 1; transform: none; transition-delay: 0.3s; }
+.reelcap { position: absolute; z-index: 7; left: clamp(32px, 4.5vw, 80px); right: clamp(32px, 4.5vw, 80px); bottom: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: rgb(255 255 255 / 0.55); font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; }
+.reelcap .tc { font-variant-numeric: tabular-nums; letter-spacing: 0.14em; }
+
+/* ================= PAIN STAGE (Shinta): pinned line; heat rises near-black from below, concerns drift past,
+   then cold air falls from the top and "Then you call Aneudy." settles in. Restyled in Geist, motion unchanged. ================= */
+.pain { position: relative; z-index: 20; margin-top: -100vh; margin-top: -100lvh; padding: 0 20px; }
+.pstage { position: sticky; top: 0; height: 100vh; height: 100lvh; z-index: 1; overflow: hidden; margin: 0 -20px; }
+.pstage.cool { z-index: 3; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+.player { position: absolute; left: 0; right: 0; top: 0; height: 140%; will-change: transform; }
+.pl-dark { transform: translateY(100vh); background: linear-gradient(180deg, rgb(20 16 13 / 0) 0%, rgb(20 16 13 / 0.86) 18%, var(--ember) 28.6%, var(--ember) 100%); }
+.pl-dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: radial-gradient(80% 70% at 50% 100%, rgb(122 52 18 / 0.42), rgb(20 16 13 / 0) 70%); }
+.pl-cool { height: 115%; transform: translateY(-115vh); background: linear-gradient(180deg, var(--cool) 0%, var(--cool) 86%, rgb(196 222 240 / 0.72) 93%, rgb(138 244 236 / 0) 100%); }
+.ph-wrap { position: absolute; inset: 0; }
+.ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px; text-align: center; }
+.ph__h { margin: 0; width: min(100%, 980px); font-size: clamp(36px, 4.6vw, 84px); font-weight: 220; line-height: 1.04; letter-spacing: -0.035em; }
+.ph.lt { color: #141820; }
+.ph.dk { color: #f4f1ec; clip-path: inset(100% 0 0 0); }
+.ph.cl { color: var(--nink); clip-path: inset(0 0 100% 0); }
+.ph.cl .ph__h { font-size: clamp(44px, 6vw, 112px); font-weight: 240; }
+.ph.cl .ph__h > span { display: block; }
+#phClT { will-change: transform, opacity; }
+.pain-scroll { position: relative; z-index: 2; max-width: 1280px; height: 2250px; margin: 0 auto; }
+.prow { position: relative; height: 360px; }
+.pc { position: absolute; top: 73px; background: #221d1a; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 16px; padding: 24px 26px; color: #f4f1ec; will-change: transform; --to: var(--tod); }
+.pc h3 { margin: 0; font-size: 21px; font-weight: 420; line-height: 1.3; letter-spacing: -0.015em; }
+.pain-spacer, .pain-tail { height: 450px; }
+@supports (animation-timeline: view()) {
+  .pain-scroll { view-timeline: --pt block; }
+  .pc { animation: pcDrift linear both; animation-timeline: --pt; animation-range: entry 0% exit 0%; }
+}
+@keyframes pcDrift { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
+
+/* ================= GOOGLE REVIEW (Shinta): words settle from faint to full as you read down ================= */
+.after { position: relative; z-index: 21; color: var(--nink); }
+.statement { padding: clamp(110px, 12vw, 170px) 24px clamp(120px, 13vw, 190px); }
+.statement-c { width: min(100%, 1080px); margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.statement .eyebrow { color: #5d6678; }
+.statement blockquote { margin: 0; font-size: clamp(30px, 3.6vw, 62px); font-weight: 250; line-height: 1.12; letter-spacing: -0.03em; color: var(--nink); hanging-punctuation: first last; }
+.sq { opacity: 0.14; }
+.statement figcaption { font-size: 16px; font-weight: 560; letter-spacing: -0.01em; }
+.statement figcaption span { display: block; margin-top: 4px; color: #5d6678; font-size: 13px; font-weight: 450; }
+
+/* ================= SERVICES (AeroCore "Everything that keeps your home comfortable"): the photo follows the row you read,
+   then the services hold while the dark band rises over them. Photos arrive by focus pull. ================= */
+.capwrap { position: relative; z-index: 22; }
+.caphold { height: 32vh; height: 32svh; }
+.capabilities { position: sticky; top: var(--capTop, 0px); padding: clamp(40px, 5vw, 96px) clamp(16px, 3.8vw, 72px) clamp(32px, 2.6vw, 48px); color: #111111; transform-origin: 50% 70%; will-change: transform, opacity; }
+.capabilities__header { max-width: var(--max); margin: 0 auto clamp(26px, 3vw, 48px); }
+.capabilities__header h2 { max-width: 1320px; margin: 0; color: #111111; font-size: clamp(32px, 3.6vw, 66px); font-weight: 260; line-height: 1.04; letter-spacing: -0.03em; }
+.capabilities__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); max-width: var(--max); min-height: clamp(560px, 64vh, 720px); margin: 0 auto; }
+.capabilities__stack { display: grid; grid-template-rows: minmax(210px, 0.74fr) minmax(270px, 1fr); gap: clamp(14px, 1.25vw, 22px); min-width: 0; }
+.cap-card { position: relative; overflow: hidden; border: 1px solid rgb(40 34 24 / 0.08); border-radius: 18px; background: rgb(255 255 255 / 0.64); box-shadow: 0 24px 60px -24px rgb(60 46 24 / 0.16); will-change: transform, opacity; }
+.cap-card__label { position: relative; z-index: 1; color: #7a7f80; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; }
+.svc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.svc__media { position: relative; min-height: 100%; overflow: hidden; background: #2a2622; }
+/* focus pull: the blurred twin shows first, the sharp picture resolves over it while settling from 1.04 to 1 */
+.fp { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s var(--e-scrub); }
+.fp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fp .sh { opacity: 0; transform: scale(1.04); transition: opacity 1.1s var(--e-scrub) 0.12s, transform 1.4s var(--e-out) 0.05s; }
+.fp.was { opacity: 1; z-index: 0; }
+.fp.was .sh { opacity: 1; transform: none; transition: none; }
+.fp.is-on { opacity: 1; z-index: 1; }
+.fp.is-on .sh { opacity: 1; transform: none; }
+.fp:not(.is-on):not(.was), .fp:not(.is-on):not(.was) .sh { transition: none; }
+.svc__media .svc-ba img { object-position: 84% 0%; }
+@media (max-width: 760px) { .svc__media .svc-ba img { object-position: 50% 78%; } }
+.svc__brand { display: grid; place-items: center; align-content: center; background: radial-gradient(circle at 50% 40%, #13246a 0%, var(--navy) 70%); }
+.svc__brand img { position: static; width: 46%; height: auto; }
+.svc__brand img + img { width: 40%; margin-top: -2%; }
+.svc__shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(5 12 14 / 0.32), transparent 30%); pointer-events: none; }
+.svc__media .cap-card__label { position: absolute; z-index: 3; top: 24px; left: 24px; color: rgb(255 255 255 / 0.86); }
+.svc__body { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 26px 26px 22px; }
+.svc__now { min-height: 4.8em; margin: 4px 0 0; color: #3a3f41; font-size: clamp(16px, 1.1vw, 19px); font-weight: 340; line-height: 1.45; }
+.svc__now b { display: block; margin-bottom: 10px; color: #111111; font-size: clamp(28px, 2.3vw, 42px); font-weight: 260; line-height: 1.02; letter-spacing: -0.03em; }
+.svc__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+.svc__row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--hair); background: none; font: inherit; text-align: left; cursor: pointer; color: #7a7f80; }
+.svc__row b { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgb(18 35 35 / 0.2); transition: background-color 600ms var(--e-out), transform 600ms var(--e-out); }
+.svc__row strong { color: #3a4242; font-size: clamp(14px, 0.98vw, 16px); font-weight: 480; transition: color 600ms var(--e-out), transform 700ms var(--e-out); }
+.svc__row svg { width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity 500ms var(--e-out), transform 700ms var(--e-out); }
+.svc__row:hover strong { transform: translateX(3px); }
+.svc__row.is-on strong { color: #111111; font-weight: 620; }
+.svc__row.is-on b { background: var(--flame); transform: scale(1.3); }
+.svc__row.is-on svg { opacity: 1; transform: none; }
+.cap-card--quote { display: flex; flex-direction: column; justify-content: space-between; padding: 26px; }
+.cap-card--quote blockquote { margin: clamp(20px, 2.2vw, 32px) 0 18px; color: #22282a; font-size: clamp(20px, 1.55vw, 28px); font-weight: 280; line-height: 1.36; letter-spacing: -0.012em; }
+.hang { margin-left: -0.42em; }
+.cap-card--quote p { margin: 0; color: #111111; font-size: 14px; font-weight: 600; }
+.cap-card--metric { display: block; min-height: 320px; color: #ffffff; background: #2a2622; }
+.cap-card--metric .fpw, .cost__img .fpw { position: absolute; inset: 0; overflow: hidden; }
+.fpw img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fpw .sh { will-change: opacity, transform; }
+.cap-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 12 14 / 0.36), transparent 40%), linear-gradient(0deg, rgb(5 12 14 / 0.82), transparent 60%); }
+.cap-card__metric { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 26px; text-shadow: 0 12px 32px rgb(0 0 0 / 0.3); }
+.cap-card__metric strong { font-size: clamp(46px, 4.4vw, 84px); font-weight: 200; line-height: 0.92; letter-spacing: -0.035em; }
+.cap-card__metric span { max-width: 440px; color: rgb(255 255 255 / 0.88); font-size: clamp(15px, 1.02vw, 18px); line-height: 1.45; }
+.cap-card__metric em { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+.cap-card__metric em svg { width: 16px; height: 16px; transition: transform 700ms var(--e-out); }
+.cap-card--metric:hover em svg { transform: translate(3px, -3px); }
+
+/* stats (dark slab; arrives over the services as they step back) */
+.stats { position: relative; z-index: 80; padding: clamp(56px, 6vw, 110px) clamp(16px, 3.8vw, 72px) clamp(60px, 6vw, 110px); border-radius: 32px; background: radial-gradient(circle at 82% 10%, rgb(113 145 208 / 0.2), transparent 36%), radial-gradient(circle at 12% 96%, rgb(232 190 130 / 0.13), transparent 34%), linear-gradient(180deg, #101315 0%, #17181a 100%); color: #f7f8f8; }
+.stats__header { max-width: var(--max); margin: 0 auto clamp(36px, 4.5vw, 76px); }
+.stats__header h2 { margin: 0; color: #f7f8f8; font-size: clamp(32px, 3.6vw, 66px); font-weight: 260; line-height: 1.04; letter-spacing: -0.03em; }
+.stats__figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: var(--max); margin: 0 auto; }
+.stats__fig { position: relative; padding: 0 20px 24px 0; }
+.stats__fig strong { display: block; color: #ffffff; font-size: clamp(54px, 5.8vw, 108px); font-weight: 200; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.stats__fig span { display: block; max-width: 280px; margin-top: 14px; color: rgb(247 248 248 / 0.6); font-size: clamp(14px, 1.02vw, 17px); font-weight: 420; line-height: 1.38; }
+.stats__fig i { position: absolute; right: 16px; bottom: 0; left: 0; height: 1px; background: rgb(255 255 255 / 0.14); }
+.stats__fig i b { position: absolute; inset: -1px 0; background: linear-gradient(90deg, var(--hero-blue), #c9b48f 70%, #e8c79a); transform-origin: left; }
+.stats__chart { position: relative; max-width: var(--max); margin: clamp(36px, 4vw, 64px) auto 0; padding: 0 0 clamp(26px, 3vw, 44px); overflow: hidden; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 20px; background-color: rgb(255 255 255 / 0.022); background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(10% - 1px), rgb(255 255 255 / 0.045) calc(10% - 1px), rgb(255 255 255 / 0.045) 10%); }
+.stats__chart-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(18px, 2vw, 28px); border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+.stats__chart-head span { color: #ffffff; font-size: clamp(11px, 0.8vw, 13px); font-weight: 700; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; }
+.stats__bars { display: grid; gap: clamp(28px, 3.4vh, 44px); padding: clamp(26px, 3vw, 48px) clamp(24px, 2.4vw, 42px) 0; }
+.stats__row { display: grid; grid-template-columns: minmax(180px, 0.27fr) minmax(0, 1fr); align-items: start; gap: clamp(18px, 2vw, 34px); }
+.stats__who strong, .stats__who span { display: block; }
+.stats__who strong { color: #ffffff; font-size: clamp(15px, 1.05vw, 18px); font-weight: 620; line-height: 1.2; }
+.stats__who span { margin-top: 6px; color: rgb(247 248 248 / 0.54); font-size: clamp(12px, 0.84vw, 14px); line-height: 1.35; }
+.stats__who .stars { color: var(--ice2); letter-spacing: 0.12em; font-size: 11px; }
+.stats__quote { position: relative; margin: 0; padding-bottom: 20px; }
+.stats__quote p { margin: 0; color: rgb(247 248 248 / 0.9); font-size: clamp(17px, 1.32vw, 23px); font-weight: 320; line-height: 1.5; letter-spacing: -0.008em; }
+.stats__quote i { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, rgb(113 145 208 / 0.7) 0%, #a9b9d9 45%, #e8c79a 100%); transform-origin: left; }
+
+/* ================= KNOW-HOW (Shinta's folder tabs): one idea per tray, one number, its source. Trays stack and are pushed home ================= */
+.know { position: relative; z-index: 23; padding: clamp(100px, 10vw, 170px) 20px 60px; color: var(--nink); }
+.know-head { width: min(100%, 1060px); margin: 0 auto; padding: 0 0 30px; }
+.know-head .eyebrow { display: block; margin-bottom: 18px; color: #5d6678; }
+.know-head h2 { margin: 0; font-size: clamp(32px, 3.6vw, 62px); font-weight: 260; line-height: 1.04; letter-spacing: -0.03em; }
+.tray { position: sticky; top: max(118px, calc(50vh - 300px)); padding-bottom: 14vh; z-index: 1; }
+.tray-c { width: min(100%, 1060px); margin: 0 auto; position: relative; }
+.fold { position: relative; height: 33px; }
+.tab { position: absolute; bottom: -2px; width: calc(100% / 4); height: 35px; border: 0; border-radius: 8px 22px 0 0; padding: 9px 18px; text-align: left; white-space: nowrap; overflow: hidden; color: var(--nink); font-size: 11.5px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.tray-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; padding: clamp(28px, 3vw, 44px); border-radius: 28px; height: min(470px, calc(100vh - 230px)); overflow: hidden; color: var(--nink); box-shadow: 0 30px 60px -36px rgb(30 40 70 / 0.3); }
+.tray-dim { position: absolute; inset: 0; background: var(--nink); opacity: 0; pointer-events: none; z-index: 3; border-radius: inherit; }
+.tray-l { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.tray-l h3 { margin: 0; max-width: 520px; font-size: clamp(28px, 2.6vw, 46px); font-weight: 260; line-height: 1.08; letter-spacing: -0.028em; }
+.tray-l p { margin: 20px 0 0; max-width: 470px; color: #33405a; font-size: clamp(16px, 1.1vw, 19px); font-weight: 360; line-height: 1.55; }
+.tray-l .src { margin: 0; font-size: 12px; color: #5d6678; font-weight: 450; }
+.tray-l .src a { border-bottom: 1px solid rgb(13 23 51 / 0.3); transition: border-color 500ms var(--e-out); }
+.tray-l .src a:hover { border-color: var(--nink); }
+.tray-r { position: relative; z-index: 1; container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; border-left: 1px solid rgb(13 23 51 / 0.14); padding-left: clamp(24px, 3vw, 44px); }
+.tray-n { display: block; font-size: min(8.6vw, 156px, 27cqi); white-space: nowrap; font-weight: 170; line-height: 0.86; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; transform-origin: 0 100%; }
+.tray-n.long { font-size: min(8.6vw, 156px, 19cqi); }
+.tray-n small { font-size: 0.3em; font-weight: 300; letter-spacing: -0.01em; margin-left: 0.12em; }
+.tray-r span { display: block; margin-top: 18px; max-width: 320px; font-size: 15px; line-height: 1.45; color: #33405a; }
+.tabrow { display: none; }
+
+/* ================= WHAT IT COSTS (MVN row: words beside one framed photo) ================= */
+.cost { position: relative; z-index: 23; padding: clamp(60px, 7vw, 120px) 0 clamp(110px, 10vw, 170px); color: #141414; }
+.grid2 { display: grid; grid-template-columns: minmax(240px, 0.95fr) minmax(0, 2fr); column-gap: clamp(56px, 8vw, 170px); width: min(100% - 96px, var(--max)); margin: 0 auto; }
+.cost__row { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.cost h2 { margin: 0; font-size: clamp(34px, 3.6vw, 66px); font-weight: 250; line-height: 1.04; letter-spacing: -0.03em; }
+.cost p.lead { margin: 22px 0 0; max-width: 460px; color: #4e4a44; font-size: clamp(17px, 1.2vw, 21px); font-weight: 360; line-height: 1.5; }
+.cost__img { position: relative; background: #ffffff; border-radius: 18px; padding: 8px; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px -30px rgb(60 46 24 / 0.25); }
+.cost__img .fpw { inset: 8px; border-radius: 12px; }
+
+/* ================= LOGO LOCK (MVN): the ice half from the left, the flame from the right, Paula's words grow between them and
+   lock; then warm light rises from the flame into the next section ================= */
+.adam { position: relative; z-index: 24; height: 2800px; background: var(--night); border-radius: 32px 32px 0 0; }
+.adam .stick { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; z-index: 1; border-radius: inherit; }
+.sbg { position: absolute; inset: 0; background: var(--night); }
+.warm { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: #efe1ca; transform: translateY(100%); will-change: transform; }
+.warm i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--flame); }
+.say { position: absolute; left: 50%; top: 50%; z-index: 2; width: 78%; max-width: 1100px; transform: translate(-50%, -50%) scale(0); opacity: 0; mix-blend-mode: difference; color: #fafafa; text-align: center; will-change: transform; }
+.say blockquote { margin: 0; font-size: clamp(28px, 3.7vw, 60px); font-weight: 300; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.say .oq { margin-left: -0.42em; } .say .cq { margin-right: -0.42em; }
+.say p { margin: 24px 0 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; opacity: 0; }
+.mkl { position: absolute; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.mkl.ice { bottom: calc(50% + var(--g, 150px)); }
+.mkl.fl { top: calc(50% + var(--g, 150px)); }
+.mkl img { height: auto; will-change: transform; }
+.mkl.ice img { width: min(520px, 40vw); transform: translateX(-1600px); }
+.mkl.fl img { width: min(436px, 33.6vw); transform: translateX(1600px); }
+
+/* ================= MORE REVIEWS, WHERE WE WORK, QUESTIONS (the warm end of the spine) ================= */
+.close { position: relative; z-index: 25; color: #161616; }
+.close__block { padding: clamp(80px, 8vw, 150px) 0 0; }
+.close__block:last-child { padding-bottom: clamp(80px, 8vw, 150px); }
+.close .eyebrow { grid-column: 1; align-self: start; }
+.close__main { grid-column: 2; min-width: 0; }
+.close__main h2 { margin: 0; max-width: 1000px; color: #141414; font-size: clamp(30px, 2.75vw, 52px); font-weight: 250; line-height: 1.1; letter-spacing: -0.025em; }
+.close__main > p { margin: 20px 0 0; color: #5a554c; font-size: clamp(18px, 1.25vw, 23px); font-weight: 360; line-height: 1.35; }
+.close__main > p a, .faq dd a, .revs__more a { color: #141414; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 700ms var(--e-out); white-space: nowrap; }
+.close__main > p a:hover, .faq dd a:hover, .revs__more a:hover { background-size: 0 1px; background-position: 100% 100%; }
+.revs { display: grid; gap: clamp(30px, 3.4vw, 48px); margin-top: clamp(30px, 3vw, 52px); }
+.rev { display: grid; grid-template-columns: minmax(170px, 0.3fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 34px); position: relative; padding-bottom: 26px; }
+.rev > i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgb(40 30 14 / 0.16); transform-origin: left; }
+.rev__who strong { display: block; font-size: 16px; font-weight: 600; }
+.rev__who span { display: block; margin-top: 6px; color: #6a645a; font-size: 13px; line-height: 1.4; }
+.rev__who .stars { display: inline; color: var(--flame); letter-spacing: 0.12em; font-size: 11px; }
+.rev blockquote { margin: 0; color: #22201c; font-size: clamp(18px, 1.4vw, 24px); font-weight: 300; line-height: 1.48; letter-spacing: -0.01em; }
+.revs__more { margin: 24px 0 0; font-size: 15px; color: #5a554c; }
+.mapslot { position: relative; margin-top: clamp(30px, 3vw, 52px); aspect-ratio: 16 / 6; border: 1px solid rgb(60 46 24 / 0.18); border-radius: 5px; overflow: hidden; background: linear-gradient(160deg, rgb(160 184 228 / 0.38), rgb(255 255 255 / 0.2) 45%, rgb(232 199 154 / 0.35)); }
+.mapslot__pin { position: absolute; left: 46%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 0 8px rgb(247 112 31 / 0.16), 0 0 0 22px rgb(247 112 31 / 0.06); }
+.mapslot__lb { position: absolute; left: calc(46% + 30px); top: 50%; transform: translateY(-50%); color: #2a2620; }
+.mapslot__lb b { display: block; font-size: clamp(22px, 2vw, 34px); font-weight: 280; letter-spacing: -0.02em; }
+.mapslot__lb span { display: block; margin-top: 4px; font-size: 11px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: #6a645a; font-variant-numeric: tabular-nums; }
+.faq { position: relative; margin: 0; padding: 0; }
+.faq > i, .faq__item > i { position: absolute; left: 0; right: 0; height: 1px; background: rgb(40 30 14 / 0.14); transform-origin: left; }
+.faq > i { top: 0; }
+.faq__item > i { bottom: 0; }
+.faq__item { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 56px); padding: clamp(22px, 2vw, 32px) 0; }
+.faq dt { color: #141414; font-size: clamp(19px, 1.35vw, 24px); font-weight: 340; line-height: 1.25; letter-spacing: -0.012em; }
+.faq dd { margin: 0; color: #5a554c; font-size: clamp(16px, 1.05vw, 18px); font-weight: 400; line-height: 1.6; }
+
+/* ================= FOOTER (AeroCore: black, giant wordmark in the warm end colour) ================= */
+.site-footer { position: relative; z-index: 100; overflow: hidden; border-radius: 32px 32px 0 0; background: #000000; color: #ffffff; }
+.site-footer__inner { width: min(100% - 96px, var(--max)); margin: 0 auto; padding: clamp(60px, 5.5vw, 100px) 0 clamp(18px, 2vw, 34px); }
+.site-footer__top { display: grid; grid-template-columns: minmax(320px, 1.4fr) repeat(2, minmax(150px, 0.42fr)); gap: clamp(28px, 4vw, 76px); min-height: clamp(200px, 20vw, 280px); }
+.site-footer__top h2 { max-width: 680px; margin: 0; color: #ffffff; font-size: clamp(34px, 3.5vw, 62px); font-weight: 200; line-height: 1.06; letter-spacing: -0.03em; }
+.site-footer__top h2 a { white-space: nowrap; transition: color 600ms var(--e-out); }
+.site-footer__top h2 a:hover { color: var(--sand); }
+.site-footer__nav { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 1.3vw, 20px); }
+.site-footer__nav p { margin: 0 0 4px; color: rgb(255 255 255 / 0.5); font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.site-footer__nav a { color: rgb(255 255 255 / 0.86); font-size: 16px; font-weight: 560; line-height: 1.25; transition: color 500ms var(--e-out), transform 600ms var(--e-out); }
+.site-footer__nav a:hover { color: #ffffff; transform: translateX(3px); }
+.site-footer__brand { display: flex; align-items: center; width: 100%; min-width: 0; margin-top: clamp(18px, 3vw, 46px); color: var(--sand); }
+.site-footer__mark { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; width: clamp(64px, 8.4vw, 162px); margin-right: clamp(14px, 1.6vw, 28px); }
+.site-footer__mark img { width: 100%; height: auto; }
+.site-footer__mark img + img { width: 84%; margin-top: -4%; }
+.site-footer__word { display: block; flex: 1 1 auto; min-width: 0; overflow: hidden; padding: 0.06em 0 0.1em; margin: -0.06em 0 -0.1em; font-size: clamp(58px, 12.6vw, 240px); font-weight: 720; letter-spacing: -0.055em; line-height: 0.82; white-space: nowrap; }
+.site-footer__word .ch { display: inline-block; will-change: transform; }
+.site-footer__legal { margin-top: clamp(18px, 1.8vw, 28px); color: rgb(255 255 255 / 0.48); font-size: 12px; line-height: 1.35; }
+.site-footer__legal p { margin: 0; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1180px) {
+  .grid2 { grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.7fr); column-gap: clamp(36px, 5vw, 72px); width: min(100% - 48px, var(--max)); }
+  .nav { grid-template-columns: auto 1fr auto; width: min(100% - 48px, var(--max)); }
+  .nav__links { gap: 20px; }
+  .brand__name { display: none; }
+  .cost__row { grid-column: 1 / -1; }
+}
+@media (max-width: 1080px) {
+  .capabilities__grid { grid-template-columns: 1fr; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .svc { min-height: 600px; }
+}
+@media (max-width: 980px) {
+  .stats__figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
+  .stats__row, .rev { grid-template-columns: 1fr; gap: 10px; }
+  .site-footer__inner { width: min(100% - 48px, var(--max)); }
+  .site-footer__top { grid-template-columns: 1fr 1fr; }
+  .site-footer__top h2 { grid-column: 1 / -1; }
+  .faq__item { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 860px) {
+  .nav { grid-template-columns: 1fr auto; padding: 10px 10px 10px 14px; gap: 10px; }
+  .nav.is-scrolled { padding: 8px 8px 8px 16px; }
+  .nav__links { display: none; }
+  .nav__menu { display: inline-flex; }
+  .cta .l { display: none; }
+  .cta .s { display: inline; }
+  .cta { min-height: 42px; padding: 0 14px; font-size: 15px; }
+  :root { --F: clamp(72px, 21.4vw, 150px); }
+  .hero__title { left: 5%; width: 90vw; }
+  .hero__eyebrow { margin-bottom: 50px; font-size: 10.5px; letter-spacing: 0.12em; white-space: nowrap; }
+  .hero .mk.w { display: block; width: max-content; }
+  .hero .mk.w + .mk.w { margin-top: -0.3em; }
+  .hero__eyebrow span, .hero__eyebrow .dot { display: inline; }
+  .hero__eyebrow span + span + span { margin-top: 0; }
+  .hero__title-row { left: auto; right: 5%; flex-direction: column; align-items: flex-end; gap: 0; translate: none; }
+  .hero__caption { top: calc(var(--t1) + 25px); bottom: auto; left: 5%; max-width: none; color: rgb(255 255 255 / 0.94); font-size: 15px; }
+  .hero__caption::before { display: none; }
+  .hero__caption .stars { display: inline; margin-right: 6px; }
+  .kc { left: 24px; right: 24px; bottom: 64px; max-width: none; }
+  .kc h2 { font-size: clamp(36px, 10vw, 54px); }
+  .kc .kc__k + .kc__t { font-size: clamp(21px, 5.6vw, 26px); }
+  .co__lb span { font-size: 15.5px; }
+  .reelcap { left: 24px; right: 24px; font-size: 9.5px; letter-spacing: 0.16em; }
+  .grid2 { display: flex; flex-direction: column; width: min(100% - 48px, var(--max)); }
+  .close__main { margin-top: 18px; }
+  .cost__row { grid-template-columns: 1fr; margin-top: 18px; }
+  .cost__img { aspect-ratio: 4 / 3.4; }
+}
+@media (max-width: 809.98px) {
+  .pain-scroll { height: 2110px; }
+  .prow { height: 338px; }
+  .pc { padding: 18px 20px; --to: var(--tom); }
+  .pc h3 { font-size: 18px; }
+  .pain-spacer, .pain-tail { height: 422px; }
+  .ph__h { max-width: 345px; font-size: 36px; }
+  .ph.cl .ph__h { font-size: 44px; }
+  .statement blockquote { font-size: 29px; line-height: 1.16; letter-spacing: -0.025em; }
+  .statement-c { gap: 22px; }
+  .know { padding: 96px 20px 40px; }
+  .know-head { padding-bottom: 22px; }
+  .tray { position: relative; top: auto; padding-bottom: 0; display: none; }
+  .tray.on { display: block; }
+  .fold { display: none; }
+  .tabrow { display: flex; height: 35px; align-items: flex-end; overflow: clip; }
+  .tabrow button { flex: 1; min-width: 0; height: 30px; margin-bottom: -5px; border: 0; border-radius: 8px 16px 0 0; padding: 7px 2px 0; font-size: 10.5px; line-height: 16px; letter-spacing: 0.08em; font-weight: 650; text-transform: uppercase; white-space: nowrap; color: var(--nink); transform-origin: 50% 100%; transition: transform 0.7s var(--e-out); cursor: pointer; }
+  .tabrow button[aria-selected="true"] { transform: translateY(-5px); }
+  .tray-card { grid-template-columns: 1fr; height: auto; padding: 24px 22px 26px; gap: 22px; border-radius: 22px; }
+  .tray-card.first { border-top-left-radius: 0; }
+  .tray-card.last { border-top-right-radius: 0; }
+  .tray-l h3 { font-size: 27px; }
+  .tray-l p { margin-top: 14px; font-size: 15.5px; }
+  .tray-l .src { margin-top: 16px; }
+  .tray-r { border-left: 0; border-top: 1px solid rgb(13 23 51 / 0.14); padding: 18px 0 0; }
+  .tray-n { font-size: min(92px, 27cqi); } .tray-n.long { font-size: min(92px, 19cqi); }
+  .tray-r span { margin-top: 10px; }
+}
+@media (max-width: 760px) {
+  .capabilities__header { margin-bottom: 22px; }
+  .svc { grid-template-columns: 1fr; grid-template-rows: 172px auto; min-height: 0; }
+  .svc__body { gap: 12px; }
+  .svc__row { min-height: 38px; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 12px; }
+  .cap-card--quote { padding: 16px; }
+  .cap-card--quote blockquote { margin: 12px 0 10px; font-size: 16px; line-height: 1.36; }
+  .cap-card--quote p { font-size: 13px; }
+  .cap-card--metric { min-height: 230px; }
+  .cap-card__metric { padding: 16px; gap: 6px; }
+  .cap-card__metric strong { font-size: 32px; }
+  .cap-card__metric span { font-size: 13.5px; }
+  .cap-card__metric em { font-size: 11px; }
+  .cap-card__label { font-size: 9.5px; letter-spacing: 0.16em; }
+  .svc__media .cap-card__label { top: 16px; left: 16px; }
+  .stats { border-radius: 24px; }
+  .site-footer { border-radius: 24px 24px 0 0; }
+  .adam { height: 2300px; border-radius: 24px 24px 0 0; }
+  .say { width: 86%; }
+  .say p { font-size: 14px; margin-top: 16px; }
+  .mkl.ice img { width: 76vw; } .mkl.fl img { width: 64vw; }
+  .mapslot { aspect-ratio: 4 / 3; }
+  .mapslot__pin { left: 22%; }
+  .mapslot__lb { left: calc(22% + 28px); }
+}
+@media (max-width: 560px) {
+  .nav { width: calc(100% - 20px); }
+  .brand img { height: 26px; }
+  .grid2, .site-footer__inner { width: min(100% - 32px, var(--max)); }
+  .capabilities { padding-top: 36px; padding-bottom: 40px; }
+  .capabilities__header h2, .stats__header h2 { font-size: clamp(29px, 8.4vw, 40px); }
+  .svc__body { padding: 18px 18px 14px; }
+  .svc__now { min-height: 5.6em; margin: 0; font-size: 15px; line-height: 1.42; }
+  .svc__now b { margin-bottom: 6px; font-size: 27px; }
+  .stats__figs { column-gap: 16px; }
+  .stats__fig strong { font-size: 56px; }
+  .site-footer__top { grid-template-columns: 1fr 1fr; min-height: auto; }
+  .site-footer__nav a { font-size: 15px; }
+  .site-footer__word { font-size: 15.2vw; }
+  .site-footer__mark { width: 14vw; margin-right: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="thermo" aria-hidden="true"><div class="thermo__band" id="band"></div></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="./" aria-label="Climate Home Solutions, home">
+    <img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168">
+    <span class="brand__name">Climate Home Solutions</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#services">Services</a><a href="#know">Know-how</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__act">
+    <a class="cta cta--call" href="tel:+14752284977"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+    <a class="cta cta--book" href="book/"><span class="l">Book online</span><span class="s">Book</span></a>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#services">Services</a><a href="#know">Know-how</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <!-- ============ HERO + AROUND THE HEAT PUMP (one pinned stage) ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__stage" id="stage">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="film" id="film" role="img" aria-label="A scroll-controlled film: the camera circles an outdoor heat pump at golden hour, moves into the living room it heats and cools, then closes in on a frosted copper refrigerant line">
+        <canvas id="cA" aria-hidden="true"></canvas><canvas id="cB" aria-hidden="true"></canvas><canvas id="cC" aria-hidden="true"></canvas>
+        <div class="film__vig" aria-hidden="true"></div><div class="film__grade" id="fgrade" aria-hidden="true"></div>
+      </div>
+      <div class="hero__title" id="hTitle">
+        <p class="hero__eyebrow"><span>Heating &amp; cooling</span><span class="dot"> · </span><span>New Britain, Connecticut</span></p>
+        <h1 class="hero__h1" id="hero-title" aria-label="Warm all winter. Cool all summer."><span class="hero__title-line hero__title-line--one" aria-hidden="true"><span class="w mk"><span class="mi" style="--i:0">Warm all</span></span> <span class="w mk"><span class="mi" style="--i:1">winter.</span></span></span></h1>
+      </div>
+      <div class="hero__title-row" id="hRow" aria-hidden="true">
+        <span class="hero__title-line hero__title-line--two"><span class="mk"><span class="mi" style="--i:2">Cool all</span></span></span>
+        <span class="hero__title-line hero__title-line--three"><span class="mk"><span class="mi" style="--i:3">summer.</span></span></span>
+      </div>
+      <div class="engine-visual" id="hCut">
+        <i class="engine-ground" aria-hidden="true"></i>
+        <picture><source srcset="../img/r4-hero-heatpump.webp" type="image/webp"><img class="engine-img" id="cutImg" src="../img/r4-hero-heatpump.png" alt="A modern outdoor heat pump, studio-lit" width="2500" height="2400" fetchpriority="high"></picture>
+      </div>
+      <p class="hero__caption" id="hCap"><span><span class="stars" aria-hidden="true">★★★★★</span><b id="rate">5.0</b> on Google from 7 reviews</span></p>
+
+      <!-- know-how riding the films: every fact is from ../research/hvac-knowledge.md (ids in brackets), general education, never a claim about the company -->
+      <div class="kc kc--intro" id="kIntro">
+        <h2><span class="ml"><span class="mi" style="--i:0">How a heat pump</span></span><span class="ml"><span class="mi" style="--i:1">moves heat.</span></span></h2>
+        <p class="kc__t fd" id="kIntroT">It moves heat instead of making it: from outdoors in during winter, and from indoors out in summer.<span class="kc__s">ENERGY STAR</span></p><!-- H1 · S1 -->
+      </div>
+      <div class="cos" id="cos">
+        <div class="co" data-co="coil"><i class="co__ln"></i><i class="co__dot"></i><div class="co__lb"><b>Outdoor coil</b><span>It runs 10–20°F colder than winter air, so it can pull heat in.</span><small>Trane</small><!-- F1 · S5 --></div></div>
+        <div class="co" data-co="fan"><i class="co__ln"></i><i class="co__dot"></i><div class="co__lb"><b>Fan</b><span>Poor airflow alone can cut a system's efficiency by up to 15%.</span><small>ENERGY STAR</small><!-- D6 · S17 --></div></div>
+        <div class="co" data-co="comp"><i class="co__ln"></i><i class="co__dot"></i><div class="co__lb"><b>Compressor</b><span>Up to three times more heat energy out than the electricity it uses.</span><small>ENERGY STAR</small><!-- H2 · S1 --></div></div>
+        <div class="co" data-co="lines"><i class="co__ln"></i><i class="co__dot"></i><div class="co__lb"><b>Refrigerant lines</b><span>New systems use lower-impact refrigerants, such as R-454B or R-32.</span><small>EPA · Lennox</small><!-- R2 · S26, S27 --></div></div>
+        <div class="co" data-co="room"><i class="co__ln"></i><i class="co__dot"></i><div class="co__lb"><b>Ductless</b><span>One outdoor unit can run up to four indoor units, each with its own thermostat.</span><small>DOE Energy Saver</small><!-- M2 · S22 --></div></div>
+      </div>
+
+      <div class="kc" id="kCopper">
+        <h2><span class="ml"><span class="mi" style="--i:0">Where the cold</span></span><span class="ml"><span class="mi" style="--i:1">comes from</span></span></h2>
+        <p class="kc__t fd" id="kCopperT">Ice on these lines in summer isn't normal: usually blocked airflow or a leak. Switch the system off and call.<span class="kc__s">Trane</span></p><!-- F4, F5 · S6 -->
+      </div>
+      <div class="reelcap" id="reel" aria-hidden="true"><span id="reelT">Around the heat pump</span><span class="tc" id="tc">00:00:00:00</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PAIN STAGE (Shinta) ============ -->
+  <section class="pain" id="pain" aria-label="Why people call">
+    <div class="pstage" id="pstage">
+      <div class="player pl-dark" id="plDark"></div>
+      <div class="ph-wrap" id="phWrap">
+        <div class="ph lt" id="phLt"><h2 class="ph__h" data-pline>It usually starts with a house that doesn't feel right.</h2></div>
+        <div class="ph dk" id="phDk" aria-hidden="true"><p class="ph__h" data-pline>It usually starts with a house that doesn't feel right.</p></div>
+      </div>
+    </div>
+    <div class="pstage cool" id="pcool">
+      <div class="player pl-cool" id="plCool"></div>
+      <div class="ph cl" id="phCl"><p class="ph__h" id="phClT"><span>Then you call Aneudy.</span></p></div>
+    </div>
+    <div class="pain-scroll" id="painScroll">
+      <div class="prow"><div class="pc" style="--tod:300px;--tom:100px" data-d="left:32px;width:384px;top:73px" data-m="left:10px;width:250px;top:31px"><h3>The house hit the 90s and the A/C quit.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:910px;width:321px;top:102px" data-m="left:calc(100% - 250px);width:250px;top:71px"><h3>The boiler stopped without warning.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-300px;--tom:-300px" data-d="left:498px;width:284px;top:102px" data-m="left:33px;width:240px;top:87px"><h3>The furnace won't come on.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:150px;--tom:-200px" data-d="left:138px;width:276px;top:102px" data-m="left:calc(100% - 250px);width:236px;top:91px"><h3>One room never feels right.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:865px;width:300px;top:102px" data-m="left:0px;width:236px;top:88px"><h3>You need a quote, fast.</h3></div></div>
+      <div class="pain-spacer"></div>
+    </div>
+    <div class="pain-tail"></div>
+  </section>
+
+  <div class="after">
+    <!-- ============ GOOGLE REVIEW, word by word (Shinta) ============ -->
+    <section class="statement" aria-label="From a Google review">
+      <figure class="statement-c">
+        <span class="eyebrow">Google review</span>
+        <blockquote id="quote">“My old boiler stopped working suddenly, so I called Aneudy. He came the same day to assess the situation but I had to get a new one. The next day, he replaced it. He worked fast and efficiently.”</blockquote>
+        <figcaption>Jaime Garay<span>a year ago</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ SERVICES SCROLLER + DARK BAND (AeroCore) ============ -->
+    <div class="capwrap" id="capwrap">
+      <section class="capabilities" id="services" aria-labelledby="services-title">
+        <div class="capabilities__header"><h2 id="services-title" data-lines>Everything that keeps your home comfortable.</h2></div>
+        <div class="capabilities__grid">
+          <article class="cap-card svc" id="svc" data-lift="0">
+            <div class="svc__media" id="svcMedia">
+              <div class="fp is-on"><img src="../img/orbit-blur-bryant-condenser-deck.jpg" alt="" width="315" height="420" aria-hidden="true"><img class="sh" src="../img/bryant-condenser-deck.jpg" alt="A Bryant central air condenser beside a deck, installed by Climate Home Solutions" width="750" height="1000" loading="lazy" style="object-position:50% 72%"></div>
+              <div class="fp"><img src="../img/orbit-blur-gas-boiler-basement.jpg" alt="" width="350" height="420" aria-hidden="true" style="object-position:50% 55%"><img class="sh" src="../img/gas-boiler-basement.jpg" alt="A gas boiler with new copper piping in a basement" width="1290" height="1549" loading="lazy" style="object-position:50% 55%"></div>
+              <div class="fp"><img src="../img/orbit-blur-furnace-white-basement.jpg" alt="" width="315" height="420" aria-hidden="true" style="object-position:60% 62%"><img class="sh" src="../img/furnace-white-basement.jpg" alt="Two furnaces with new ductwork in a white stone basement" width="750" height="1000" loading="lazy" style="object-position:60% 62%"></div>
+              <div class="fp"><img src="../img/orbit-blur-heat-pump-fenced.jpg" alt="" width="346" height="420" aria-hidden="true" style="object-position:40% 30%"><img class="sh" src="../img/heat-pump-fenced.jpg" alt="A heat pump outdoor unit behind a fence" width="1290" height="1565" loading="lazy" style="object-position:40% 30%"></div>
+              <div class="fp"><img src="../img/orbit-blur-mini-split-indoor.jpg" alt="" width="315" height="420" aria-hidden="true" style="object-position:50% 30%"><img class="sh" src="../img/mini-split-indoor.jpg" alt="A ductless mini split on a green wall" width="750" height="1000" loading="lazy" style="object-position:50% 30%"></div>
+              <div class="fp"><div class="svc__brand sh" aria-hidden="true" style="position:absolute;inset:0"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img src="../img/mark-flame.png" alt="" width="442" height="132"></div></div>
+              <div class="fp svc-ba"><img src="../img/orbit-blur-before-after-pipes.jpg" alt="" width="420" height="366" aria-hidden="true"><img class="sh" src="../img/before-after-pipes.jpg" alt="Old corroded boiler piping before, and the clean replacement after" width="1000" height="872" loading="lazy"></div>
+              <div class="svc__shade"></div>
+              <span class="cap-card__label">Services</span>
+            </div>
+            <div class="svc__body">
+              <p class="svc__now" id="svcNow" aria-live="polite"><b>Air conditioning</b><span>New central air, replacements and repairs, so the house stays cool when it's in the 90s.</span></p>
+              <ul class="svc__list">
+                <li><button class="svc__row is-on" type="button" data-i="0"><b></b><strong>Air conditioning</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+                <li><button class="svc__row" type="button" data-i="1"><b></b><strong>Boilers</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+                <li><button class="svc__row" type="button" data-i="2"><b></b><strong>Furnaces</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+                <li><button class="svc__row" type="button" data-i="3"><b></b><strong>Heat pumps</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+                <li><button class="svc__row" type="button" data-i="4"><b></b><strong>Ductless mini splits</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+                <li><button class="svc__row" type="button" data-i="5"><b></b><strong>Thermostats</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+                <li><button class="svc__row" type="button" data-i="6"><b></b><strong>Repairs and maintenance</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              </ul>
+            </div>
+          </article>
+          <div class="capabilities__stack">
+            <article class="cap-card cap-card--quote" data-lift="1">
+              <span class="cap-card__label">Google review</span>
+              <blockquote><span class="hang">“</span>Had AC unit installed for a very reasonable price. Will refer to family and friends.”</blockquote>
+              <p>Rosa Hernadez</p>
+            </article>
+            <a class="cap-card cap-card--metric" href="sms:+14752284977" data-lift="2">
+              <div class="fpw" data-focus><img src="../img/orbit-blur-combi-boiler-wall.jpg" alt="" width="381" height="420" aria-hidden="true" style="object-position:50% 40%"><img class="sh" src="../img/combi-boiler-wall.jpg" alt="A wall-hung combi boiler with neat new piping" width="1200" height="1322" loading="lazy" style="object-position:50% 40%"></div>
+              <div class="cap-card__shade" aria-hidden="true"></div>
+              <div class="cap-card__metric"><strong>Rather text?</strong><span>Send a photo of your system and what it's doing.</span><em>Text (475) 228-4977 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8z"/></svg></em></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="caphold" aria-hidden="true"></div>
+      <section class="stats" id="figures" aria-labelledby="stats-title">
+        <div class="stats__header"><h2 id="stats-title" data-lines>What you can count on.</h2></div>
+        <div class="stats__figs" id="figs">
+          <div class="stats__fig" data-rise><strong data-count="7">7</strong><span>services, boilers to mini splits</span><i><b></b></i></div>
+          <div class="stats__fig" data-rise><strong data-count="6">6</strong><span>days a week</span><i><b></b></i></div>
+          <div class="stats__fig" data-rise><strong data-count="7" data-suffix="am">7am</strong><span>start every working day</span><i><b></b></i></div>
+          <div class="stats__fig" data-rise><strong data-count="3">3</strong><span>fuels: gas, oil, electric</span><i><b></b></i></div>
+        </div>
+        <div class="stats__chart">
+          <div class="stats__chart-head"><span>Google reviews</span></div>
+          <div class="stats__bars">
+            <article class="stats__row" data-rise>
+              <div class="stats__who"><strong>Yabreisy Martinez</strong><span><span class="stars" aria-label="5 stars">★★★★★</span> Google · a year ago</span></div>
+              <blockquote class="stats__quote"><p><span class="hang">“</span>I recently had a new heating system installed and maintenance done on my machines. Aneudy provided an excellent, professional and efficient service. Highly recommend!”</p><i data-draw></i></blockquote>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ KNOW-HOW: folder tabs (Shinta). Facts from ../research/hvac-knowledge.md (ids in comments), read 2026-12-10 ============ -->
+    <section class="know" id="know" aria-labelledby="know-title">
+      <div class="know-head">
+        <p class="eyebrow">Know-how</p>
+        <h2 id="know-title" data-lines>Worth knowing before anyone quotes you.</h2>
+      </div>
+      <div class="tray-c tabrow" role="tablist" aria-label="Know-how" id="tabrow">
+        <button role="tab" id="tb-1" aria-controls="tray-1" aria-selected="true" data-i="0" style="background:#d9e4f5">Cooling</button>
+        <button role="tab" id="tb-2" aria-controls="tray-2" aria-selected="false" data-i="1" style="background:#f2e1c9">Heating</button>
+        <button role="tab" id="tb-3" aria-controls="tray-3" aria-selected="false" data-i="2" style="background:#e3ebee">Air</button>
+        <button role="tab" id="tb-4" aria-controls="tray-4" aria-selected="false" data-i="3" style="background:#ffffff">Upkeep</button>
+      </div>
+      <div id="trays">
+        <div class="tray on" id="tray-1" role="tabpanel" aria-label="Cooling"><div class="tray-c">
+          <div class="fold"><button class="tab" type="button" data-i="0" style="left:0;background:#d9e4f5">01&nbsp;&nbsp;Cooling</button></div>
+          <div class="tray-card first" style="background:#d9e4f5;border-radius:0 28px 28px 28px">
+            <div class="tray-l"><div><h3>Bigger isn't cooler.</h3><p>Too big leaves the air damp. Too small can't keep up on the hottest days.</p></div><p class="src">Sources: <a href="http://web.archive.org/web/20251201191554/https://www.energy.gov/energysaver/central-air-conditioning" target="_blank" rel="noopener">DOE Energy Saver</a>, <a href="https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-C/section-430.32" target="_blank" rel="noopener">eCFR</a></p></div><!-- Z4 · S21; R1 · S9 -->
+            <div class="tray-r"><strong class="tray-n">13.4<small>SEER2</small></strong><span>The efficiency floor for new central air since 2023.</span></div>
+            <span class="tray-dim"></span>
+          </div></div></div>
+        <div class="tray" id="tray-2" role="tabpanel" aria-label="Heating"><div class="tray-c">
+          <div class="fold"><button class="tab" type="button" data-i="1" style="left:25%;background:#f2e1c9">02&nbsp;&nbsp;Heating</button></div>
+          <div class="tray-card" style="background:#f2e1c9;border-radius:28px">
+            <div class="tray-l"><div><h3>Heat pumps work in a Connecticut winter.</h3><p>Cold-climate models keep most of their heat on the coldest days.</p></div><p class="src">Source: <a href="https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria" target="_blank" rel="noopener">ENERGY STAR</a></p></div><!-- H5 · S2 -->
+            <div class="tray-r"><strong class="tray-n">70<small>%</small></strong><span>of its full heat, even at 5°F.</span></div>
+            <span class="tray-dim"></span>
+          </div></div></div>
+        <div class="tray" id="tray-3" role="tabpanel" aria-label="Air and comfort"><div class="tray-c">
+          <div class="fold"><button class="tab" type="button" data-i="2" style="left:50%;background:#e3ebee">03&nbsp;&nbsp;Air &amp; comfort</button></div>
+          <div class="tray-card" style="background:#e3ebee;border-radius:28px">
+            <div class="tray-l"><div><h3>Leaky ducts waste what you pay for.</h3><p>Air slips out through holes and loose joints, so rooms feel uneven and bills climb.</p></div><p class="src">Source: <a href="https://www.energystar.gov/saveathome/heating-cooling/duct-sealing" target="_blank" rel="noopener">ENERGY STAR</a></p></div><!-- D1, D2 · S15 -->
+            <div class="tray-r"><strong class="tray-n long">20–30<small>%</small></strong><span>of the air typical ducts lose on the way.</span></div>
+            <span class="tray-dim"></span>
+          </div></div></div>
+        <div class="tray" id="tray-4" role="tabpanel" aria-label="Upkeep"><div class="tray-c">
+          <div class="fold"><button class="tab" type="button" data-i="3" style="left:75%;background:#ffffff">04&nbsp;&nbsp;Upkeep</button></div>
+          <div class="tray-card last" style="background:#ffffff;border-radius:28px 0 28px 28px">
+            <div class="tray-l"><div><h3>Spring for cooling, fall for heating.</h3><p>Have each checked before contractors get busy.</p></div><p class="src">Sources: <a href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist" target="_blank" rel="noopener">ENERGY STAR</a>, <a href="https://www.energystar.gov/saveathome/heating-cooling/replace" target="_blank" rel="noopener">when to replace</a></p></div><!-- X1 · S17; X6 · S16 -->
+            <div class="tray-r"><strong class="tray-n">10<small>yrs</small></strong><span>Time to price a new AC or heat pump. For a furnace or boiler, 15.</span></div>
+            <span class="tray-dim"></span>
+          </div></div></div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT IT COSTS (MVN row) ============ -->
+    <section class="cost" id="cost" aria-labelledby="cost-title">
+      <div class="grid2">
+        <p class="eyebrow" data-rise>Price</p>
+        <div class="cost__row">
+          <div>
+            <h2 id="cost-title" data-lines>What it costs</h2>
+            <p class="lead" data-rise>Every home is different, so every job gets its own quote, given before any work starts.</p>
+          </div>
+          <div class="cost__img"><div class="fpw" data-focus><img src="../img/orbit-blur-orven-navien.jpg" alt="" width="315" height="420" aria-hidden="true"><img class="sh" src="../img/orven-navien.jpg" alt="A wall-hung Navien unit and furnace with neat copper piping, installed by Climate Home Solutions" width="590" height="787" loading="lazy"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ LOGO LOCK + PAULA (MVN) ============ -->
+  <section class="adam" id="paula" aria-label="What a customer said">
+    <div class="stick" id="stick">
+      <div class="sbg" aria-hidden="true"></div>
+      <div class="warm" id="warm" aria-hidden="true"><i></i></div>
+      <div class="mkl ice" aria-hidden="true"><img id="ice" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"></div>
+      <div class="say" id="say"><blockquote><span class="oq">“</span>Aneudy Tavarez answered his phone on a Saturday and came the next day on a Sunday morning.<span class="cq">”</span></blockquote><p id="sayby">Paula Pressman, Google review</p></div>
+      <div class="mkl fl" aria-hidden="true"><img id="flm" src="../img/mark-flame.png" alt="" width="442" height="132"></div>
+    </div>
+  </section>
+
+  <!-- ============ MORE REVIEWS, WHERE WE WORK, QUESTIONS ============ -->
+  <section class="close" aria-label="Reviews, where we work and questions">
+    <div class="grid2 close__block" id="reviews">
+      <p class="eyebrow" data-rise>More from Google</p>
+      <div class="close__main">
+        <h2 data-lines>In their own words.</h2>
+        <div class="revs">
+          <article class="rev" data-rise><div class="rev__who"><strong>I M</strong><span><span class="stars" aria-label="5 stars">★★★★★</span> Local Guide · a year ago</span></div><blockquote>“Aneudy did a good job installing Bryant unit (furnace, condenser, thermostat, etc) and it looks really good. … He also promised to stand behind his work.”</blockquote><i data-draw></i></article>
+        </div>
+        <p class="revs__more" data-rise><a href="https://www.google.com/maps/place/Climate+Home+Solutions+LLC/" target="_blank" rel="noopener">Read more on Google</a></p>
+      </div>
+    </div>
+    <div class="grid2 close__block" id="area">
+      <p class="eyebrow" data-rise>Where we work</p>
+      <div class="close__main">
+        <h2 data-lines>Based in New Britain and working in homes around central Connecticut.</h2>
+        <p data-rise>Not sure we cover your town? <a href="tel:+14752284977">Call or text.</a></p>
+        <!-- the Google Flow satellite map of the exact coverage replaces this frame once the towns are confirmed -->
+        <div class="mapslot" role="img" aria-label="New Britain, Connecticut" data-uncover><i class="mapslot__pin"></i><span class="mapslot__lb"><b>New Britain</b><span>41.66° N · 72.78° W</span></span></div>
+      </div>
+    </div>
+    <div class="grid2 close__block" id="faq">
+      <p class="eyebrow" data-rise>Questions</p>
+      <dl class="close__main faq"><i data-draw></i>
+        <div class="faq__item" data-rise><dt>How do I get a quote?</dt><dd>Call, text or <a href="book/">book online</a>, and tell us what's going on.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Can I text instead of calling?</dt><dd>Yes: your name, town and what's going on.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Do you replace whole systems?</dt><dd>Yes, including new ductwork where it's needed.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>My heat pump is frosted over. Is it broken?</dt><dd>Usually not: a short defrost melts winter frost. Call if it defrosts constantly or ice covers the unit.</dd><i data-draw></i></div><!-- F1-F3 · S5 -->
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <h2 data-rise>Call or text<br><a href="tel:+14752284977">(475) 228-4977</a></h2>
+      <nav class="site-footer__nav" aria-label="Pages"><p>Pages</p><a href="#services">Services</a><a href="#know">Know-how</a><a href="book/">Book online</a></nav>
+      <nav class="site-footer__nav" aria-label="Reach us"><p>Reach us</p><a href="mailto:climatehomesolutions@gmail.com">Email</a><a href="https://www.instagram.com/climatehomesolutions/" target="_blank" rel="noopener">Instagram</a></nav>
+    </div>
+    <a class="site-footer__brand" href="#top" aria-label="Climate Home Solutions, back to top">
+      <span class="site-footer__mark" aria-hidden="true"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168" loading="lazy"><img src="../img/mark-flame.png" alt="" width="442" height="132" loading="lazy"></span>
+      <span class="site-footer__word" id="fword" aria-hidden="true">Climate Home</span>
+    </a>
+    <div class="site-footer__legal"><p>© 2026 Climate Home Solutions LLC</p></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+const lerp = (a, b, t) => a + (b - a) * t;
+const eo = t => 1 - Math.pow(1 - t, 3);
+const io3 = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const sm = (a, b, v) => clamp((v - a) / (b - a));
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const phoneMQ = matchMedia('(max-width: 860px)'), painMQ = matchMedia('(max-width: 809.98px)');
+const root = document.documentElement;
+const E_SCRUB = 'cubic-bezier(.65,0,.35,1)', E_OUT = 'cubic-bezier(.16,1,.3,1)';
+const CFG = window.ORBIT;
+/* last written value per element and property: scroll code writes only what changed */
+const WR = new WeakMap();
+const set = (el, prop, v) => { let k = WR.get(el); if (!k) WR.set(el, k = {}); if (k[prop] === v) return; k[prop] = v; el.style[prop] = v; };
+let dirty = true, queued = false;
+const kick = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+
+/* ---------- menu (phones) ---------- */
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { menu.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.querySelector('.m1').setAttribute('d', open ? 'M6 6l12 12' : 'M4 8h16'); menuBtn.querySelector('.m2').setAttribute('d', open ? 'M18 6L6 18' : 'M4 16h16'); };
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* =====================================================================================================================
+   HERO: the cut-out is measured from its own pixels (its opaque outline), so the final 4K unit drops in with no code change
+   ===================================================================================================================== */
+const hero = $('.hero'), stage = $('#stage'), title = $('#hTitle'), row = $('#hRow'), cut = $('#hCut'), cutImg = $('#cutImg'), cap = $('#hCap');
+const CUT = { nw: 1100, nh: 1585, b: [0, 0, 1, 1] }; /* b = opaque bounds as shares of the image: left, top, right, bottom */
+function measureCut() {
+  CUT.nw = cutImg.naturalWidth || CUT.nw; CUT.nh = cutImg.naturalHeight || CUT.nh;
+  try {
+    const s = 220 / Math.max(CUT.nw, CUT.nh), w = Math.max(1, Math.round(CUT.nw * s)), h = Math.max(1, Math.round(CUT.nh * s));
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(cutImg, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    if (x1 > x0 && y1 > y0) CUT.b = [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h];
+  } catch (e) {}
+}
+const H0 = {}; /* the cut-out's resting box on the stage, and its opaque body */
+function placeHero() {
+  const W = innerWidth, H = innerHeight, ph = W <= 860, A = CUT.nw / CUT.nh, [bx0, by0, bx1, by1] = CUT.b;
+  const bw = bx1 - bx0, bh = by1 - by0;
+  root.style.removeProperty('--F');
+  let F = parseFloat(getComputedStyle($('.hero__title-line--one')).fontSize);
+  let ch, cw, cl, ct;
+  if (!ph) {
+    /* the body (opaque part) is about 60% of the screen tall, never wider than 46% of it; it stands near the bottom */
+    ch = Math.min(H * 0.62 / bh, W * 0.46 / (bw * A)); cw = ch * A;
+    cl = W / 2 - (bx0 + bw / 2) * cw; ct = H * 0.95 - by1 * ch;
+    const bL = cl + bx0 * cw, bR = cl + bx1 * cw;
+    const a0 = row.children[0].getBoundingClientRect().width / F, b0 = row.children[1].getBoundingClientRect().width / F, l0 = $('.hero__title-line--one').scrollWidth / F;
+    const ebH0 = title.querySelector('.hero__eyebrow').offsetHeight;
+    F = Math.min(F, (W * 0.98 - bR - 4) / b0, (bL - W * 0.04) / Math.max(0.1, a0 - 0.1), W * 0.92 / l0, Math.max(60, (ct + by0 * ch - ebH0 - 18 - 104) / 0.5));
+    root.style.setProperty('--F', F.toFixed(1) + 'px');
+  } else {
+    ch = Math.min(H * 0.5 / bh, W * 0.9 / (bw * A)); cw = ch * A;
+    cl = W / 2 - (bx0 + bw / 2) * cw; ct = H - by1 * ch - Math.max(24, H * 0.05);
+  }
+  const bodyTop = ct + by0 * ch, bodyH = bh * ch, bL = cl + bx0 * cw, bR = cl + bx1 * cw;
+  const ebH = title.querySelector('.hero__eyebrow').offsetHeight;
+  if (ph) {
+    const t1 = Math.max(78, H * 0.1);
+    root.style.setProperty('--t1', t1 + 'px');
+    const l1top = t1 + ebH + 50, l1h = F * 0.88 * 2, t2 = l1top + l1h + F * 0.04;
+    root.style.setProperty('--t2', t2 + 'px');
+    /* keep the unit below "Cool all summer." with its top tucked just behind the last line */
+    const minTop = t2 + F * 0.88 * 2 - F * 0.14 - by0 * ch;
+    if (ct < minTop) ct = minTop;
+    row.style.setProperty('--gap2', '0px'); root.style.setProperty('--x2', '0px');
+  } else {
+    /* line 1 crosses the top of the body (in front); row 2 sits across its middle (behind) */
+    const t1 = bodyTop - F * 0.5; root.style.setProperty('--t1', (t1 - ebH - 18) + 'px');
+    const t2 = bodyTop + bodyH * 0.36; root.style.setProperty('--t2', t2 + 'px');
+    const left = W * 0.04, a = row.children[0].getBoundingClientRect().width, b = row.children[1].getBoundingClientRect().width;
+    const x2 = Math.max(0, bL - left - a + F * 0.05); root.style.setProperty('--x2', x2 + 'px');
+    const gap = Math.max(F * 0.3, Math.min(W * 0.98 - left - x2 - a - b, (bR - F * 0.1) - (left + x2 + a)));
+    row.style.setProperty('--gap2', gap + 'px');
+  }
+  Object.assign(H0, { cl, ct, cw, ch, body: { x: cl + bx0 * cw, y: ct + by0 * ch, w: bw * cw, h: bh * ch } });
+  root.style.setProperty('--cw', cw.toFixed(1) + 'px'); root.style.setProperty('--ch', ch.toFixed(1) + 'px');
+  cut.style.setProperty('--gx', (bx0 * 100 + bw * 6).toFixed(2) + '%'); cut.style.setProperty('--gr', ((1 - bx1) * 100 + bw * 6).toFixed(2) + '%'); cut.style.setProperty('--gy', (by1 * 100 - 4.5).toFixed(2) + '%');
+  WR.delete(cut);
+}
+/* entrance: once the cut-out is measured and placed, everything enters together (CSS animations, replayed if Chrome drops them) */
+const rate = $('#rate');
+let heroGo = false;
+function goHero() {
+  if (heroGo) return; heroGo = true;
+  hero.classList.add('go'); setTimeout(() => hero.classList.add('is-open'), 1900);
+  const t0 = performance.now() + 500; rate.textContent = '0.0';
+  const f = t => { const p = clamp((t - t0) / 1100); rate.textContent = (5 * eo(p)).toFixed(1); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  setTimeout(() => { const mi = $('.hero .mk .mi'); if (mi && !mi.getAnimations().length && getComputedStyle(mi).transform !== 'none') { hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go'); } }, 160);
+}
+const cutReady = Promise.race([(cutImg.decode ? cutImg.decode() : Promise.resolve()).catch(() => {}), new Promise(r => setTimeout(r, 900))]);
+
+/* ---------- footer wordmark: as large as possible inside its row; letters for the closing rise ---------- */
+const fword = $('#fword');
+fword.innerHTML = [...fword.textContent].map(c => c === ' ' ? ' ' : `<span class="ch">${esc(c)}</span>`).join('');
+function fitWord() { fword.style.fontSize = ''; const cw = fword.clientWidth, sw = fword.scrollWidth; if (sw > cw) fword.style.fontSize = (parseFloat(getComputedStyle(fword).fontSize) * cw / sw * 0.985).toFixed(1) + 'px'; }
+
+/* ---------- headlines split into masked lines (re-split when the width changes) ---------- */
+function splitLines(el) {
+  const txt = el._src || (el._src = el.textContent.trim().replace(/\s+/g, ' '));
+  el.innerHTML = txt.split(' ').map(w => `<span class="wd">${esc(w)}</span>`).join(' ');
+  const lines = []; let cur = [], top = null;
+  for (const w of el.children) { const t = w.offsetTop; if (top !== null && Math.abs(t - top) > 3) { lines.push(cur); cur = []; } top = t; cur.push(w.textContent); }
+  lines.push(cur);
+  el.innerHTML = lines.map(l => `<span class="ml"><span class="mi">${l.map(esc).join(' ')}</span></span>`).join('');
+}
+
+/* =====================================================================================================================
+   FILMS: frame sequences on canvas, read from ../img/films-r4.json at runtime (counts, folders, pattern, optional HD layer).
+   Never <video>. Scroll is the playhead; they run with Reduce Motion on. Camera moves (orbit) snap to the nearest frame;
+   locked cameras (room, copper) blend neighbours. Only the film in view and the next one load (coarse to fine).
+   Blur for the dissolves is drawn into the canvas (shrunk, box-blurred, cached): never a live CSS filter on a big layer.
+   ===================================================================================================================== */
+const filmEl = $('#film'), grade = $('#fgrade');
+let portrait = innerHeight > innerWidth, MAN = null;
+const films = {};
+let SW = 1, SH = 1, dpr = 1;
+const SIG = [0, 6, 16, 36, 72, 128];
+function boxBlur(src, w, h, r) {
+  const out = new Uint8ClampedArray(src.length), tmp = new Uint8ClampedArray(src.length);
+  const pass = (inp, outp, horiz) => { const len = horiz ? w : h, lines = horiz ? h : w, div = 2 * r + 1;
+    for (let l = 0; l < lines; l++) { let sr = 0, sg = 0, sb = 0; const idx = k => { k = k < 0 ? 0 : k >= len ? len - 1 : k; return horiz ? (l * w + k) * 4 : (k * w + l) * 4; };
+      for (let k = -r; k <= r; k++) { const j = idx(k); sr += inp[j]; sg += inp[j + 1]; sb += inp[j + 2]; }
+      for (let k = 0; k < len; k++) { const o = idx(k); outp[o] = sr / div; outp[o + 1] = sg / div; outp[o + 2] = sb / div; outp[o + 3] = 255;
+        const a = idx(k - r), b = idx(k + r + 1); sr += inp[b] - inp[a]; sg += inp[b + 1] - inp[a + 1]; sb += inp[b + 2] - inp[a + 2]; } } };
+  let a = src; for (let p = 0; p < 3; p++) { pass(a, tmp, true); pass(tmp, out, false); a = out.slice(); } return a;
+}
+let imgId = 0;
+function Film(key, canvas, blend) {
+  const m = MAN[key];
+  const f = { key, canvas, ctx: canvas.getContext('2d'), N: m.n, blend, frames: new Array(m.n), loaded: 0, level: 0, tok: 0, frame: -1, last: '', draws: 0, hd: 0, prov: !!m.provisional };
+  const name = (pat, i) => pat.replace(/%0(\d)d/, (_, n) => String(i).padStart(+n, '0'));
+  f.src = i => '../img/' + (portrait ? m.m : m.d) + '/' + name(WEBP && m.webpPattern ? m.webpPattern : m.pattern, i);
+  f.stride = () => portrait ? ((CFG.phoneStride || {})[key] || 1) : 1;
+  f.hdSrc = i => m.hd ? '../img/' + (portrait ? m.hd.m : m.hd.d) + '/' + name(m.hd.pattern || m.pattern.replace(/\.jpe?g$/i, '.webp'), i) : null;
+  f.load = (i, tok, hd) => new Promise(res => {
+    if (tok !== f.tok || (!hd && f.frames[i])) return res();
+    const im = new Image(); im.decoding = 'async'; im.src = hd ? f.hdSrc(i) : f.src(i);
+    im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (tok === f.tok) { if (!f.frames[i]) f.loaded++; else if (hd) f.hd++; im._id = ++imgId; f.frames[i] = im; dirty = true; kick(); } res(); });
+    im.onerror = res; });
+  const run = async (q, tok, hd) => { for (let k = 0; k < q.length; k += 6) { if (tok !== f.tok) return; await Promise.all(q.slice(k, k + 6).map(i => f.load(i, tok, hd))); } };
+  /* frames in load order: every 4th first, then fill in (phones skip by the film's stride; the last frame always loads) */
+  const order = steps => { const k = f.stride(), q = []; for (const st of steps) for (let i = 0; i < f.N; i += st * k) if (!q.includes(i)) q.push(i); if (!q.includes(f.N - 1)) q.push(f.N - 1); return q; };
+  /* level 1 = coarse (every 4th frame), level 2 = every frame, then the HD twins (manifest `hd`) for the same frames */
+  f.want = async lv => {
+    if (lv <= f.level) return; const from = f.level; f.level = lv; const tok = f.tok;
+    if (from < 1) { await f.load(0, tok); await f.load(f.N - 1, tok); await run(order([4]), tok); }
+    if (lv >= 2 && tok === f.tok) { await run(order([2, 1]), tok); f.based = true; if (f.hdWanted) f.hdGo(); }
+  };
+  /* the HD twins load only after the base set is complete and once the visitor is in (or next to) this film */
+  f.hdGo = async () => { f.hdWanted = true; if (!f.based || f.hdRun || !m.hd || !WEBP) return; f.hdRun = true; const tok = f.tok; await run(order([1]), tok, true); };
+  f.reset = () => { f.tok++; const lv = f.level; f.level = 0; f.based = false; f.hdRun = false; f.frames = new Array(f.N); f.loaded = 0; f.hd = 0; f.last = ''; f.cache = ''; if (lv) f.want(lv); };
+  f.near = i => { if (f.frames[i]) return f.frames[i]; for (let d = 1; d < f.N; d++) { if (f.frames[i - d]) return f.frames[i - d]; if (f.frames[i + d]) return f.frames[i + d]; } return null; };
+  f.cover = (im, a) => { const c = f.canvas, s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; f.ctx.globalAlpha = a; f.ctx.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h); };
+  let levels = [];
+  f.prep = im => { const k = im._id + '|' + f.canvas.width + 'x' + f.canvas.height; if (k === f.cache) return; f.cache = k; levels = [];
+    const sw = Math.max(24, Math.round(SW / 8)), sh = Math.max(24, Math.round(SH / 8));
+    const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh; const sx = sc.getContext('2d', { willReadFrequently: true });
+    const s = Math.max(sw / im.naturalWidth, sh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    sx.imageSmoothingQuality = 'high'; sx.drawImage(im, (sw - w) / 2, (sh - h) / 2, w, h);
+    const base = sx.getImageData(0, 0, sw, sh);
+    for (let L = 1; L < SIG.length; L++) { const lc = document.createElement('canvas'); lc.width = sw; lc.height = sh; lc.getContext('2d').putImageData(new ImageData(boxBlur(base.data, sw, sh, Math.max(1, Math.round(SIG[L] / 8))), sw, sh), 0, 0); levels[L] = lc; } };
+  f.blurDraw = (im, b) => { f.prep(im); let L = 0; while (L < SIG.length - 2 && b >= SIG[L + 1]) L++; const t = clamp((b - SIG[L]) / (SIG[L + 1] - SIG[L])), ctx = f.ctx, c = f.canvas;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    if (L === 0) f.cover(im, 1); else { ctx.globalAlpha = 1; ctx.drawImage(levels[L], 0, 0, c.width, c.height); }
+    ctx.globalAlpha = t; ctx.drawImage(levels[L + 1], 0, 0, c.width, c.height); ctx.globalAlpha = 1; };
+  /* fp 0..1 along the film; blurPx 0 = sharp */
+  f.draw = (fp, blurPx = 0) => {
+    const fi = clamp(fp) * (f.N - 1); let i0, t = 0;
+    if (f.blend) { i0 = Math.floor(fi); t = fi - i0; } else i0 = Math.round(fi);
+    f.frame = i0;
+    const a = f.near(i0); if (!a) return false;
+    const b = f.blend && t > 0.02 ? f.near(Math.min(f.N - 1, i0 + 1)) : null;
+    const k = a._id + ':' + (b ? b._id + ':' + t.toFixed(3) : '') + ':' + blurPx.toFixed(1) + ':' + f.canvas.width + 'x' + f.canvas.height;
+    if (k === f.last) return false; f.last = k; f.draws++;
+    if (blurPx > 0.4) { f.blurDraw(a, blurPx); return true; }
+    f.cover(a, 1); if (b && b !== a) f.cover(b, t); f.ctx.globalAlpha = 1; return true;
+  };
+  f.aspect = () => { const im = f.near(Math.max(0, f.frame)); return im ? im.naturalWidth / im.naturalHeight : (portrait ? 9 / 16 : 16 / 9); };
+  return f;
+}
+function sizeFilms() {
+  SW = stage.clientWidth; SH = stage.clientHeight;
+  dpr = Math.min(devicePixelRatio || 1, 3, 2560 / Math.max(SW, SH, 1));
+  const cw = Math.round(SW * dpr), chh = Math.round(SH * dpr);
+  for (const c of $$('#film canvas')) if (c.width !== cw || c.height !== chh) { c.width = cw; c.height = chh; }
+  Object.values(films).forEach(f => { f.last = ''; f.cache = ''; });
+  const now = innerHeight > innerWidth;
+  if (now !== portrait) { portrait = now; Object.values(films).forEach(f => f.reset()); }
+  dirty = true;
+}
+/* WebP base frames when the browser decodes WebP (every current one does); JPG only as the fallback */
+let WEBP = false;
+const webpOK = new Promise(res => { const im = new Image(); im.onload = () => res(im.width > 0); im.onerror = () => res(false); im.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; });
+Promise.all([fetch('../img/films-r4.json', { cache: 'no-cache' }).then(r => r.json()), webpOK]).then(([j, w]) => { WEBP = w; probe.webp = w;
+  MAN = j;
+  films.A = Film('r4-orbit', $('#cA'), false);
+  films.B = Film('r4-room', $('#cB'), true);
+  films.C = Film('r4-copper', $('#cC'), true);
+  probe.films = films;
+  sizeFilms();
+  films.A.want(1).then(() => {
+    /* while the first screen is read: prepare the orbit's last-frame blur, so the first dissolve costs nothing on arrival */
+    (window.requestIdleCallback || (fn => setTimeout(fn, 400)))(() => { const a = films.A.frames[films.A.N - 1]; if (a) films.A.prep(a); }, { timeout: 2500 });
+    films.A.want(2).then(() => films.B.want(1));
+  });
+  dirty = true; kick();
+}).catch(e => { probe.err = 'manifest: ' + e.message; });
+
+/* ---------- callouts: dot on the part, hairline, label; positions from ORBIT config, mapped through the canvas cover-fit ---------- */
+const COS = $$('.co').map(el => ({ el, id: el.dataset.co, cfg: CFG.callouts[el.dataset.co], dot: el.querySelector('.co__dot'), ln: el.querySelector('.co__ln'), lb: el.querySelector('.co__lb'), lw: 0, lh: 0 }));
+function measureCallouts() { const lw = phoneMQ.matches ? Math.min(250, innerWidth - 64) : 300; COS.forEach(c => { c.lb.style.setProperty('--lw', lw + 'px'); c.lw = lw; c.lh = c.lb.offsetHeight; WR.delete(c.el); WR.delete(c.dot); WR.delete(c.ln); WR.delete(c.lb); }); }
+function at(pts, fi) { if (fi <= pts[0][0]) return [pts[0][1], pts[0][2]]; for (let i = 1; i < pts.length; i++) if (fi <= pts[i][0]) { const [f0, u0, v0] = pts[i - 1], [f1, u1, v1] = pts[i], t = (fi - f0) / Math.max(1e-6, f1 - f0); return [lerp(u0, u1, t), lerp(v0, v1, t)]; } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+/* film: 'A' or 'B'; fi: fractional frame; xf: the canvas transform (scale k about ox, oy) so dots stay on their parts during a push */
+function placeCallouts(film, fi, on, xf) {
+  const fl = films[film], key = portrait ? 'm' : 'd', ia = fl ? fl.aspect() : 16 / 9, W = SW, H = SH, ph = phoneMQ.matches;
+  const DW = Math.max(W, H * ia), DH = Math.max(H, W / ia), F = CFG.fade || 3, k = xf ? xf.k : 1, ox = xf ? xf.ox : 0, oy = xf ? xf.oy : 0;
+  for (const c of COS) {
+    if ((c.cfg.film || 'A') !== film) continue;
+    const pts = c.cfg && c.cfg[key]; if (!pts) continue;
+    const a = pts[0][0], b = pts[pts.length - 1][0];
+    const vis = on ? Math.min(sm(a - 0.5, a - 0.5 + F, fi), 1 - sm(b + 0.5 - F, b + 0.5, fi)) : 0;
+    if (vis <= 0.001) { set(c.el, 'visibility', 'hidden'); set(c.el, 'opacity', '0'); continue; }
+    const [u, v] = at(pts, fi), x = ox + (W / 2 + (u - 0.5) * DW - ox) * k, y = oy + (H / 2 + (v - 0.5) * DH - oy) * k;
+    const gap = ph ? 34 : 84, rise = ph ? 54 : 78, m = ph ? 20 : 40;
+    let side = c.cfg.side, lx = side === 'r' ? x + gap : x - gap - c.lw;
+    if (lx < m || lx + c.lw > W - m) { side = side === 'r' ? 'l' : 'r'; lx = side === 'r' ? x + gap : x - gap - c.lw; }
+    lx = clamp(lx, m, W - m - c.lw);
+    /* the label sits above the part; if that would run under the header it hangs below the part instead */
+    const above = y - rise - c.lh >= 100, ly = above ? y - rise - c.lh : clamp(y + rise * 0.6, 100, H - c.lh - 70);
+    const ax = side === 'r' ? lx : lx + c.lw, ay = above ? ly + c.lh : ly;   /* the near end of the label's underline (or top edge) */
+    const dx = ax - x, dy = ay - y, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const e = io3(vis);
+    set(c.el, 'visibility', 'visible'); set(c.el, 'opacity', e.toFixed(3));
+    set(c.dot, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(0.4 + 0.6 * e).toFixed(3)})`);
+    set(c.ln, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg) scaleX(${(len * e / 100).toFixed(4)})`);
+    set(c.lb, 'transform', `translate(${lx.toFixed(1)}px,${(ly + 10 * (1 - e)).toFixed(1)}px)`);
+  }
+}
+
+/* =====================================================================================================================
+   SCRUBBED SEQUENCES (AeroCore): Web Animations on one document ScrollTimeline (compositor-driven where supported; else the
+   same animations seeked from the scroll update). Geometry measured once (load, fonts, resize) and turned into offsets.
+   ===================================================================================================================== */
+const HAS_ST = typeof ScrollTimeline === 'function';
+let tl = null, anims = [], M = 1;
+const docTop = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+const rel = (el, box) => el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+const capSec = $('#services');
+const natTop = el => el.closest('#services') ? G.capTop + rel(el, capSec) : docTop(el);
+function mk(el, from, to, s, e, easing = E_SCRUB) {
+  let a = clamp(s / M), b = clamp(e / M);
+  if (b - a < 0.0002) { if (b >= 0.9998) a = b - 0.0002; else b = a + 0.0002; }
+  const kf = [{ ...from, offset: 0 }, { ...from, offset: a, easing }, { ...to, offset: b }, { ...to, offset: 1 }];
+  const an = HAS_ST ? el.animate(kf, { timeline: tl, fill: 'both' }) : el.animate(kf, { duration: 1000, fill: 'both' });
+  if (!HAS_ST) { an.pause(); an.currentTime = clamp(scrollY / M) * 1000; }
+  anims.push(an); return an;
+}
+function mkMulti(el, prop, pts) {
+  const kf = [{ [prop]: pts[0][1], offset: 0 }]; pts.forEach(([y, v]) => kf.push({ [prop]: v, offset: clamp(y / M) })); kf.push({ [prop]: pts[pts.length - 1][1], offset: 1 });
+  for (let i = 1; i < kf.length; i++) if (kf[i].offset < kf[i - 1].offset) kf[i].offset = kf[i - 1].offset;
+  const an = HAS_ST ? el.animate(kf, { timeline: tl, fill: 'both' }) : el.animate(kf, { duration: 1000, fill: 'both' });
+  if (!HAS_ST) { an.pause(); an.currentTime = clamp(scrollY / M) * 1000; }
+  anims.push(an); return an;
+}
+
+/* ---------- services (AeroCore): the photo for the row you point at, or the row you're reading; focus pull between them ---------- */
+const SVC = [
+  ['Air conditioning', "New central air, replacements and repairs, so the house stays cool when it's in the 90s."],
+  ['Boilers', 'Gas and combi boilers replaced, repaired and leak-fixed, in houses and multi-family buildings.'],
+  ['Furnaces', 'Gas and oil furnaces installed or brought back to life, with new ductwork where it’s needed.'],
+  ['Heat pumps', 'Efficient heating and cooling from one outdoor unit, sized and set up for your home.'],
+  ['Ductless mini splits', 'Quiet comfort for rooms the main system doesn’t reach, with no ductwork.'],
+  ['Thermostats', 'New thermostats fitted and set up with your system so it runs when you need it.'],
+  ['Repairs and maintenance', 'Cleaning, tune-ups and fixes that keep the system you have running well.'],
+];
+const svcCard = $('#svc'), svcRows = $$('.svc__row'), svcMedia = $$('#svcMedia .fp'), svcNow = $('#svcNow');
+let svcActive = 0, svcScrollIdx = -1, svcHover = false;
+function setSvc(i) {
+  if (i === svcActive) return;
+  svcMedia.forEach((m, k) => { m.classList.toggle('was', k === svcActive); m.classList.toggle('is-on', k === i); });
+  svcActive = i; svcRows.forEach((r, k) => r.classList.toggle('is-on', k === i));
+  svcNow.innerHTML = `<b>${SVC[i][0]}</b><span>${SVC[i][1]}</span>`;
+  svcNow.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: E_OUT });
+}
+svcRows.forEach(r => { r.addEventListener('mouseenter', () => setSvc(+r.dataset.i)); r.addEventListener('focus', () => setSvc(+r.dataset.i)); r.addEventListener('click', () => setSvc(+r.dataset.i)); });
+svcCard.addEventListener('mouseenter', () => svcHover = true); svcCard.addEventListener('mouseleave', () => svcHover = false);
+
+/* ---------- figures count up when they arrive (true figures only) ---------- */
+const counts = $$('[data-count]');
+const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+  const f = t => { const p = clamp((t - t0) / 1200); el.textContent = Math.round(to * eo(p)) + suf; if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+}), { threshold: 0.6 });
+counts.forEach(c => { c.textContent = '0' + (c.dataset.suffix || ''); cio.observe(c); });
+
+/* ---------- pain stage (Shinta), review words, know-how trays, logo lock ---------- */
+const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll'), pcs = $$('.pc');
+const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
+const sdt = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+const placeCards = () => pcs.forEach(c => { (painMQ.matches ? c.dataset.m : c.dataset.d).split(';').forEach(kv => { const i = kv.indexOf(':'); c.style[kv.slice(0, i).trim()] = kv.slice(i + 1).trim(); }); c._to = parseFloat(c.style.getPropertyValue(painMQ.matches ? '--tom' : '--tod')); });
+placeCards();
+const quote = $('#quote');
+quote.innerHTML = quote.textContent.trim().split(/\s+/).map(w => `<span class="sq">${esc(w)}</span>`).join(' ');
+const qWords = $$('#quote .sq');
+const trays = $$('.tray'), trow = $$('#tabrow button');
+const showTray = i => {
+  if (trays[i].classList.contains('on')) return;
+  trays.forEach((p, k) => p.classList.toggle('on', k === i)); trow.forEach((b, k) => b.setAttribute('aria-selected', k === i));
+  const c = trays[i].querySelector('.tray-card'), n = trays[i].querySelector('.tray-n');
+  c.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: E_OUT, fill: 'backwards' });
+  if (n) n.animate([{ opacity: 0, transform: 'translateY(18px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 1200, delay: 120, easing: E_OUT, fill: 'backwards' });
+};
+trow.forEach(b => b.addEventListener('click', () => showTray(+b.dataset.i)));
+$$('.fold .tab').forEach(b => b.addEventListener('click', () => { const P = G.trays; if (!P) return; const p = P[+b.dataset.i]; scrollTo({ top: p.top - p.st + 2, behavior: 'smooth' }); }));
+const adam = $('#paula'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
+
+/* =====================================================================================================================
+   BUILD: measure once, then lay every scrubbed sequence on the scroll timeline
+   ===================================================================================================================== */
+const band = $('#band'), stats = $('#figures'), foot = $('#contact'), capwrap = $('#capwrap');
+const kIntro = $('#kIntro'), kCopper = $('#kCopper'), reel = $('#reel'), reelT = $('#reelT'), tc = $('#tc');
+const G = {};
+/* the cinematic chapter in screens of scroll (scaled to the measured runway, so the CSS height can change freely) */
+const T = { win0: 0.45, win1: 1.3, glide0: 0.95, glide1: 1.4, orbit0: 1.4, orbit1: 5.4, d1: 6.3, room1: 8.4, d2: 10.9, cop1: 13.4, end: 14.4 };
+function build() {
+  anims.forEach(a => a.cancel()); anims = [];
+  svcNow.style.minHeight = ''; let mh = 0;
+  SVC.forEach(([t, d]) => { svcNow.innerHTML = `<b>${t}</b><span>${d}</span>`; mh = Math.max(mh, svcNow.offsetHeight); });
+  svcNow.innerHTML = `<b>${SVC[svcActive][0]}</b><span>${SVC[svcActive][1]}</span>`; svcNow.style.minHeight = mh + 'px';
+  const V = innerHeight, sc = document.scrollingElement || root;
+  M = Math.max(1, sc.scrollHeight - sc.clientHeight);
+  if (HAS_ST) tl = new ScrollTimeline({ source: sc, axis: 'block' });
+  G.V = V; G.heroTop = docTop(hero); G.heroH = hero.offsetHeight; G.P = Math.max(1, G.heroH - stage.offsetHeight); G.U = G.P / T.end;
+  G.pTop = docTop(pain); G.pH = pain.offsetHeight; G.sh = pstage.offsetHeight; G.trTop = docTop(ptrack); G.trH = ptrack.offsetHeight;
+  G.qTop = docTop(quote); G.qH = quote.offsetHeight;
+  const capH = capSec.offsetHeight; root.style.setProperty('--capTop', Math.min(24, V - capH) + 'px');
+  G.capTop = docTop(capwrap); G.svcTop = G.capTop + rel(svcCard, capSec); G.svcH = svcCard.offsetHeight;
+  G.statsTop = docTop(stats); G.statsBot = G.statsTop + stats.offsetHeight; G.footTop = docTop(foot);
+  G.knowTop = docTop($('#know')); G.costTop = docTop($('#cost'));
+  if (!painMQ.matches) { let acc = docTop($('#trays')); G.trays = trays.map(p => { const t = acc; acc += p.offsetHeight; return { top: t, st: parseFloat(getComputedStyle(p).top) || 0, h: p.querySelector('.tray-card').offsetHeight, el: p.firstElementChild, dim: p.querySelector('.tray-dim'), n: p.querySelector('.tray-n') }; }); }
+  else G.trays = null;
+  adam.style.setProperty('--g', (say.offsetHeight / 2 + (phoneMQ.matches ? 24 : 34)) + 'px');
+  G.aTop = docTop(adam); G.aH = adam.offsetHeight; G.ash = stick.offsetHeight; G.xi = innerWidth / 2 + ice.offsetWidth / 2 + 40; G.xf = innerWidth / 2 + flm.offsetWidth / 2 + 40;
+  G.closeTop = docTop($('.close'));
+
+  /* 1. THE SPINE: sky over the hero, cool mist through the pain stage and the review, neutral for services, sand at the end */
+  mkMulti(band, 'transform', [
+    [0, 'translateY(0%)'], [G.heroTop + G.P - V, 'translateY(-6%)'], [G.pTop + G.pH - V, 'translateY(-15%)'],
+    [G.capTop - V * 0.25, 'translateY(-38%)'], [G.statsTop, 'translateY(-48%)'], [G.knowTop, 'translateY(-55%)'],
+    [G.aTop, 'translateY(-64%)'], [G.closeTop, 'translateY(-70%)'], [M, 'translateY(-80%)']]);
+
+  /* 2. hero depth (AeroCore): the front line rises fastest, the back row slowest; then the words clear for the film */
+  mk(title, { transform: 'translateY(0px)' }, { transform: 'translateY(-260px)' }, 0, V * 0.62, 'linear');
+  mk(row, { transform: 'translateY(0px)' }, { transform: 'translateY(-60px)' }, 0, V * 0.62, 'linear');
+  mk(cap, { transform: 'translateY(0px)' }, { transform: `translateY(${phoneMQ.matches ? -260 : -40}px)` }, 0, V * 0.62, 'linear');
+  mk(cap, { opacity: 1 }, { opacity: 0 }, V * 0.2, V * 0.42);
+  mk(title, { opacity: 1 }, { opacity: 0 }, V * 0.3, V * 0.55);
+  mk(row, { opacity: 1 }, { opacity: 0 }, V * 0.36, V * 0.6);
+
+  /* 3. headlines rise line by line from behind their masks; small text follows */
+  $$('[data-lines]').forEach(h => { splitLines(h); const top = natTop(h);
+    [...h.querySelectorAll('.mi')].forEach((l, i) => mk(l, { transform: 'translateY(112%)' }, { transform: 'translateY(0%)' }, top - V * 1.0 + i * V * 0.04, top - V * 0.66 + i * V * 0.04)); });
+  $$('[data-rise]').forEach(el => { const top = natTop(el); mk(el, { opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'translateY(0px)' }, top - V * 0.9, top - V * 0.6); });
+  $$('[data-draw]').forEach(el => { const top = natTop(el); mk(el, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, top - V * 0.88, top - V * 0.45); });
+  $$('[data-uncover]').forEach(el => { const top = natTop(el); mk(el, { clipPath: 'inset(0% 0% 100% 0% round 5px)' }, { clipPath: 'inset(0% 0% 0% 0% round 5px)' }, top - V * 0.9, top - V * 0.4); });
+  /* the pain line rises with its stage as it comes up over the receding film (both copies, so they stay aligned) */
+  $$('[data-pline]').forEach(h => { splitLines(h); [...h.querySelectorAll('.mi')].forEach((l, i) => mk(l, { transform: 'translateY(112%)' }, { transform: 'translateY(0%)' }, G.pTop - V * 0.62 + i * V * 0.035, G.pTop - V * 0.12 + i * V * 0.035)); });
+
+  /* 4. bento lift-in; photos resolve by focus pull (blurred twin under, the sharp picture fades in while settling 1.04 -> 1) */
+  $$('[data-lift]').forEach(c => { const top = natTop(c), k = +c.dataset.lift;
+    mk(c, { transform: 'translateY(110px) scale(0.965)' }, { transform: 'translateY(0px) scale(1)' }, top - V * 1.0 + k * V * 0.05, top - V * 0.5 + k * V * 0.05);
+    mk(c, { opacity: 0 }, { opacity: 1 }, top - V * 1.0 + k * V * 0.05, top - V * 0.72 + k * V * 0.05); });
+  $$('[data-focus]').forEach(w => { const top = natTop(w.parentElement), sh = w.querySelector('.sh');
+    mk(sh, { opacity: 0 }, { opacity: 1 }, top - V * 0.86, top - V * 0.4);
+    mk(sh, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }, top - V * 0.95, top - V * 0.3); });
+
+  /* 5. the dark band arrives: the services step back as it rises over them */
+  mk(capSec, { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.92)', opacity: 0.28 }, G.statsTop - V, G.statsTop - V * 0.12);
+  const figTop = natTop($('#figs'));
+  $$('.stats__fig i b').forEach((r, i) => mk(r, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, figTop - V * 0.85 + i * V * 0.05, figTop - V * 0.45 + i * V * 0.05));
+
+  /* 6. closing: the wordmark rises letter by letter as you reach the bottom */
+  const wTop = docTop(fword), letters = $$('.ch', fword), s0 = Math.min(wTop - V, M - 260);
+  letters.forEach((l, i) => mk(l, { transform: 'translateY(105%)' }, { transform: 'translateY(0%)' }, s0 + i * 14, Math.min(M, s0 + 170 + i * 14)));
+
+  sizeFilms(); measureCallouts();
+}
+
+/* =====================================================================================================================
+   ONE SCROLL UPDATE: the cinematic stage, the pain stage, the review words, services, trays, the lock, the header
+   ===================================================================================================================== */
+const nav = $('#nav');
+const probe = filmEl._probe = { q: 0, frame: -1, film: '', draws: 0, worst: 0, rm: matchMedia('(prefers-reduced-motion: reduce)').matches, films: null, err: '' };
+let lastY = -1, lastTc = '', lastReel = '', kState = {};
+const kc = (el, on, past) => { const s = on ? 'on' : past ? 'past' : 'off'; if (kState[el.id] === s) return; kState[el.id] = s; el.classList.toggle('is-on', on); el.classList.toggle('is-past', !on && past); };
+function stageUpdate(y) {
+  const s = y - G.heroTop, U = G.U, q = s / U; probe.q = q;
+  const A = films.A, B = films.B, C = films.C;
+  const live = s > -G.V && q < T.end + 1.2;
+  if (!live) { set(filmEl, 'visibility', 'hidden'); return; }
+  /* load ahead: the film in view plus the next one */
+  if (A && q > 0.25) A.hdGo();
+  if (A && q > T.orbit0 + 0.5) { B.want(2); C.want(1); }
+  if (B && q > T.orbit1 - 0.6) { C.want(2); B.hdGo(); }
+  if (C && q > T.room1 - 0.6) C.hdGo();
+
+  /* a. the cut-out: rises with the depth parallax, then glides onto the unit in the film's first frame and dissolves */
+  const p0 = clamp(s / (G.V * 0.62)), Tp = Math.min(150, G.V * 0.12) * p0, sc0 = 1 + 0.035 * p0;
+  const g = io3(sm(T.glide0, T.glide1, q));
+  let tx = 0, ty = -Tp, k = sc0;
+  if (g > 0 && H0.body) {
+    const mt = CFG.match[portrait ? 'm' : 'd'], ia = A ? A.aspect() : (portrait ? 9 / 16 : 16 / 9);
+    const DW = Math.max(SW, SH * ia), DH = Math.max(SH, SW / ia);
+    const tH = mt.h * DH, kk = tH / H0.body.h, tcx = SW / 2 + (mt.u - 0.5) * DW, tcy = SH / 2 + (mt.v - 0.5) * DH;
+    const bcx = H0.body.x + H0.body.w / 2, bcy = H0.body.y + H0.body.h / 2 - Tp;
+    tx = lerp(0, tcx - bcx, g); ty = lerp(-Tp, tcy - (bcy + Tp), g); k = lerp(sc0, kk, g);
+  }
+  const cutO = 1 - sm(T.glide0 + 0.2, T.glide1 + 0.05, q);
+  /* scale about the body's centre */
+  const ox = H0.body ? H0.body.x + H0.body.w / 2 - H0.cl : 0, oy = H0.body ? H0.body.y + H0.body.h / 2 - H0.ct : 0;
+  set(cut, 'transformOrigin', `${ox.toFixed(1)}px ${oy.toFixed(1)}px`);
+  set(cut, 'transform', `translate(${(H0.cl + tx).toFixed(2)}px,${(H0.ct + ty).toFixed(2)}px) scale(${k.toFixed(4)})`);
+  set(cut, 'opacity', cutO.toFixed(3)); set(cut, 'visibility', cutO <= 0 ? 'hidden' : 'visible');
+
+  /* b. the film window opens from the unit's own outline to the full screen, the picture settling from 1.06 */
+  const w = io3(sm(T.win0, T.win1, q)), x = io3(sm(T.cop1, T.end, q));
+  if (w <= 0) { set(filmEl, 'visibility', 'hidden'); }
+  else {
+    set(filmEl, 'visibility', 'visible');
+    if (x <= 0) {
+      const b = H0.body || { x: SW / 2, y: SH / 2, w: 1, h: 1 }, pad = 18 * (1 - w);
+      const L = lerp(b.x - pad, 0, w), R = lerp(SW - b.x - b.w - pad, 0, w), Tt = lerp(b.y - Tp - pad, 0, w), Bb = lerp(SH - b.y - b.h + Tp - pad, 0, w);
+      set(filmEl, 'clipPath', w >= 1 ? 'none' : `inset(${Math.max(0, Tt).toFixed(1)}px ${Math.max(0, R).toFixed(1)}px ${Math.max(0, Bb).toFixed(1)}px ${Math.max(0, L).toFixed(1)}px round ${(22 * (1 - w)).toFixed(1)}px)`);
+      set(filmEl, 'transform', 'none'); set(filmEl, 'opacity', '1');
+    } else {
+      /* exit: the chapter steps back as the next one rises over it */
+      const kk = 1 - 0.12 * x;
+      set(filmEl, 'clipPath', `inset(0px round ${(28 * Math.min(1, x * 3) / kk).toFixed(1)}px)`);
+      set(filmEl, 'transform', `translateY(${(-SH * 0.06 * x).toFixed(1)}px) scale(${kk.toFixed(4)})`);
+      set(filmEl, 'opacity', (1 - sm(0.3, 0.85, x)).toFixed(3));
+    }
+  }
+  /* c. three films, two dissolves (blur drawn into the canvas). Orbit snaps to frames; room and copper blend. */
+  const d1 = sm(T.orbit1, T.d1, q), d2 = sm(T.room1, T.d2, q);
+  const oA = w > 0 ? 1 - sm(0.25, 1, d1) : 0;
+  const oB = sm(0.1, 0.85, d1) * (1 - sm(0.22, 1, d2));
+  const oC = sm(0.12, 0.88, d2);
+  set(A ? A.canvas : $('#cA'), 'opacity', oA.toFixed(3)); set(A ? A.canvas : $('#cA'), 'transform', `scale(${(1.06 - 0.06 * eo(sm(T.win0, T.win1 + 0.1, q))).toFixed(4)})`);
+  /* the room settles in from 1.06, then pushes slowly toward its small wall unit as the room film plays */
+  const rp0 = sm(T.d1, T.room1 + 0.6, q), push = 1 + ((CFG.roomPush || 1) - 1) * io3(rp0), kB = (1.06 - 0.06 * io3(d1)) * push;
+  let roomXf = null;
+  if (B) { const pts = CFG.callouts.room[portrait ? 'm' : 'd'], ia = B.aspect(), DW = Math.max(SW, SH * ia), DH = Math.max(SH, SW / ia), [ru, rv] = at(pts, sm(T.d1, T.room1, q) * (B.N - 1));
+    roomXf = { k: kB, ox: SW / 2 + (ru - 0.5) * DW, oy: SH / 2 + (rv - 0.5) * DH };
+    set($('#cB'), 'transformOrigin', `${roomXf.ox.toFixed(1)}px ${roomXf.oy.toFixed(1)}px`); }
+  set($('#cB'), 'opacity', oB.toFixed(3)); set($('#cB'), 'transform', `scale(${kB.toFixed(4)})`);
+  set($('#cC'), 'opacity', oC.toFixed(3)); set($('#cC'), 'transform', `scale(${(1.08 - 0.08 * io3(d2)).toFixed(4)})`);
+  const op = sm(T.orbit0, T.orbit1, q), rp = sm(T.d1, T.room1, q), cp = sm(T.d2, T.cop1, q);
+  if (A) {
+    const t0 = performance.now();
+    if (oA > 0) A.draw(op, d1 > 0 ? 64 * io3(d1) : 0);
+    if (oB > 0 || (d1 > 0 && d1 < 1)) B.draw(d1 < 1 ? 0 : rp, d1 < 1 ? 36 * (1 - sm(0.3, 1, d1)) : d2 > 0 ? 128 * io3(d2) : 0);
+    if (oC > 0) C.draw(cp, 56 * (1 - sm(0.35, 1, d2)));
+    const dt = performance.now() - t0; if (dt > probe.worst) probe.worst = dt;
+    const cur = oC > 0.5 ? C : oB > 0.5 ? B : A; probe.frame = cur.frame; probe.film = cur.key; probe.draws = A.draws + B.draws + C.draws;
+    /* callouts ride the orbit while it is sharp */
+    placeCallouts('A', op * (A.N - 1), q > T.orbit0 && d1 < 0.15 && x <= 0);
+    placeCallouts('B', rp * (B.N - 1), d1 > 0.9 && d2 < 0.12 && x <= 0, roomXf);
+    const fi = cur.frame, lab = cur === A ? 'Around the heat pump' : cur === B ? 'The room it serves' : 'The copper line';
+    const tcs = `${cur === A ? '01' : cur === B ? '02' : '03'} · ${String(Math.max(0, fi)).padStart(3, '0')}/${String(cur.N - 1).padStart(3, '0')}`;
+    if (tcs !== lastTc) { lastTc = tcs; tc.textContent = tcs; }
+    if (lab !== lastReel) { lastReel = lab; reelT.textContent = lab; }
+  }
+  /* d. know-how captions and the reel line; the grade darkens only under words */
+  const intro = q > T.orbit0 - 0.05 && q < T.orbit0 + 0.5, room = q > T.d1 + 0.15 && q < T.room1 - 0.1, copper = q > T.d2 - 0.55 && q < T.cop1 - 0.15;
+  kc(kIntro, intro, q >= T.orbit0 + 0.5); kc(kCopper, copper, q >= T.cop1 - 0.15);
+  const ui = sm(T.win1 - 0.1, T.orbit0 + 0.1, q) * (1 - sm(0, 0.4, x));
+  set(reel, 'opacity', (ui * 0.9).toFixed(3)); set(grade, 'opacity', (ui * (intro || room || copper ? 1 : 0.55)).toFixed(3));
+}
+function painUpdate(y) {
+  const vh = G.V, rel0 = y - G.pTop, SHp = G.sh, R = G.pH - SHp;
+  if (rel0 < -vh * 1.2 || rel0 > G.pH + vh) { G.painDark = false; return; }
+  const d = io3(clamp((rel0 + 0.12 * vh) / (0.85 * vh)));
+  const c = io3(clamp((rel0 - (R - 1.0 * vh)) / (0.9 * vh)));
+  const Td = SHp * (1 - 1.4 * d), dEdge = clamp(Td + 0.2 * SHp, 0, SHp);
+  const Tc = -1.15 * SHp * (1 - c), cEdge = clamp(Tc + 1.075 * SHp, 0, SHp);
+  set(plDark, 'transform', `translateY(${Td.toFixed(1)}px)`); set(plCool, 'transform', `translateY(${Tc.toFixed(1)}px)`);
+  set(phLt, 'clipPath', `inset(0 0 ${(SHp - dEdge).toFixed(1)}px 0)`); set(phDk, 'clipPath', `inset(${dEdge.toFixed(1)}px 0 0 0)`);
+  set(phWrap, 'clipPath', cEdge > 0 ? `inset(${cEdge.toFixed(1)}px 0 0 0)` : 'none'); set(phCl, 'clipPath', `inset(0 0 ${(SHp - cEdge).toFixed(1)}px 0)`);
+  const out = io3(clamp(c / 0.35)), inn = io3(clamp((c - 0.35) / 0.55));
+  set(phWrap, 'opacity', out ? (1 - out).toFixed(3) : ''); set(phWrap, 'transform', out ? `translateY(${(-26 * out).toFixed(1)}px)` : '');
+  set(phClT, 'opacity', inn.toFixed(3)); set(phClT, 'transform', `translateY(${(-30 * (1 - inn)).toFixed(1)}px)`);
+  G.painDark = dEdge < 38 && cEdge < 38 && rel0 > -vh && rel0 < G.pH;
+  if (!sdt) { const p = clamp((y + vh - G.trTop) / G.trH); pcs.forEach(el => set(el, 'transform', `translateY(${(p * el._to).toFixed(1)}px)`)); }
+}
+function quoteUpdate(y) { const vh = G.V, s = clamp((y + vh * 0.86 - G.qTop) / (G.qH + vh * 0.3)), lit = s * (qWords.length + 3); qWords.forEach((w, k) => set(w, 'opacity', (0.14 + 0.86 * clamp(lit - k)).toFixed(2))); }
+function traysUpdate(y) {
+  const P = G.trays; if (!P) return; const vh = G.V;
+  const k = P.map(p => { const span = Math.min(p.h, vh * 0.7); return io3(clamp((y - (p.top - p.st - span)) / span)); });
+  P.forEach((p, i) => { let sum = 0; for (let j = i + 1; j < P.length; j++) sum += k[j];
+    set(p.el, 'transform', sum ? `translateY(${(-12 * sum).toFixed(1)}px)` : '');
+    set(p.dim, 'opacity', (0.2 * Math.min(1, sum)).toFixed(3));
+    if (p.n) { set(p.n, 'opacity', (0.15 + 0.85 * k[i]).toFixed(3)); set(p.n, 'transform', `translateY(${(26 * (1 - k[i])).toFixed(1)}px)`); } });
+}
+let lastQ = -2;
+function lockUpdate(y) {
+  const qq = clamp((y - G.aTop) / Math.max(1, G.aH - G.ash), -0.4, 1), q = clamp(qq); if (qq === lastQ) return; lastQ = qq;
+  const t = clamp((qq + 0.3) / 0.9), e = io3(t);
+  set(ice, 'transform', e < 1 ? `translateX(${(-(1 - e) * G.xi).toFixed(2)}px)` : 'none');
+  set(flm, 'transform', e < 1 ? `translateX(${((1 - e) * G.xf).toFixed(2)}px)` : 'none');
+  set(say, 'transform', `translate(-50%,-50%) scale(${e.toFixed(4)})`); set(say, 'opacity', clamp((e - 0.05) / 0.25).toFixed(3));
+  const b = eo(clamp((q - 0.6) / 0.08)); set(sayby, 'opacity', b.toFixed(3)); set(sayby, 'transform', b < 1 ? `translateY(${((1 - b) * 12).toFixed(2)}px)` : 'none');
+  const wv = io3(clamp((q - 0.66) / 0.26)); set(warm, 'transform', wv < 1 ? `translateY(${((1 - wv) * 100).toFixed(3)}%)` : 'none'); set(wline, 'opacity', (1 - clamp((wv - 0.8) / 0.2)).toFixed(3));
+  G.lockLight = (1 - wv) * G.ash < (phoneMQ.matches ? 44 : 52);
+}
+function update() {
+  queued = false;
+  const y = scrollY;
+  if (y === lastY && !dirty) return;
+  if (!HAS_ST) { const ct = clamp(y / M) * 1000; for (const a of anims) a.currentTime = ct; }
+  stageUpdate(y); painUpdate(y); quoteUpdate(y); traysUpdate(y); lockUpdate(y);
+  /* services follow the reader on scroll unless the pointer is over the card */
+  const st = G.svcTop - y, vh = G.V;
+  if (st < vh && st + G.svcH > 0) { const idx = Math.min(6, Math.floor(clamp((vh * 0.4 - st) / (G.svcH * 0.8)) * 7)); if (idx !== svcScrollIdx) { svcScrollIdx = idx; if (!svcHover) setSvc(idx); } }
+  /* header: frosted pill once scrolled; light text over the films and the dark sections */
+  nav.classList.toggle('is-scrolled', y > 8);
+  const line = y + 44, q = probe.q;
+  const inLock = line > G.aTop && line < G.aTop + G.aH && !G.lockLight;
+  const dark = (q > T.win1 - 0.2 && q < T.end - 0.4) || G.painDark || (line > G.statsTop && line < G.statsBot) || inLock || line > G.footTop;
+  nav.classList.toggle('is-dark', !!dark);
+  lastY = y; dirty = false;
+}
+addEventListener('scroll', kick, { passive: true });
+
+let lastW = innerWidth, lastH = innerHeight;
+function full() { placeHero(); fitWord(); placeCards(); build(); WR.delete(filmEl); lastQ = -2; kState = {}; dirty = true; update(); }
+let rz = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => {
+  /* a phone toolbar sliding in or out: keep the sequences, just refit the canvases */
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160 && matchMedia('(pointer: coarse)').matches) { sizeFilms(); dirty = true; kick(); return; }
+  lastW = innerWidth; lastH = innerHeight; full(); }); });
+cutReady.then(() => { measureCut(); full(); goHero(); });
+full();
+document.fonts && document.fonts.ready.then(() => { full(); });
+addEventListener('load', () => { full();
+  /* decode the service and tray photos while the visitor watches the film, so nothing decodes on arrival */
+  setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => $$('img[loading=lazy]').forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); })), 1500); });
+
+/* ?probe shows a readout for checking a real phone and retuning the ORBIT config; never shown to ordinary visitors */
+if (/[?&]probe\b/.test(location.search)) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;font:600 12px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.78);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.body.appendChild(box); let fc = 0, ft = performance.now(), jank = 0, prev = performance.now(), errs = [];
+  addEventListener('error', e => errs.push(e.message));
+  const loop = t => { fc++; if (t - prev > 34) jank++; prev = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  setInterval(() => { const now = performance.now(), fps = Math.round(fc * 1000 / (now - ft)); fc = 0; ft = now; const F = probe.films || {};
+    box.textContent = `film RUNNING  reduce-motion ${probe.rm ? 'on' : 'off'}  timeline ${HAS_ST ? 'scroll' : 'js'}  set ${portrait ? 'm' : 'd'}\n${probe.film} frame ${probe.frame}  q ${probe.q.toFixed(2)}\nloaded ${['A', 'B', 'C'].map(k => F[k] ? F[k].loaded + '/' + F[k].N + (F[k].hd ? '+hd' + F[k].hd : '') : '-').join(' ')}\nscreen ${fps} fps  slow ${jank}  worst ${probe.worst.toFixed(1)}ms` + (probe.err ? '\nERR ' + probe.err : '') + (errs.length ? '\nERR ' + errs.slice(-2).join(' | ') : ''); }, 500);
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Book online | Climate Home Solutions</title>
+<meta name="description" content="Online booking comes with the full site. For now, call or text Climate Home Solutions on (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7191d0">
+<link rel="icon" href="../../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root { --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --flame: #f7701f; --e-out: cubic-bezier(0.16, 1, 0.3, 1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  font-family: var(--font-sans); color: #ffffff; -webkit-font-smoothing: antialiased; overflow-x: clip;
+  background: radial-gradient(circle at 52% 26%, rgb(255 255 255 / 0.24), transparent 36%), linear-gradient(180deg, #6f8fd0 0%, #9cafd6 42%, #dfe3ea 82%, #eceae4 100%);
+}
+a { color: inherit; text-decoration: none; }
+.nav {
+  position: fixed; top: 0; left: 50%; z-index: 10; transform: translate(-50%, 0);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(100% - 96px, 1820px); padding: 16px;
+  background: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 0.32); border-top-color: transparent; border-radius: 0 0 18px 18px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 560; white-space: nowrap; }
+.brand img { height: 30px; width: auto; display: block; }
+.cta { display: inline-flex; align-items: center; min-height: 46px; padding: 0 17px; border-radius: 6px; background: var(--flame); color: #1a0a00; font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform 500ms var(--e-out), box-shadow 500ms var(--e-out); }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgb(247 112 31 / 0.7); }
+:focus-visible { outline: 2px solid #4f74e8; outline-offset: 3px; border-radius: 4px; }
+.cta .s { display: none; }
+main { width: min(100% - 96px, 1820px); margin: 0 auto; padding: 28vh 0 12vh; }
+.k { margin: 0 0 22px; font-size: 12px; font-weight: 620; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 0.92); animation: fade 1s var(--e-out) 0.4s both; }
+h1 { margin: 0; font-size: clamp(72px, 12vw, 220px); font-weight: 200; line-height: 0.88; letter-spacing: -0.035em; }
+.ml { display: block; overflow: hidden; padding: 0.1em 0.06em 0.16em; margin: -0.1em -0.06em -0.16em; }
+.ml + .ml { margin-top: -0.26em; }
+.ml > span { display: block; animation: rise 1.3s var(--e-out) both; animation-delay: calc(0.1s + var(--i) * 0.09s); }
+@keyframes rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+p.l { max-width: 640px; margin: 40px 0 0; color: #141414; font-size: clamp(20px, 1.6vw, 28px); font-weight: 360; line-height: 1.28; letter-spacing: -0.012em; animation: fade 1s var(--e-out) 0.45s both; }
+p.l a { border-bottom: 1px solid rgb(20 20 20 / 0.4); white-space: nowrap; }
+.back { display: inline-flex; align-items: center; gap: 6px; margin-top: 40px; color: #171717; font-size: 14px; font-weight: 650; animation: fade 1s var(--e-out) 0.5s both; }
+.back span { transition: transform 600ms var(--e-out), background-color 600ms var(--e-out), border-color 600ms var(--e-out); }
+.back:hover span:first-child { transform: translate(-2px, 0); background: #c7dcfb; }
+.back:hover span:last-child { border-color: rgb(20 20 20 / 0.5); }
+.back span:last-child { display: inline-flex; align-items: center; min-height: 58px; padding: 0 20px; border: 1px solid rgb(20 20 20 / 0.25); border-radius: 5px; }
+.back span:first-child { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 5px; background: #d8e8ff; }
+@media (max-width: 860px) {
+  .nav { width: calc(100% - 20px); padding: 10px 10px 10px 14px; }
+  .brand span { display: none; }
+  .brand img { height: 26px; }
+  .cta .l { display: none; } .cta .s { display: inline; } .cta { min-height: 42px; font-size: 15px; }
+  main { width: calc(100% - 40px); padding-top: 22svh; }
+  h1 { font-size: 21.4vw; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../"><img src="../../img/mark-roof-snowflake.png" alt="" width="528" height="168"><span>Climate Home Solutions</span></a>
+  <a class="cta" href="tel:+14752284977"><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+</header>
+<main>
+  <p class="k">Book online</p>
+  <h1><span class="ml"><span style="--i:0">Book</span></span><span class="ml"><span style="--i:1">a visit.</span></span></h1>
+  <p class="l">Online booking comes with the full site. For now, call or text <a href="tel:+14752284977">(475) 228-4977</a>.</p>
+  <a class="back" href="../"><span aria-hidden="true">←</span><span>Back to home</span></a>
+</main>
+</body>
+</html>

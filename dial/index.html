@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Climate Home Solutions | Heating &amp; cooling in New Britain, CT</title>
+<meta name="description" content="Heating and cooling for homes in New Britain, Connecticut: boilers, furnaces, heat pumps, mini splits and central air. Call or text (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://climatehomesolutions.com/">
+<meta property="og:title" content="Climate Home Solutions | Heating &amp; cooling in New Britain, CT">
+<meta property="og:description" content="Heating and cooling for homes in New Britain, Connecticut. Call or text (475) 228-4977.">
+<meta property="og:url" content="https://climatehomesolutions.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7191d0">
+<link rel="icon" href="../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/dial-hero-thermostat.webp" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HVACBusiness","@id":"https://climatehomesolutions.com/#business","name":"Climate Home Solutions LLC","url":"https://climatehomesolutions.com/","telephone":"+1-475-228-4977","email":"climatehomesolutions@gmail.com","founder":{"@type":"Person","name":"Aneudy Tavarez"},"address":{"@type":"PostalAddress","addressLocality":"New Britain","addressRegion":"CT","postalCode":"06053","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"07:00","closes":"14:00"}],"sameAs":["https://www.instagram.com/climatehomesolutions/"]},
+{"@type":"WebSite","url":"https://climatehomesolutions.com/","name":"Climate Home Solutions"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When are you open?","acceptedAnswer":{"@type":"Answer","text":"Monday to Friday 7am to 6pm, and Saturday 7am to 2pm."}},
+{"@type":"Question","name":"How do I get a quote?","acceptedAnswer":{"@type":"Answer","text":"Call, text or book online and tell us what's going on. We'll set up a visit."}},
+{"@type":"Question","name":"Do you replace whole systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. New installs and replacements, from the furnace or boiler to the thermostat."}},
+{"@type":"Question","name":"Is a yearly tune-up worth it?","acceptedAnswer":{"@type":"Answer","text":"A good tune-up tightens wiring, checks the controls and start-up, and clears the condensate drain, per ENERGY STAR's maintenance checklist."}}]}
+]}
+</script>
+<style>
+/* Variation I, "Into the thermostat" (Climate Home Solutions, round 4, 2026-12-10).
+   Built only from the parts Bobby loved: AeroCore's landing, services scroller and footer; Shinta's pain stage,
+   "Then you call Aneudy.", the word-by-word Google review and the folder tabs; MVN's logo lock with Paula's quote.
+   One type family (Geist), AeroCore's sky-to-sand band as the spine, one motion grammar:
+   entrances --e-out 0.9–1.4s, scroll-scrubbed moves --e-scrub, staggers 70–90ms. Only transform, opacity and clip-path move.
+   Image method everywhere: EXPOSURE RISE (the picture fades up out of deep shadow while a soft light band crosses it). */
+:root {
+  color-scheme: light;
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --hero-max-width: 1820px;
+  --ink: #121418;
+  --navy: #000b42;
+  --ice2: #8af4ec;
+  --iceblue: #4f74e8;
+  --flame: #f7701f;
+  --ember: #15100d;
+  --night: #0e1115;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-scrub: cubic-bezier(0.65, 0, 0.35, 1);
+  --hair: rgb(20 24 30 / 0.1);
+  --F: clamp(96px, 10.4vw, 196px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #7191d0; }
+body { margin: 0; min-height: 100%; background: #e3c59c; color: #0a0a0a; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button { font: inherit; color: inherit; }
+svg.i { width: 1em; height: 1em; flex: 0 0 auto; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--iceblue); outline-offset: 3px; border-radius: 4px; }
+
+/* masked line rise (every headline on the page) */
+.ml { display: block; overflow: hidden; padding: 0.08em 0 0.16em; margin: -0.08em 0 -0.16em; }
+.ml + .ml { margin-top: -0.24em; }
+.mi { display: block; }
+.eyebrow { margin: 0; color: #2a2620; font-size: clamp(11px, 0.8vw, 13px); font-weight: 650; letter-spacing: 0.2em; line-height: 1.6; text-transform: uppercase; }
+
+/* ================= THE BAND: one fixed gradient, sky at the top of the page, sand by the footer (AeroCore) ================= */
+.thermo { position: fixed; left: 0; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.thermo__band { height: 500%; will-change: transform;
+  background: linear-gradient(180deg, #6f8fd0 0%, #9cafd6 9%, #dfe3ea 18.5%, #e2e8f1 27%, #e9ecef 40%, #eeece7 52%, #f1e9dd 64%, #f0e0c8 76%, #ead3b0 88%, #e3c59c 100%); }
+main { position: relative; z-index: 1; }
+section { scroll-margin-top: 72px; }
+
+/* ================= HEADER (AeroCore: frosted bar, then a frosted pill on scroll) ================= */
+.nav { position: fixed; top: 0; left: 50%; z-index: 100; display: grid; grid-template-columns: minmax(220px, 1fr) auto minmax(180px, 1fr); align-items: center; gap: 32px;
+  width: min(100% - 96px, var(--hero-max-width)); padding: 16px; color: #ffffff; transform: translate(-50%, 0);
+  background-color: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15);
+  border: 1px solid rgb(255 255 255 / 0.3); border-top-color: transparent; border-radius: 0 0 18px 18px;
+  transition: background-color 500ms var(--e-out), color 500ms var(--e-out), transform 700ms var(--e-out), box-shadow 500ms var(--e-out), border-color 500ms var(--e-out), padding 700ms var(--e-out), border-radius 700ms var(--e-out); }
+.nav.is-scrolled { transform: translate(-50%, 14px); background-color: rgb(255 255 255 / 0.62); color: #111111; padding: 10px 12px 10px 24px; border-radius: 40px; border-color: rgb(0 0 0 / 0.07); box-shadow: 0 12px 30px -12px rgb(40 30 10 / 0.12); }
+.nav.is-scrolled.is-dark { background-color: rgb(10 14 26 / 0.36); color: #ffffff; border-color: rgb(255 255 255 / 0.14); box-shadow: none; }
+.brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-width: 0; }
+.brand img { width: auto; height: 30px; }
+.brand__name { font-size: 21px; font-weight: 520; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+.nav__links { display: flex; align-items: center; justify-content: center; gap: clamp(22px, 2.55vw, 44px); font-size: 14px; font-weight: 560; line-height: 20px; white-space: nowrap; }
+.nav__links a { position: relative; opacity: 0.88; transition: opacity 400ms var(--e-out); }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 700ms var(--e-out); }
+.nav__links a:hover { opacity: 1; }
+.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__act { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 17px; border-radius: 6px; font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap;
+  transition: background-color 500ms var(--e-out), transform 500ms var(--e-out), color 500ms var(--e-out), box-shadow 500ms var(--e-out); }
+.cta:hover { transform: translateY(-1px); }
+.cta--call { background: var(--flame); color: #1a0a00; }
+.cta--call:hover { box-shadow: 0 10px 24px -10px rgb(247 112 31 / 0.7); }
+.cta--book { background: rgb(233 240 255 / 0.9); color: #111111; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42); }
+.cta--book:hover { background: #ffffff; }
+.nav.is-scrolled .cta--book { background: #111111; color: #ffffff; box-shadow: none; }
+.nav.is-scrolled .cta--book:hover { background: #2a2a2a; }
+.nav.is-scrolled.is-dark .cta--book { background: rgb(233 240 255 / 0.92); color: #111111; }
+.cta .s, .nav__menu { display: none; }
+.cta svg.i { font-size: 16px; }
+.nav__menu { width: 44px; height: 44px; border: 0; border-radius: 6px; padding: 0; background: transparent; color: inherit; cursor: pointer; align-items: center; justify-content: center; }
+.nav__menu svg { width: 22px; height: 22px; }
+.menu { position: fixed; z-index: 99; left: 16px; right: 16px; top: 84px; padding: 10px 22px 16px; border-radius: 22px; background: rgb(255 255 255 / 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 22px 60px rgb(21 34 34 / 0.14); color: #111111; opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity 400ms var(--e-out), transform 700ms var(--e-out), visibility 0s linear 400ms; }
+.menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 400ms var(--e-out), transform 700ms var(--e-out); }
+.menu a { display: block; padding: 14px 0; border-bottom: 1px solid rgb(0 0 0 / 0.08); font-size: 24px; font-weight: 300; letter-spacing: -0.01em; }
+.menu a:last-child { border-bottom: 0; }
+
+/* ================= THE DIAL: landing + cinematic chapter in one pinned stage =================
+   AeroCore's depth sandwich around the thermostat; the scroll is a camera that pushes into its round display, hands over to the
+   thermo film at a matched framing, keeps pushing into the ring, then the burners film opens through the ring's own circle. */
+.dial { position: relative; z-index: 2; height: 750vh; }
+.dial__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.dial__inner { position: absolute; inset: 0; transform-origin: 50% 30%; will-change: transform, opacity; }
+.dial__glow { position: absolute; inset: 0; background: radial-gradient(circle at 52% 30%, rgb(255 255 255 / 0.26), transparent 38%); pointer-events: none; }
+.dial canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+#thermoCan { z-index: 1; opacity: 0; }
+#burnCan { z-index: 6; opacity: 0; visibility: hidden; }
+/* the only glow in the opening: a thin warm line ON the circle's edge (the element's 100px radius = the clip radius; it extends to 112px
+   so the warmth can spill just outside). closest-side keeps the stops in px of that radius; nothing inside the disc. */
+.halo { position: absolute; left: 0; top: 0; z-index: 7; width: 224px; height: 224px; margin: -112px 0 0 -112px; border-radius: 50%; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(circle closest-side, rgb(255 200 150 / 0) 0%, rgb(255 200 150 / 0) 86.5%, rgb(255 214 170 / 0.75) 89.3%, rgb(255 170 100 / 0.28) 91.5%, rgb(255 150 80 / 0) 96%); }
+.dblur { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; pointer-events: none; }
+.dvig { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 78% 74% at 50% 48%, transparent 48%, rgb(6 6 10 / 0.58) 100%), linear-gradient(0deg, rgb(6 6 10 / 0.5) 0%, rgb(6 6 10 / 0) 34%); }
+.hero__title { position: absolute; top: var(--t1, 168px); left: 4%; z-index: 5; margin: 0; width: 96vw; color: #ffffff; pointer-events: none; transform-origin: 0 50%; will-change: transform, opacity; }
+.hero__eyebrow { margin: 0 0 clamp(14px, 1.3vw, 22px) 0.06em; font-size: clamp(11px, 0.8vw, 13px); font-weight: 620; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; color: rgb(255 255 255 / 0.92); animation: fade-in 1s var(--e-out) 0.45s both; }
+.hero__eyebrow span { display: block; }
+.hero__eyebrow span + span + span { margin-top: 9px; }
+.hero__eyebrow .dot { display: none; }
+.hero__h1 { margin: 0; font-weight: 200; line-height: 0.88; letter-spacing: -0.035em; text-shadow: 0 2px 36px rgb(30 42 74 / 0.2); }
+.hero__title-line { display: block; font-size: var(--F); white-space: nowrap; }
+.dial .mk { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.12em 0.08em 0.18em; margin: -0.12em -0.08em -0.18em; }
+.dial.is-open .mk { overflow: visible; }
+.dial .mk .mi { display: block; animation: line-rise 1.3s var(--e-out) both; animation-delay: calc(0.12s + var(--i) * 0.09s); }
+.hero__title-row { position: absolute; top: var(--t2, 330px); left: 4%; z-index: 3; display: flex; align-items: baseline; gap: var(--gap2, 120px); color: #ffffff; font-weight: 200; line-height: 0.88; letter-spacing: -0.035em;
+  text-shadow: 0 2px 36px rgb(30 42 74 / 0.16); pointer-events: none; translate: var(--x2, 0px) 0; will-change: transform, opacity; }
+.cut { position: absolute; z-index: 4; left: var(--ox, 30%); top: var(--oy, 15%); width: var(--cw, 40%); height: var(--ch, 70%); transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
+.cut img { width: 100%; height: 100%; object-fit: contain; animation: cut-in 1.4s var(--e-out) both; }
+/* a clean, even contact shadow drawn here (the cut-out's keyed shadow was removed): soft, elliptical, low and to the right */
+.cut::before { content: ""; position: absolute; left: 7%; top: 12%; width: 98%; height: 96%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(24 32 66 / 0.30), rgb(24 32 66 / 0.17) 58%, rgb(24 32 66 / 0.06) 82%, rgb(24 32 66 / 0) 100%); animation: fade-in 1.4s var(--e-out) 0.25s both; }
+.cut::after { content: ""; position: absolute; left: 12%; top: 76%; width: 86%; height: 30%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(24 32 66 / 0.18), rgb(24 32 66 / 0) 100%); animation: fade-in 1.4s var(--e-out) 0.3s both; }
+.cut img { position: relative; z-index: 1; }
+.hero__caption { position: absolute; z-index: 5; left: clamp(24px, 3.85vw, 78px); bottom: 30px; bottom: calc(100lvh - 100svh + 30px); display: inline-flex; align-items: center; gap: 22px; max-width: 280px; margin: 0;
+  color: rgb(28 30 40 / 0.78); font-size: 15px; font-weight: 400; line-height: 22px; will-change: opacity; }
+.hero__caption > span { animation: fade-in 1s var(--e-out) 0.5s both; }
+.hero__caption::before { content: ""; display: block; flex: 0 0 1px; width: 1px; height: 44px; background: rgb(42 42 42 / 0.28); }
+.hero__caption .stars { display: block; color: var(--flame); letter-spacing: 0.14em; font-size: 12px; }
+.hero__caption b { font-weight: 600; font-variant-numeric: tabular-nums; }
+@keyframes line-rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cut-in { from { opacity: 0; transform: translateY(4%) scale(1.04); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+/* know-how captions riding the films: one fact per moment, rising out of masks */
+.kh { position: absolute; z-index: 9; left: clamp(24px, 4.5vw, 80px); bottom: clamp(32px, 8vh, 84px); bottom: calc(100lvh - 100svh + clamp(32px, 8svh, 84px)); width: min(560px, calc(100% - 48px)); margin: 0; color: #ffffff; pointer-events: none; }
+.kh__k { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; color: rgb(255 255 255 / 0.72); font-size: 11px; font-weight: 620; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0; transition: opacity 0.6s var(--e-out); }
+.kh__k::before { content: ""; width: 28px; height: 1px; background: rgb(255 255 255 / 0.5); }
+.kh__t { margin: 0; font-size: clamp(23px, 2.05vw, 36px); font-weight: 300; line-height: 1.16; letter-spacing: -0.02em; text-shadow: 0 1px 22px rgb(0 0 0 / 0.3); }
+.kh__t .mi { transform: translateY(160%); transition: transform 1.1s var(--e-out); }
+.kh.is-on .kh__t .mi { transform: none; transition-delay: calc(0.08s + var(--i, 0) * 0.07s); }
+.kh.is-past .kh__t .mi { transform: translateY(-160%); }
+.kh:not(.is-on) .kh__t { text-shadow: none; }
+.kh__src { display: inline-block; margin-top: 14px; color: rgb(255 255 255 / 0.56); font-size: 11.5px; font-weight: 450; letter-spacing: 0.02em; border-bottom: 1px solid rgb(255 255 255 / 0.25); opacity: 0; transition: opacity 0.6s var(--e-out), color 0.5s var(--e-out); }
+.kh.is-on .kh__k, .kh.is-on .kh__src { opacity: 1; transition-delay: 0.25s; }
+.kh.is-on .kh__src { pointer-events: auto; }
+.kh__src:hover { color: #ffffff; }
+
+/* ================= THE PAIN STAGE (Shinta): heat rises as near-black from below, then cool air falls from the top ================= */
+.pain { position: relative; z-index: 3; margin-top: -100vh; margin-top: -100lvh; padding: 0 20px; }
+.pstage { position: sticky; top: 0; height: 100vh; height: 100lvh; z-index: 1; overflow: hidden; margin: 0 -20px; }
+.pstage.cool { z-index: 3; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+.player { position: absolute; left: 0; right: 0; top: 0; height: 140%; will-change: transform; }
+.pl-dark { transform: translateY(100vh); background: linear-gradient(180deg, rgb(21 16 13 / 0) 0%, rgb(21 16 13 / 0.86) 18%, var(--ember) 28.6%, var(--ember) 100%); }
+.pl-dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: radial-gradient(80% 70% at 50% 100%, rgb(122 52 18 / 0.42), rgb(21 16 13 / 0) 70%); }
+.pl-cool { height: 115%; transform: translateY(-115vh); background: linear-gradient(180deg, var(--c0, #e2e8f1) 0%, var(--c1, #e9ecef) 86.96%, rgb(176 226 232 / 0.72) 93%, rgb(138 244 236 / 0) 100%); }
+.ph-wrap { position: absolute; inset: 0; }
+.ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 20px; text-align: center; }
+.ph .h2 { width: min(100%, 860px); margin: 0; font-size: clamp(40px, 4.7vw, 82px); font-weight: 250; line-height: 1.02; letter-spacing: -0.04em; }
+.ph.lt { color: var(--ink); }
+.ph.dk { color: #f4f1ec; clip-path: inset(100% 0 0 0); }
+.ph.cl { color: var(--navy); clip-path: inset(0 0 100% 0); }
+.ph.cl .h2 { width: min(100%, 980px); font-size: clamp(46px, 6vw, 108px); font-weight: 220; }
+.ph.cl .h2 > span { display: block; }
+#phClT { will-change: transform, opacity; }
+.pain-scroll { position: relative; z-index: 2; max-width: 1280px; height: 2250px; margin: 0 auto; }
+.prow { position: relative; height: 360px; }
+.pc { position: absolute; top: 73px; background: #241b16; border: 1px solid rgb(255 255 255 / 0.07); border-radius: 16px; padding: 24px 26px; color: #f4f1ec; will-change: transform; --to: var(--tod); }
+.pc h3 { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.3; letter-spacing: -0.015em; }
+.pain-spacer, .pain-tail { height: 450px; }
+@supports (animation-timeline: view()) {
+  .pain-scroll { view-timeline: --pt block; }
+  .pc { animation: pcDrift linear both; animation-timeline: --pt; animation-range: entry 0% exit 0%; }
+}
+@keyframes pcDrift { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
+
+/* ================= GOOGLE REVIEW (Shinta): words settle from faint to full as you read down ================= */
+.statement { position: relative; z-index: 2; padding: clamp(110px, 10vw, 170px) 20px clamp(120px, 11vw, 180px); }
+.statement figure { width: min(100%, 1040px); margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.statement blockquote { margin: 0; color: var(--ink); font-size: clamp(30px, 3.5vw, 58px); font-weight: 300; line-height: 1.1; letter-spacing: -0.035em; hanging-punctuation: first last; }
+.sq { opacity: 0.14; }
+.statement figcaption { color: var(--ink); font-size: 16px; font-weight: 560; letter-spacing: -0.01em; }
+.statement figcaption span { display: block; margin-top: 6px; color: #5b6170; font-weight: 400; font-size: 14px; }
+
+/* ================= SERVICES SCROLLER (AeroCore): the card follows the reader; the dark band rises over it ================= */
+.capwrap { position: relative; z-index: 2; }
+.caphold { height: 32vh; height: 32svh; }
+.capabilities { position: sticky; top: var(--capTop, 0px); padding: clamp(40px, 5vw, 96px) clamp(16px, 3.8vw, 72px) clamp(32px, 2.6vw, 48px); color: #111111; transform-origin: 50% 70%; will-change: transform, opacity; }
+.capabilities__header { max-width: var(--hero-max-width); margin: 0 auto clamp(26px, 3vw, 48px); }
+.capabilities__header h2, .sechead { max-width: 1320px; margin: 0; color: #111111; font-size: clamp(32px, 3.6vw, 66px); font-weight: 260; line-height: 1.04; letter-spacing: -0.03em; }
+.capabilities__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); max-width: var(--hero-max-width); min-height: clamp(560px, 64vh, 720px); margin: 0 auto; }
+.capabilities__stack { display: grid; grid-template-rows: minmax(210px, 0.74fr) minmax(270px, 1fr); gap: clamp(14px, 1.25vw, 22px); min-width: 0; }
+.cap-card { position: relative; overflow: hidden; border: 1px solid rgb(40 34 24 / 0.08); border-radius: 18px; background: rgb(255 255 255 / 0.64); box-shadow: 0 24px 60px -24px rgb(60 46 24 / 0.16); will-change: transform, opacity; }
+.cap-card__label { position: relative; z-index: 3; color: #7a7f80; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; }
+.svc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+/* exposure rise: a dark frame, the picture fades up out of the shadow, a soft light band crosses it */
+.xr { position: relative; overflow: hidden; background: #07080b; }
+.xr > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.xl { position: absolute; top: 0; bottom: 0; left: -100%; z-index: 2; width: 300%; pointer-events: none; opacity: 0; transform: translateX(-34%); will-change: transform, opacity;
+  background: linear-gradient(100deg, rgb(255 236 214 / 0) 38%, rgb(255 236 214 / 0.26) 46%, rgb(255 246 236 / 0.42) 50%, rgb(255 236 214 / 0.26) 54%, rgb(255 236 214 / 0) 62%); }
+.svc__media { min-height: 100%; }
+.svc__media > img, .svc__brand { opacity: 0; }
+.svc__media > .is-on { opacity: 1; z-index: 1; }
+.svc__media .svc-ba { object-position: 84% 0%; }
+.svc__brand { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; background: radial-gradient(circle at 50% 40%, #13246a 0%, var(--navy) 70%); }
+.svc__brand img { width: 46%; height: auto; }
+.svc__brand img + img { width: 40%; margin-top: -2%; }
+.svc__shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(5 12 14 / 0.32), transparent 30%); pointer-events: none; }
+.svc__media .cap-card__label { position: absolute; top: 24px; left: 24px; color: rgb(255 255 255 / 0.86); }
+.svc__body { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 26px 26px 22px; }
+.svc__now { min-height: 4.8em; margin: 4px 0 0; color: #3a3f41; font-size: clamp(16px, 1.1vw, 19px); font-weight: 340; line-height: 1.45; }
+.svc__now b { display: block; margin-bottom: 10px; color: #111111; font-size: clamp(28px, 2.3vw, 42px); font-weight: 260; line-height: 1.02; letter-spacing: -0.03em; }
+.svc__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+.svc__row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--hair); background: none; font: inherit; text-align: left; cursor: pointer; color: #7a7f80; }
+.svc__row b { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgb(18 35 35 / 0.2); transition: background-color 600ms var(--e-out), transform 600ms var(--e-out); }
+.svc__row strong { color: #3a4242; font-size: clamp(14px, 0.98vw, 16px); font-weight: 480; transition: color 600ms var(--e-out), transform 700ms var(--e-out); }
+.svc__row svg { width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity 500ms var(--e-out), transform 700ms var(--e-out); }
+.svc__row:hover strong { transform: translateX(3px); }
+.svc__row.is-on strong { color: #111111; font-weight: 620; }
+.svc__row.is-on b { background: var(--flame); transform: scale(1.3); }
+.svc__row.is-on svg { opacity: 1; transform: none; }
+.cap-card--quote { display: flex; flex-direction: column; justify-content: space-between; padding: 26px; }
+.cap-card--quote blockquote { margin: clamp(20px, 2.2vw, 32px) 0 18px; color: #22282a; font-size: clamp(20px, 1.55vw, 28px); font-weight: 280; line-height: 1.36; letter-spacing: -0.012em; }
+.hang { margin-left: -0.42em; }
+.cap-card--quote p { margin: 0; color: #111111; font-size: 14px; font-weight: 600; }
+.cap-card--quote p span { color: #7a7f80; font-weight: 450; }
+.cap-card--metric { display: block; min-height: 320px; color: #ffffff; }
+.cap-card--metric .xr { position: absolute; inset: 0; }
+.cap-card__shade { position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgb(5 12 14 / 0.3), transparent 40%), linear-gradient(0deg, rgb(5 12 14 / 0.82), transparent 62%); }
+.cap-card__metric { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 26px; text-shadow: 0 12px 32px rgb(0 0 0 / 0.3); }
+.cap-card__metric strong { font-size: clamp(40px, 3.8vw, 72px); font-weight: 200; line-height: 0.95; letter-spacing: -0.035em; }
+.cap-card__metric span { max-width: 440px; color: rgb(255 255 255 / 0.88); font-size: clamp(15px, 1.02vw, 18px); line-height: 1.45; }
+.cap-card__metric em { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+.cap-card__metric em svg { width: 16px; height: 16px; transition: transform 700ms var(--e-out); }
+.cap-card--metric:hover em svg { transform: translate(3px, -3px); }
+.stats { position: relative; z-index: 80; padding: clamp(56px, 6vw, 110px) clamp(16px, 3.8vw, 72px) clamp(60px, 6vw, 110px); border-radius: 32px;
+  background: radial-gradient(circle at 82% 10%, rgb(113 145 208 / 0.2), transparent 36%), radial-gradient(circle at 12% 96%, rgb(232 190 130 / 0.13), transparent 34%), linear-gradient(180deg, #101315 0%, #17181a 100%); color: #f7f8f8; }
+.stats__header { max-width: var(--hero-max-width); margin: 0 auto clamp(36px, 4.5vw, 76px); }
+.stats__header h2 { margin: 0; color: #f7f8f8; font-size: clamp(32px, 3.6vw, 66px); font-weight: 260; line-height: 1.04; letter-spacing: -0.03em; }
+.stats__figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: var(--hero-max-width); margin: 0 auto; }
+.stats__fig { position: relative; padding: 0 20px 24px 0; }
+.stats__fig strong { display: block; color: #ffffff; font-size: clamp(54px, 5.8vw, 108px); font-weight: 200; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.stats__fig span { display: block; max-width: 280px; margin-top: 14px; color: rgb(247 248 248 / 0.6); font-size: clamp(14px, 1.02vw, 17px); font-weight: 420; line-height: 1.38; }
+.stats__fig i { position: absolute; right: 16px; bottom: 0; left: 0; height: 1px; background: rgb(255 255 255 / 0.14); }
+.stats__fig i b { position: absolute; inset: -1px 0; background: linear-gradient(90deg, #7191d0, #c9b48f 70%, #e8c79a); transform-origin: left; }
+
+/* ================= KNOW-HOW: Shinta's folder tabs, pushed home like trays ================= */
+.know { position: relative; z-index: 2; padding: clamp(80px, 8vw, 150px) 20px 60px; }
+.know-head { width: min(100%, 1060px); margin: 0 auto; padding: 0 0 34px; }
+.know-head .eyebrow { margin-bottom: 18px; }
+.kt { position: sticky; top: max(118px, calc(50vh - 316px)); padding-bottom: 14vh; z-index: 1; }
+.kt-c { width: min(100%, 1060px); margin: 0 auto; position: relative; }
+.fold { position: relative; height: 33px; }
+.tab { position: absolute; bottom: -2px; width: 25%; height: 35px; border: 0; border-radius: 8px 24px 0 0; padding: 9px 18px; text-align: left; white-space: nowrap; overflow: hidden; color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; }
+.kt-card { position: relative; display: flex; gap: 40px; padding: 36px; border-radius: 32px; height: min(600px, calc(100vh - 220px)); overflow: hidden; color: var(--ink); }
+.kt-card.first { border-top-left-radius: 0; }
+.kt-card.last { border-top-right-radius: 0; }
+.kt-dim { position: absolute; inset: 0; z-index: 3; background: #0d1422; opacity: 0; pointer-events: none; border-radius: inherit; }
+.kt-l { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.kt-fig { display: block; font-size: clamp(88px, 10vw, 168px); font-weight: 160; line-height: 0.86; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.kt-fig small { font-size: 0.34em; font-weight: 260; letter-spacing: -0.02em; margin-left: 0.12em; }
+.kt-line { max-width: 470px; margin: 0; font-size: clamp(22px, 1.9vw, 30px); font-weight: 300; line-height: 1.22; letter-spacing: -0.02em; }
+.kt-src { display: inline-block; margin-top: 18px; color: #565c66; font-size: 12px; font-weight: 450; border-bottom: 1px solid rgb(20 24 30 / 0.22); transition: color 500ms var(--e-out), border-color 500ms var(--e-out); }
+.kt-src:hover { color: var(--ink); border-color: var(--ink); }
+.kt-img { position: relative; z-index: 1; width: 46%; max-width: 478px; height: 100%; border-radius: 24px; flex: none; }
+.tabrow { display: none; }
+
+/* ================= WHAT IT COSTS (short) ================= */
+.cost { position: relative; z-index: 2; padding: clamp(90px, 9vw, 160px) 0 clamp(110px, 10vw, 190px); }
+.grid2 { display: grid; grid-template-columns: minmax(240px, 0.95fr) minmax(0, 2fr); column-gap: clamp(56px, 8vw, 170px); width: min(100% - 96px, var(--hero-max-width)); margin: 0 auto; }
+.grid2 > .eyebrow { grid-column: 1; align-self: start; }
+.g-main { grid-column: 2; min-width: 0; }
+.g-main h2 { margin: 0; max-width: 1080px; color: #141414; font-size: clamp(30px, 2.9vw, 54px); font-weight: 250; line-height: 1.1; letter-spacing: -0.025em; }
+.g-main > p { margin: 20px 0 0; color: #5a554c; font-size: clamp(18px, 1.25vw, 23px); font-weight: 360; line-height: 1.35; }
+.g-main > p a, .faq dd a { color: #141414; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 700ms var(--e-out); white-space: nowrap; }
+.g-main > p a:hover, .faq dd a:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+/* ================= LOGO LOCK (MVN): ice from the left, flame from the right, Paula's words grow between and lock ================= */
+.lock { position: relative; z-index: 2; height: 2800px; }
+.lock .stick { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; z-index: 1; }
+.sbg { position: absolute; inset: 0; background: var(--night); }
+.warm { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: var(--warmgrad, #ecd9bb); transform: translateY(100%); will-change: transform; }
+.warm i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--flame); }
+.say { position: absolute; left: 50%; top: 50%; z-index: 2; width: 78%; max-width: 1100px; margin: 0; transform: translate(-50%, -50%) scale(0); opacity: 0; mix-blend-mode: difference; color: #fafafa; text-align: center; will-change: transform; }
+.say blockquote { margin: 0; font-size: clamp(30px, 3.8vw, 62px); font-weight: 300; line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+.say .oq { margin-left: -0.42em; }
+.say .cq { margin-right: -0.42em; }
+.say figcaption { margin-top: 24px; font-size: 16px; font-weight: 520; letter-spacing: -0.01em; opacity: 0; }
+.lk { position: absolute; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.lk.ice { bottom: calc(50% + var(--g, 150px)); }
+.lk.fl { top: calc(50% + var(--g, 150px)); }
+.lk img { height: auto; will-change: transform; }
+.lk.ice img { width: min(560px, 44vw); transform: translateX(-1600px); }
+.lk.fl img { width: min(469px, 36.8vw); transform: translateX(1600px); }
+#bwarm { position: fixed; left: 0; top: 0; width: 6px; height: 6px; z-index: 1; opacity: 0.02; pointer-events: none; }
+#bwarm i { position: absolute; inset: 0; background: var(--night); }
+#bwarm b { position: absolute; inset: 0; background: #fafafa; mix-blend-mode: difference; will-change: transform; }
+
+/* ================= MORE REVIEWS (AeroCore's review rows, on the warm band) ================= */
+.reviews { position: relative; z-index: 2; padding: clamp(90px, 8vw, 150px) 0 0; }
+.rv-rows { display: grid; gap: clamp(30px, 3.6vh, 48px); margin-top: clamp(34px, 3.4vw, 60px); }
+.rv { display: grid; grid-template-columns: minmax(170px, 0.3fr) minmax(0, 1fr); align-items: start; gap: clamp(18px, 2vw, 34px); }
+.rv__who strong, .rv__who span { display: block; }
+.rv__who strong { color: #141414; font-size: clamp(15px, 1.05vw, 18px); font-weight: 620; line-height: 1.2; }
+.rv__who span { margin-top: 6px; color: #6b655a; font-size: clamp(12px, 0.84vw, 14px); line-height: 1.35; }
+.rv__who .stars { display: inline; color: var(--flame); letter-spacing: 0.12em; font-size: 11px; margin: 0 4px 0 0; }
+.rv__q { position: relative; margin: 0; padding-bottom: 22px; }
+.rv__q p { margin: 0; color: #22201c; font-size: clamp(18px, 1.4vw, 25px); font-weight: 300; line-height: 1.45; letter-spacing: -0.01em; }
+.rv__q i { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, rgb(113 145 208 / 0.7) 0%, #a9b9d9 45%, #e2b77a 100%); transform-origin: left; }
+
+/* ================= WHERE WE WORK + QUESTIONS ================= */
+.close { position: relative; z-index: 2; color: #161616; }
+.close__block { padding: clamp(80px, 8vw, 150px) 0 0; }
+.close__block:last-child { padding-bottom: clamp(80px, 8vw, 150px); }
+.mapf { position: relative; margin-top: clamp(30px, 3vw, 52px); aspect-ratio: 16 / 6; border-radius: 6px; }
+.mapf .xr { position: absolute; inset: 0; border-radius: 6px; }
+.mapf img { object-position: 50% 50%; }
+.mapf__pin { position: absolute; left: 50%; top: 50%; z-index: 3; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 0 6px rgb(247 112 31 / 0.25), 0 0 0 1px #fff inset; }
+.mapf__lbl { position: absolute; left: calc(50% + 22px); top: 50%; z-index: 3; transform: translateY(-50%); color: #ffffff; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 1px 12px rgb(0 0 0 / 0.5); white-space: nowrap; }
+.mapf__lbl span { display: block; font-size: 11px; font-weight: 450; opacity: 0.8; letter-spacing: 0.06em; }
+.faq { position: relative; margin: 0; padding: 0; }
+.faq > i, .faq__item > i { position: absolute; left: 0; right: 0; height: 1px; background: rgb(40 30 14 / 0.14); transform-origin: left; }
+.faq > i { top: 0; }
+.faq__item > i { bottom: 0; }
+.faq__item { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 56px); padding: clamp(22px, 2vw, 32px) 0; }
+.faq dt { color: #141414; font-size: clamp(19px, 1.35vw, 24px); font-weight: 340; line-height: 1.25; letter-spacing: -0.012em; }
+.faq dd { margin: 0; color: #5a554c; font-size: clamp(16px, 1.05vw, 18px); font-weight: 400; line-height: 1.6; }
+
+/* ================= FOOTER (AeroCore: black, giant wordmark in the warm end colour) ================= */
+.site-footer { position: relative; z-index: 3; overflow: hidden; border-radius: 32px 32px 0 0; background: #000000; color: #ffffff; }
+.site-footer__inner { width: min(100% - 96px, var(--hero-max-width)); margin: 0 auto; padding: clamp(60px, 5.5vw, 100px) 0 clamp(18px, 2vw, 34px); }
+.site-footer__top { display: grid; grid-template-columns: minmax(320px, 1.4fr) repeat(2, minmax(150px, 0.42fr)); gap: clamp(28px, 4vw, 76px); min-height: clamp(200px, 20vw, 280px); }
+.site-footer__top h2 { max-width: 680px; margin: 0; color: #ffffff; font-size: clamp(34px, 3.5vw, 62px); font-weight: 200; line-height: 1.06; letter-spacing: -0.03em; }
+.site-footer__top h2 a { white-space: nowrap; transition: color 600ms var(--e-out); }
+.site-footer__top h2 a:hover { color: #e8cfa8; }
+.site-footer__nav { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 1.3vw, 20px); }
+.site-footer__nav p { margin: 0 0 4px; color: rgb(255 255 255 / 0.5); font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.site-footer__nav a { color: rgb(255 255 255 / 0.86); font-size: 16px; font-weight: 560; line-height: 1.25; transition: color 500ms var(--e-out), transform 600ms var(--e-out); }
+.site-footer__nav a:hover { color: #ffffff; transform: translateX(3px); }
+.site-footer__brand { display: flex; align-items: center; width: 100%; min-width: 0; margin-top: clamp(18px, 3vw, 46px); color: #e8cfa8; }
+.site-footer__mark { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; width: clamp(64px, 8.4vw, 162px); margin-right: clamp(14px, 1.6vw, 28px); }
+.site-footer__mark img { width: 100%; height: auto; }
+.site-footer__mark img + img { width: 84%; margin-top: -4%; }
+.site-footer__word { display: block; flex: 1 1 auto; min-width: 0; overflow: hidden; padding: 0.06em 0 0.1em; margin: -0.06em 0 -0.1em; font-size: clamp(58px, 12.6vw, 240px); font-weight: 720; letter-spacing: -0.055em; line-height: 0.82; white-space: nowrap; }
+.site-footer__word .ch { display: inline-block; will-change: transform; }
+.site-footer__legal { margin-top: clamp(18px, 1.8vw, 28px); color: rgb(255 255 255 / 0.48); font-size: 12px; line-height: 1.35; }
+.site-footer__legal p { margin: 0; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1180px) {
+  .grid2 { grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.7fr); column-gap: clamp(36px, 5vw, 72px); width: min(100% - 48px, var(--hero-max-width)); }
+  .g-main h2 { font-size: clamp(27px, 3.4vw, 40px); }
+  .nav { grid-template-columns: auto 1fr auto; width: min(100% - 48px, var(--hero-max-width)); }
+  .nav__links { gap: 20px; }
+  .brand__name { display: none; }
+}
+@media (max-width: 1080px) {
+  .capabilities__grid { grid-template-columns: 1fr; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .svc { min-height: 600px; }
+}
+@media (max-width: 980px) {
+  .site-footer__inner { width: min(100% - 48px, var(--hero-max-width)); }
+  .site-footer__top { grid-template-columns: 1fr 1fr; }
+  .site-footer__top h2 { grid-column: 1 / -1; }
+  .faq__item { grid-template-columns: 1fr; gap: 8px; }
+  .rv { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 860px) {
+  .nav { grid-template-columns: 1fr auto; padding: 10px 10px 10px 14px; gap: 10px; }
+  .nav.is-scrolled { padding: 8px 8px 8px 16px; }
+  .nav__links { display: none; }
+  .nav__menu { display: inline-flex; }
+  .cta .l { display: none; }
+  .cta .s { display: inline; }
+  .cta { min-height: 42px; padding: 0 14px; font-size: 15px; }
+  :root { --F: clamp(72px, 21.4vw, 150px); }
+  .hero__title { left: 5%; width: 90vw; }
+  .hero__eyebrow { margin-bottom: 50px; font-size: 10.5px; letter-spacing: 0.12em; white-space: nowrap; }
+  .dial .mk.w { display: block; width: max-content; }
+  .dial .mk.w + .mk.w { margin-top: -0.3em; }
+  .hero__eyebrow span, .hero__eyebrow .dot { display: inline; }
+  .hero__eyebrow span + span + span { margin-top: 0; }
+  .hero__title-row { left: auto; right: 5%; flex-direction: column; align-items: flex-end; gap: 0; }
+  .hero__caption { top: calc(var(--t1) + 25px); bottom: auto; left: 5%; max-width: none; color: rgb(255 255 255 / 0.94); font-size: 15px; }
+  .hero__caption::before { display: none; }
+  .hero__caption .stars { display: inline; margin-right: 6px; }
+  .kh { left: 22px; right: 22px; width: auto; }
+  .kh__t { font-size: 23px; line-height: 1.2; }
+  .grid2 { display: flex; flex-direction: column; width: min(100% - 48px, var(--hero-max-width)); }
+  .g-main { margin-top: 18px; }
+  .lock { height: 2300px; }
+  .say { width: 86%; }
+  .say figcaption { font-size: 15px; margin-top: 16px; }
+  .lk.ice img { width: 80vw; }
+  .lk.fl img { width: 67vw; }
+}
+@media (max-width: 809.98px) {
+  .ph .h2 { max-width: 350px; font-size: 38px; }
+  .ph.cl .h2 { font-size: 46px; max-width: 360px; }
+  .pain-scroll { height: 2110px; }
+  .prow { height: 338px; }
+  .pc { padding: 18px 20px; --to: var(--tom); }
+  .pc h3 { font-size: 18px; }
+  .pain-spacer, .pain-tail { height: 422px; }
+  .statement blockquote { font-size: 29px; line-height: 1.14; }
+  .statement figure { gap: 22px; }
+  .know { padding: 96px 20px 40px; }
+  .know-head { padding-bottom: 22px; }
+  .kt { position: relative; top: auto; padding-bottom: 0; display: none; }
+  .kt.on { display: block; }
+  .fold { display: none; }
+  .tabrow { display: flex; height: 35px; align-items: flex-end; overflow: clip; }
+  .tabrow button { flex: 1; min-width: 0; height: 30px; margin-bottom: -5px; border: 0; border-radius: 8px 16px 0 0; padding: 7px 2px 0; font-size: 10.5px; line-height: 16px; letter-spacing: 0.06em; font-weight: 650; text-transform: uppercase; white-space: nowrap; color: var(--ink); cursor: pointer; transform-origin: 50% 100%; transition: transform 0.7s var(--e-out); }
+  .tabrow button[aria-selected="true"] { transform: translateY(-5px); }
+  .kt-card { flex-direction: column; height: auto; padding: 22px; gap: 18px; border-radius: 24px; }
+  .kt-l { display: block; }
+  .kt-fig { font-size: 84px; margin-bottom: 14px; }
+  .kt-line { font-size: 21px; }
+  .kt-src { margin-top: 12px; }
+  .kt-img { width: 100%; max-width: none; height: 210px; border-radius: 16px; }
+}
+@media (max-width: 760px) {
+  .capabilities__header { margin-bottom: 22px; }
+  .svc { grid-template-columns: 1fr; grid-template-rows: 172px auto; min-height: 0; }
+  .svc__body { gap: 12px; }
+  .svc__row { min-height: 38px; }
+  .capabilities__stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 12px; }
+  .cap-card--quote { padding: 16px; }
+  .cap-card--quote blockquote { margin: 12px 0 10px; font-size: 15.5px; line-height: 1.36; }
+  .cap-card--quote p { font-size: 13px; }
+  .cap-card--metric { min-height: 230px; }
+  .cap-card__metric { padding: 16px; gap: 6px; }
+  .cap-card__metric strong { font-size: 28px; }
+  .cap-card__metric span { font-size: 13.5px; }
+  .cap-card__metric em { font-size: 11px; }
+  .cap-card__label { font-size: 9.5px; letter-spacing: 0.16em; }
+  .svc__media .cap-card__label { top: 16px; left: 16px; }
+  .svc__media .svc-ba { object-position: 50% 78%; }
+  .stats { border-radius: 24px; }
+  .stats__figs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+  .site-footer { border-radius: 24px 24px 0 0; }
+  .mapf { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) {
+  .nav { width: calc(100% - 20px); }
+  .brand img { height: 26px; }
+  .grid2, .site-footer__inner { width: min(100% - 32px, var(--hero-max-width)); }
+  .capabilities { padding-top: 36px; padding-bottom: 40px; }
+  .capabilities__header h2, .stats__header h2, .sechead { font-size: clamp(29px, 8.4vw, 40px); }
+  .svc__body { padding: 18px 18px 14px; }
+  .svc__now { min-height: 5.6em; margin: 0; font-size: 15px; line-height: 1.42; }
+  .svc__now b { margin-bottom: 6px; font-size: 27px; }
+  .stats__fig { padding-right: 6px; }
+  .stats__fig strong { font-size: 52px; }
+  .stats__fig span { font-size: 13px; }
+  .site-footer__top { grid-template-columns: 1fr 1fr; min-height: auto; }
+  .site-footer__nav a { font-size: 15px; }
+  .site-footer__word { font-size: 15.2vw; }
+  .site-footer__mark { width: 14vw; margin-right: 10px; }
+  .g-main h2 { font-size: clamp(26px, 7.4vw, 34px); }
+}
+</style>
+</head>
+<body>
+<div class="thermo" aria-hidden="true"><div class="thermo__band" id="band"></div></div>
+<div id="bwarm" aria-hidden="true"><i></i><b></b></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="./" aria-label="Climate Home Solutions, home">
+    <img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168">
+    <span class="brand__name">Climate Home Solutions</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#services">Services</a><a href="#know">Know-how</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__act">
+    <a class="cta cta--call" href="tel:+14752284977"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+    <a class="cta cta--book" href="book/"><span class="l">Book online</span><span class="s">Book</span></a>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#services">Services</a><a href="#know">Know-how</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <!-- THE DIAL: landing, then the camera pushes into the thermostat's display, into the thermo film, and through the ring into the burners -->
+  <section class="dial" id="top" aria-labelledby="hero-title">
+    <div class="dial__stage" id="dstage">
+      <div class="dial__inner" id="dinner">
+        <div class="dial__glow" id="dglow" aria-hidden="true"></div>
+        <canvas id="thermoCan" aria-hidden="true"></canvas>
+        <div class="hero__title-row" id="hRow" aria-hidden="true">
+          <span class="hero__title-line"><span class="mk"><span class="mi" style="--i:2">Cool all</span></span></span>
+          <span class="hero__title-line"><span class="mk"><span class="mi" style="--i:3">summer.</span></span></span>
+        </div>
+        <div class="cut" id="hCut"><img id="cutImg" src="../img/dial-hero-thermostat.webp" alt="A round thermostat with a warm, glowing display" width="2208" height="2209" fetchpriority="high"></div>
+        <div class="hero__title" id="hTitle">
+          <p class="hero__eyebrow"><span>Heating &amp; cooling</span><span class="dot"> · </span><span>New Britain, Connecticut</span></p>
+          <h1 class="hero__h1" id="hero-title" aria-label="Warm all winter. Cool all summer."><span class="hero__title-line hero__title-line--one" aria-hidden="true"><span class="w mk"><span class="mi" style="--i:0">Warm all</span></span> <span class="w mk"><span class="mi" style="--i:1">winter.</span></span></span></h1>
+        </div>
+        <p class="hero__caption" id="hCap"><span><span class="stars" aria-hidden="true">★★★★★</span><b id="rate">5.0</b> on Google from 7 reviews</span></p>
+        <canvas id="burnCan" role="img" aria-label="A scroll-controlled film: the camera pushes into a thermostat's glowing display on a plaster wall at dawn, then a furnace's burners light up inside the ring"></canvas>
+        <img class="dblur" id="dblur" alt="" aria-hidden="true" width="1280" height="720" decoding="async">
+        <div class="halo" id="halo" aria-hidden="true"></div>
+        <div class="dvig" id="dvig" aria-hidden="true"></div>
+        <!-- know-how captions: facts from ../../research/hvac-knowledge.md (T1, U6a, U6c, U6d), general education, never claims about the company -->
+        <div class="kh" data-k="0"><p class="kh__k">The thermostat</p><p class="kh__t" data-klines>Turn your thermostat back 7–10°F for 8 hours a day to save up to 10% a year.</p><a class="kh__src" href="http://web.archive.org/web/20251203230239/https://www.energy.gov/energysaver/programmable-thermostats" target="_blank" rel="noopener">Source: U.S. DOE Energy Saver</a></div>
+        <div class="kh" data-k="1"><p class="kh__k">Before the flame</p><p class="kh__t" data-klines>Before any flame, a fan purges the burners and a pressure switch confirms the draft.</p><a class="kh__src" href="https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81" target="_blank" rel="noopener">Source: Bryant furnace manual</a></div>
+        <div class="kh" data-k="2"><p class="kh__k">The flame</p><p class="kh__t" data-klines>A flame sensor must prove the flame within seconds, or the gas shuts off.</p><a class="kh__src" href="https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81" target="_blank" rel="noopener">Source: Bryant furnace manual</a></div>
+        <div class="kh" data-k="3"><p class="kh__k">Then the air</p><p class="kh__t" data-klines>Air starts flowing from the house blower about 25 seconds after the gas opens.</p><a class="kh__src" href="https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81" target="_blank" rel="noopener">Source: Bryant furnace manual</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PAIN STAGE (Shinta): heat rises, the concerns drift past, then cool air falls and "Then you call Aneudy." -->
+  <section class="pain" id="pain" aria-label="Why people call">
+    <div class="pstage" id="pstage">
+      <div class="player pl-dark" id="plDark"></div>
+      <div class="ph-wrap" id="phWrap">
+        <div class="ph lt" id="phLt"><h2 class="h2">It usually starts with a house that doesn't feel right.</h2></div>
+        <div class="ph dk" id="phDk" aria-hidden="true"><p class="h2">It usually starts with a house that doesn't feel right.</p></div>
+      </div>
+    </div>
+    <div class="pstage cool" id="pcool">
+      <div class="player pl-cool" id="plCool"></div>
+      <div class="ph cl" id="phCl"><p class="h2" id="phClT"><span>Then you call Aneudy.</span></p></div>
+    </div>
+    <div class="pain-scroll" id="painScroll">
+      <div class="prow"><div class="pc" style="--tod:300px;--tom:100px" data-d="left:32px;width:384px;top:73px" data-m="left:10px;width:250px;top:31px"><h3>The house hit the 90s and the A/C quit.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:910px;width:321px;top:102px" data-m="left:calc(100% - 250px);width:250px;top:71px"><h3>The boiler stopped without warning.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-300px;--tom:-300px" data-d="left:498px;width:284px;top:102px" data-m="left:33px;width:240px;top:87px"><h3>The furnace won't come on.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:150px;--tom:-200px" data-d="left:138px;width:276px;top:102px" data-m="left:calc(100% - 250px);width:236px;top:91px"><h3>One room never feels right.</h3></div></div>
+      <div class="prow"><div class="pc" style="--tod:-400px;--tom:-100px" data-d="left:865px;width:300px;top:102px" data-m="left:0px;width:236px;top:88px"><h3>You need a quote, fast.</h3></div></div>
+      <div class="pain-spacer"></div>
+    </div>
+    <div class="pain-tail"></div>
+  </section>
+
+  <!-- GOOGLE REVIEW (Shinta's word-by-word reveal): Jaime Garay, word for word (Paula is the logo lock) -->
+  <section class="statement" aria-label="From a Google review">
+    <figure>
+      <p class="eyebrow" data-rise>Google review</p>
+      <blockquote id="quote">“My old boiler stopped working suddenly, so I called Aneudy. He came the same day to assess the situation but I had to get a new one. The next day, he replaced it. He worked fast and efficiently.”</blockquote>
+      <figcaption data-rise>Jaime Garay<span>a year ago</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- SERVICES SCROLLER (AeroCore) -->
+  <div class="capwrap" id="capwrap">
+    <section class="capabilities" id="services" aria-labelledby="services-title">
+      <div class="capabilities__header"><h2 id="services-title" data-lines>Everything that keeps your home comfortable.</h2></div>
+      <div class="capabilities__grid">
+        <article class="cap-card svc" id="svc" data-lift="0">
+          <div class="svc__media xr" id="svcMedia">
+            <img class="is-on" src="../img/bryant-condenser-deck.jpg" alt="A Bryant central air condenser beside a deck, installed by Climate Home Solutions" width="750" height="1000" loading="lazy" style="object-position:50% 72%">
+            <img src="../img/gas-boiler-basement.jpg" alt="A gas boiler with new copper piping in a basement" width="1290" height="1549" loading="lazy" style="object-position:50% 55%">
+            <img src="../img/furnace-white-basement.jpg" alt="Two furnaces with new ductwork in a white stone basement" width="750" height="1000" loading="lazy" style="object-position:60% 62%">
+            <img src="../img/heat-pump-fenced.jpg" alt="A heat pump outdoor unit behind a fence" width="1290" height="1565" loading="lazy" style="object-position:40% 30%">
+            <img src="../img/mini-split-indoor.jpg" alt="A ductless mini split on a green wall" width="750" height="1000" loading="lazy" style="object-position:50% 30%">
+            <div class="svc__brand" aria-hidden="true"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img src="../img/mark-flame.png" alt="" width="442" height="132"></div>
+            <img src="../img/before-after-pipes.jpg" alt="Old corroded boiler piping before, and the clean replacement after" class="svc-ba" width="1000" height="872" loading="lazy">
+            <i class="xl" id="svcXl"></i>
+            <div class="svc__shade"></div>
+            <span class="cap-card__label">Services</span>
+          </div>
+          <div class="svc__body">
+            <p class="svc__now" id="svcNow" aria-live="polite"><b>Air conditioning</b><span>New central air, replacements and repairs, so the house stays cool when it's in the 90s.</span></p>
+            <ul class="svc__list">
+              <li><button class="svc__row is-on" type="button" data-i="0"><b></b><strong>Air conditioning</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              <li><button class="svc__row" type="button" data-i="1"><b></b><strong>Boilers</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              <li><button class="svc__row" type="button" data-i="2"><b></b><strong>Furnaces</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              <li><button class="svc__row" type="button" data-i="3"><b></b><strong>Heat pumps</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              <li><button class="svc__row" type="button" data-i="4"><b></b><strong>Ductless mini splits</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              <li><button class="svc__row" type="button" data-i="5"><b></b><strong>Thermostats</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+              <li><button class="svc__row" type="button" data-i="6"><b></b><strong>Repairs and maintenance</strong><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button></li>
+            </ul>
+          </div>
+        </article>
+        <div class="capabilities__stack">
+          <article class="cap-card cap-card--quote" data-lift="1">
+            <span class="cap-card__label">Google review</span>
+            <blockquote><span class="hang">“</span>Aneudy did a good job installing Bryant unit (furnace, condenser, thermostat, etc) and it looks really good.”</blockquote>
+            <p>I M <span>· Local Guide</span></p>
+          </article>
+          <a class="cap-card cap-card--metric" href="sms:+14752284977" data-lift="2">
+            <div class="xr" data-xr><img src="../img/navien-and-furnace.jpg" alt="A wall-hung Navien unit and furnace with neat copper piping, installed by Climate Home Solutions" width="750" height="1000" loading="lazy" style="object-position:50% 38%"><i class="xl"></i></div>
+            <div class="cap-card__shade" aria-hidden="true"></div>
+            <div class="cap-card__metric"><strong>Prefer to text?</strong><span>Send a photo of your system and what it's doing.</span><em>Text us <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8z"/></svg></em></div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <div class="caphold" aria-hidden="true"></div>
+    <section class="stats" id="stats" aria-labelledby="stats-title">
+      <div class="stats__header"><h2 id="stats-title" data-lines>What you can count on.</h2></div>
+      <div class="stats__figs" id="figs">
+        <div class="stats__fig" data-rise><strong data-count="7">7</strong><span>services, boilers to mini splits</span><i><b></b></i></div>
+        <div class="stats__fig" data-rise><strong data-count="3">3</strong><span>fuels: gas, oil, electric</span><i><b></b></i></div>
+        <div class="stats__fig" data-rise><strong data-count="6">6</strong><span>days a week</span><i><b></b></i></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- KNOW-HOW (Shinta's folder tabs as trays). Facts: ../../research/hvac-knowledge.md (H1+H2, U2, D1, X6). General education, not company claims. -->
+  <section class="know" id="know" aria-labelledby="know-title">
+    <div class="know-head"><p class="eyebrow" data-rise>Know-how</p><h2 class="sechead" id="know-title" data-lines>A little HVAC, in plain words.</h2></div>
+    <div class="kt-c tabrow" role="tablist" aria-label="Know-how topics" id="tabrow">
+      <button role="tab" id="tb-1" aria-controls="kt-1" aria-selected="true" data-i="0" style="background:#dbe6f6">Cooling</button>
+      <button role="tab" id="tb-2" aria-controls="kt-2" aria-selected="false" data-i="1" style="background:#f1e0c6">Heating</button>
+      <button role="tab" id="tb-3" aria-controls="kt-3" aria-selected="false" data-i="2" style="background:#e9edf1">Air</button>
+      <button role="tab" id="tb-4" aria-controls="kt-4" aria-selected="false" data-i="3" style="background:#ffffff">Upkeep</button>
+    </div>
+    <div id="kts">
+      <div class="kt on" id="kt-1" role="tabpanel" aria-labelledby="tb-1"><div class="kt-c">
+        <div class="fold"><button class="tab" type="button" data-i="0" style="left:0;background:#dbe6f6">01&nbsp;&nbsp;Cooling</button></div>
+        <div class="kt-card first" style="background:#dbe6f6">
+          <div class="kt-l"><span class="kt-fig">3×</span><div><p class="kt-line">A heat pump moves heat instead of making it, indoors out in summer, and gives up to three times the heat energy of the electricity it uses.</p><a class="kt-src" href="https://www.energystar.gov/products/air_source_heat_pumps" target="_blank" rel="noopener">Source: ENERGY STAR</a></div></div>
+          <div class="kt-img xr"><img src="../img/dial-know-cooling.jpg" alt="Two central air condensers on pads beside a house" width="1100" height="1292" loading="lazy" style="object-position:50% 70%"><i class="xl"></i></div>
+          <span class="kt-dim"></span>
+        </div></div></div>
+      <div class="kt" id="kt-2" role="tabpanel" aria-labelledby="tb-2"><div class="kt-c">
+        <div class="fold"><button class="tab" type="button" data-i="1" style="left:25%;background:#f1e0c6">02&nbsp;&nbsp;Heating</button></div>
+        <div class="kt-card" style="background:#f1e0c6">
+          <div class="kt-l"><span class="kt-fig">95¢</span><div><p class="kt-line">A 95% furnace turns 95 cents of each fuel dollar into heat. The federal minimum turns 80 cents.</p><a class="kt-src" href="http://web.archive.org/web/20251204085950/https://www.energy.gov/energysaver/furnaces-and-boilers" target="_blank" rel="noopener">Source: U.S. DOE Energy Saver</a></div></div>
+          <div class="kt-img xr"><img src="../img/dial-know-heating.jpg" alt="A wall-hung combi boiler with copper piping on a plywood wall" width="1100" height="1212" loading="lazy" style="object-position:50% 40%"><i class="xl"></i></div>
+          <span class="kt-dim"></span>
+        </div></div></div>
+      <div class="kt" id="kt-3" role="tabpanel" aria-labelledby="tb-3"><div class="kt-c">
+        <div class="fold"><button class="tab" type="button" data-i="2" style="left:50%;background:#e9edf1">03&nbsp;&nbsp;Air &amp; comfort</button></div>
+        <div class="kt-card" style="background:#e9edf1">
+          <div class="kt-l"><span class="kt-fig">20–30<small>%</small></span><div><p class="kt-line">Typical ducts lose 20–30% of the air they move through leaks, holes and loose joints.</p><a class="kt-src" href="https://www.energystar.gov/saveathome/heating-cooling/duct-sealing" target="_blank" rel="noopener">Source: ENERGY STAR</a></div></div>
+          <div class="kt-img xr"><img src="../img/dial-know-air.jpg" alt="A furnace under a silver insulated supply duct in a basement" width="808" height="1600" loading="lazy" style="object-position:50% 45%"><i class="xl"></i></div>
+          <span class="kt-dim"></span>
+        </div></div></div>
+      <div class="kt" id="kt-4" role="tabpanel" aria-labelledby="tb-4"><div class="kt-c">
+        <div class="fold"><button class="tab" type="button" data-i="3" style="left:75%;background:#ffffff">04&nbsp;&nbsp;Upkeep</button></div>
+        <div class="kt-card last" style="background:#ffffff">
+          <div class="kt-l"><span class="kt-fig">10<small> and </small>15</span><div><p class="kt-line">Consider replacing a heat pump or AC over 10 years old, and a furnace or boiler over 15.</p><a class="kt-src" href="https://www.energystar.gov/saveathome/heating-cooling/replace" target="_blank" rel="noopener">Source: ENERGY STAR</a></div></div>
+          <div class="kt-img xr"><img src="../img/dial-know-upkeep.jpg" alt="A furnace with new ductwork rising to the joists" width="750" height="1000" loading="lazy" style="object-position:50% 55%"><i class="xl"></i></div>
+          <span class="kt-dim"></span>
+        </div></div></div>
+    </div>
+  </section>
+
+  <!-- WHAT IT COSTS (short) -->
+  <section class="cost" id="cost" aria-labelledby="cost-title">
+    <div class="grid2">
+      <p class="eyebrow" data-rise>What it costs</p>
+      <div class="g-main"><h2 id="cost-title" data-lines>Every home is different, so every job gets its own quote.</h2></div>
+    </div>
+  </section>
+
+  <!-- LOGO LOCK (MVN): the ice half from the left, the flame from the right; Paula's words grow between them and lock -->
+  <section class="lock" id="lock" aria-label="What a customer said">
+    <div class="stick" id="stick">
+      <div class="sbg" id="sbg" aria-hidden="true"></div>
+      <div class="warm" id="warm" aria-hidden="true"><i></i></div>
+      <div class="lk ice" aria-hidden="true"><img id="ice" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"></div>
+      <figure class="say" id="say"><blockquote><span class="oq">“</span>Aneudy Tavarez answered his phone on a Saturday and came the next day on a Sunday morning.<span class="cq">”</span></blockquote><figcaption id="sayby">Paula Pressman, Google review</figcaption></figure>
+      <div class="lk fl" aria-hidden="true"><img id="flm" src="../img/mark-flame.png" alt="" width="442" height="132"></div>
+    </div>
+  </section>
+
+  <!-- MORE REVIEWS -->
+  <section class="reviews" id="reviews" aria-labelledby="rev-title">
+    <div class="grid2">
+      <p class="eyebrow" data-rise>Reviews</p>
+      <div class="g-main">
+        <h2 id="rev-title" data-lines>More from Google.</h2>
+        <div class="rv-rows">
+          <article class="rv" data-rise><div class="rv__who"><strong>Nora Peck</strong><span><span class="stars" aria-label="5 stars">★★★★★</span>6 months ago</span></div>
+            <blockquote class="rv__q"><p><span class="hang">“</span>He came that day and had a quote to me within 24 business hours. His pricing was better than the other quotes I got and priced a better unit.”</p><i data-draw></i></blockquote></article>
+          <article class="rv" data-rise><div class="rv__who"><strong>Yabreisy Martinez</strong><span><span class="stars" aria-label="5 stars">★★★★★</span>a year ago</span></div>
+            <blockquote class="rv__q"><p><span class="hang">“</span>I recently had a new heating system installed and maintenance done on my machines. Aneudy provided an excellent, professional and efficient service.”</p><i data-draw></i></blockquote></article>
+          <article class="rv" data-rise><div class="rv__who"><strong>Rosa Hernadez</strong><span><span class="stars" aria-label="5 stars">★★★★★</span>a year ago</span></div>
+            <blockquote class="rv__q"><p><span class="hang">“</span>Had AC unit installed for a very reasonable price. Will refer to family and friends.”</p><i data-draw></i></blockquote></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-label="Where we work and questions">
+    <div class="grid2 close__block" id="area">
+      <p class="eyebrow" data-rise>Where we work</p>
+      <div class="g-main">
+        <h2 data-lines>Based in New Britain, Connecticut.</h2>
+        <p data-rise>Not sure we reach your town? <a href="sms:+14752284977">Text us</a> and ask.</p>
+        <!-- TODO(service-area map): replace with the Google Flow satellite map of the real coverage (skill references/service-area-map.md) once Bobby confirms the towns. -->
+        <div class="mapf" role="img" aria-label="New Britain, Connecticut">
+          <div class="xr" data-xr><img src="../img/dial-map.jpg" alt="" width="1600" height="600" loading="lazy"><i class="xl"></i></div>
+          <span class="mapf__pin" aria-hidden="true"></span><span class="mapf__lbl" aria-hidden="true">New Britain, CT<span>41.66° N · 72.78° W</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid2 close__block" id="faq">
+      <p class="eyebrow" data-rise>Questions</p>
+      <dl class="g-main faq"><i data-draw></i>
+        <div class="faq__item" data-rise><dt>When are you open?</dt><dd>Monday to Friday 7am to 6pm, and Saturday 7am to 2pm.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>How do I get a quote?</dt><dd>Call, text or <a href="book/">book online</a> and tell us what's going on. We'll set up a visit.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Do you replace whole systems?</dt><dd>Yes. New installs and replacements, from the furnace or boiler to the thermostat.</dd><i data-draw></i></div>
+        <div class="faq__item" data-rise><dt>Is a yearly tune-up worth it?</dt><dd>A good tune-up tightens wiring, checks the controls and start-up, and clears the condensate drain (<a href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist" target="_blank" rel="noopener">ENERGY STAR</a>).</dd><i data-draw></i></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <h2 data-rise>Call or text<br><a href="tel:+14752284977">(475) 228-4977</a></h2>
+      <nav class="site-footer__nav" aria-label="Pages"><p>Pages</p><a href="#services">Services</a><a href="#know">Know-how</a><a href="book/">Book online</a></nav>
+      <nav class="site-footer__nav" aria-label="Reach us"><p>Reach us</p><a href="mailto:climatehomesolutions@gmail.com">Email</a><a href="https://www.instagram.com/climatehomesolutions/" target="_blank" rel="noopener">Instagram</a></nav>
+    </div>
+    <a class="site-footer__brand" href="#top" aria-label="Climate Home Solutions, back to top">
+      <span class="site-footer__mark" aria-hidden="true"><img src="../img/mark-roof-snowflake.png" alt="" width="528" height="168" loading="lazy"><img src="../img/mark-flame.png" alt="" width="442" height="132" loading="lazy"></span>
+      <span class="site-footer__word" id="fword" aria-hidden="true">Climate Home</span>
+    </a>
+    <div class="site-footer__legal"><p>© 2026 Climate Home Solutions LLC · New Britain, CT</p></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+/* =====================================================================================================
+   DIAL CONFIG: everything about the cinematic chapter that depends on the media lives here.
+   Retune these numbers when the real 4K cut-out and the real thermo film land (see NOTES.md, "Retuning the ring").
+   Open the page with ?probe to see the configured rings drawn over the film.
+   ===================================================================================================== */
+const DIAL = {
+  /* Where the round display ring sits inside the hero cut-out, as fractions of the cut-out image (x, y of its width/height;
+     r = ring radius as a fraction of its width). body = the silhouette's left/right edges at mid height (for the depth sandwich).
+     "round" is measured on ../img/dial-hero-thermostat.webp (the 4K cut-out, keyed shadow removed, cropped square to the disc);
+     "tall" only applies if a tall placeholder ever comes back. */
+  cutout: {
+    round: { x: 0.4998, y: 0.499, r: 0.365, body: [0.02, 0.98] },
+    tall: { x: 0.5, y: 0.47, r: 0.15, body: [0.25, 0.87] },
+  },
+  /* Where the glowing ring sits in the thermo film, per film progress (0 = frame 0, 1 = frame 119): [progress, x, y, r],
+     x, y as fractions of the frame and r = ring radius as a fraction of the frame WIDTH. Fitted to the orange ring every 6 frames
+     of the real film (2026-12-11): a straight push-in, centre steady at the middle, the ring stays round. Same fractions for the HD set. */
+  ring: {
+    d: [[0.000, 0.4997, 0.4995, 0.0714], [0.050, 0.4995, 0.4995, 0.0741], [0.101, 0.4995, 0.4993, 0.0779], [0.151, 0.4995, 0.4992, 0.0822], [0.202, 0.4995, 0.4992, 0.0880], [0.252, 0.4994, 0.4990, 0.0938], [0.303, 0.4994, 0.4988, 0.1008], [0.353, 0.4994, 0.4986, 0.1075], [0.403, 0.4993, 0.4983, 0.1153], [0.454, 0.4993, 0.4979, 0.1226], [0.504, 0.4993, 0.4976, 0.1312], [0.555, 0.4992, 0.4973, 0.1399], [0.605, 0.4992, 0.4971, 0.1504], [0.655, 0.4991, 0.4971, 0.1614], [0.706, 0.4993, 0.4977, 0.1756], [0.756, 0.4994, 0.4987, 0.1910], [0.807, 0.4993, 0.5000, 0.2120], [0.857, 0.4993, 0.5004, 0.2341], [0.908, 0.4996, 0.5005, 0.2545], [0.958, 0.4996, 0.5005, 0.2632], [1.000, 0.4996, 0.5003, 0.2633]],
+    m: [[0.000, 0.5000, 0.4999, 0.2259], [0.050, 0.4996, 0.4998, 0.2341], [0.101, 0.4996, 0.4997, 0.2462], [0.151, 0.4996, 0.4996, 0.2599], [0.202, 0.4999, 0.4994, 0.2780], [0.252, 0.4996, 0.4994, 0.2967], [0.303, 0.4995, 0.4990, 0.3189], [0.353, 0.4997, 0.4988, 0.3399], [0.403, 0.5000, 0.4985, 0.3644], [0.454, 0.4988, 0.4983, 0.3873], [0.504, 0.4986, 0.4979, 0.4149], [0.555, 0.4984, 0.4977, 0.4419], [0.605, 0.4980, 0.4975, 0.4756], [0.655, 0.4974, 0.4973, 0.5099], [0.706, 0.4974, 0.4979, 0.5555], [0.756, 0.4981, 0.4989, 0.6042], [0.807, 0.4987, 0.5002, 0.6702], [0.857, 0.4986, 0.5007, 0.7396], [0.908, 0.4992, 0.5007, 0.8036], [0.958, 0.4998, 0.5006, 0.8313], [1.000, 0.4998, 0.5006, 0.8316]],
+  },
+  zoomMax: 1.3,      /* the most the page may enlarge a thermo frame (keeps the film sharp; the film's own push does the rest) */
+  handoff: 1.15,     /* the cut-out's ring grows this much (x its resting size) before the film takes over at the same framing */
+  fill: 0.94,        /* "the ring fills the screen": the push stops once the ring's diameter reaches this share of the short side (phones stop earlier) */
+  burnerSoft: 16,    /* how soft the burners start inside the ring (downscale factor of the blur) */
+  /* the chapter's timeline, in screens of scroll (6.5 screens). The film starts at the first frame whose ring can match the cut-out's
+     ring within zoomMax (phones: frame 0; desktop: the wall is still in view), and ends on the close-up of the ring (frames 108–119 hold). */
+  t: { zoom: [0, 0.9], xfade: [0.55, 0.8], cutOut: [0.72, 0.95], push: [0.9, 2.85], open: [2.55, 3.05], grow: [3.05, 3.75], burn: [3.45, 5.6], exit: [5.7, 6.5] },
+  T: 6.5,
+  /* burner pick 2a: igniter glows first, brief orange tips, then steady blue */
+  captions: [[1.15, 2.5], [2.95, 3.75], [3.85, 4.75], [4.85, 5.62]],
+  manifest: '../img/films-r4.json', thermo: 'r4-thermo', burner: 'r4-burner',
+};
+
+const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpExp = (a, b, t) => a * Math.pow(b / a, t);
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+const io3 = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const smooth = t => t * t * (3 - 2 * t);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const phoneMQ = matchMedia('(max-width: 860px)'), trayMQ = matchMedia('(max-width: 809.98px)');
+const root = document.documentElement;
+const E_SCRUB = 'cubic-bezier(.65,0,.35,1)', E_OUT = 'cubic-bezier(.16,1,.3,1)';
+const W = new Map(); /* last written value per element+property: skip unchanged writes */
+const set = (el, prop, v) => { let k = W.get(el); if (!k) W.set(el, k = {}); if (k[prop] === v) return; k[prop] = v; el.style[prop] = v; };
+let dirty = true;
+
+/* ---------- menu (phones) ---------- */
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { menu.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.querySelector('.m1').setAttribute('d', open ? 'M6 6l12 12' : 'M4 8h16'); menuBtn.querySelector('.m2').setAttribute('d', open ? 'M18 6L6 18' : 'M4 16h16'); };
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- hero entrance (CSS animations from first style) + true rating count-up (ledger: 5.0 from 7 reviews) ---------- */
+const dial = $('#top'), title = $('#hTitle'), row = $('#hRow'), cut = $('#hCut'), cutImg = $('#cutImg'), cap = $('#hCap'), glow = $('#dglow');
+setTimeout(() => dial.classList.add('is-open'), 1900);
+const rate = $('#rate'); { const t0 = performance.now() + 500; rate.textContent = '0.0';
+  const f = t => { const p = clamp((t - t0) / 1100); rate.textContent = (5 * easeOutCubic(p)).toFixed(1); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+
+/* ---------- hero placement: the depth sandwich around the cut-out, sized by its natural aspect ratio ---------- */
+const D = { top: 0, L: 1, SW: 1, SH: 1, rest: { x: 0, y: 0, r: 1 }, box: { ox: 0, oy: 0, cw: 1, ch: 1 }, cfg: DIAL.cutout.tall };
+function placeHero() {
+  const Wd = innerWidth, H = $('#dstage').clientHeight || innerHeight, ph = Wd <= 860;
+  const ar = cutImg.naturalWidth && cutImg.naturalHeight ? cutImg.naturalWidth / cutImg.naturalHeight : (+cutImg.getAttribute("width") / +cutImg.getAttribute("height"));
+  const cfg = D.cfg = ar > 0.8 && ar < 1.25 ? DIAL.cutout.round : DIAL.cutout.tall;
+  const round = cfg === DIAL.cutout.round;
+  const boxW = ph ? Wd * (round ? 0.8 : 0.86) : Math.min(Wd * (round ? 0.36 : 0.46), 820), boxH = ph ? H * (round ? 0.42 : 0.56) : H * (round ? 0.7 : 0.82);
+  const cw = Math.min(boxW, boxH * ar), ch = cw / ar;
+  root.style.removeProperty('--F');
+  let F = parseFloat(getComputedStyle($('.hero__title-line--one')).fontSize);
+  let ox = (Wd - cw) / 2, oy;
+  const eb = title.querySelector('.hero__eyebrow').offsetHeight;
+  if (ph) {
+    const t1 = Math.max(78, H * 0.1); root.style.setProperty('--t1', t1 + 'px');
+    const l1top = t1 + eb + 50, l1h = F * 0.88 * 2, t2 = l1top + l1h + F * 0.04;
+    root.style.setProperty('--t2', t2 + 'px');
+    oy = Math.max(t2 + F * 0.88 * 2 - F * 0.14, H - ch - H * (round ? 0.05 : -0.04));
+    row.style.setProperty('--gap2', '0px'); root.style.setProperty('--x2', '0px');
+  } else {
+    oy = round ? Math.max(H * 0.19, (H - ch) / 2 + H * 0.07) : Math.max(140, H * 0.17);
+    const bL = ox + cw * cfg.body[0], bR = ox + cw * cfg.body[1];
+    const a0 = row.children[0].getBoundingClientRect().width / F, b0 = row.children[1].getBoundingClientRect().width / F, l0 = $('.hero__title-line--one').scrollWidth / F;
+    F = Math.min(F, (Wd * 0.98 - bR - 4) / b0, (bL - Wd * 0.04) / Math.max(0.1, a0 - 0.1), Wd * 0.92 / l0);
+    root.style.setProperty('--F', F.toFixed(1) + 'px');
+    const t1 = oy + ch * (round ? 0.04 : 0.06); root.style.setProperty('--t1', (t1 - eb - 18) + 'px');
+    const t2 = Math.max(oy + ch * (round ? 0.44 : 0.38), t1 + F * 0.96); root.style.setProperty('--t2', t2 + 'px');
+    const left = Wd * 0.04, a = row.children[0].getBoundingClientRect().width, b = row.children[1].getBoundingClientRect().width;
+    const x2 = Math.max(0, bL - left - a + F * 0.12); root.style.setProperty('--x2', x2 + 'px');
+    const gap = Math.max(F * 0.3, Math.min(Wd * 0.98 - left - x2 - a - b, (bR + 4) - (left + x2 + a)));
+    row.style.setProperty('--gap2', gap + 'px');
+  }
+  root.style.setProperty('--ox', ox + 'px'); root.style.setProperty('--oy', oy + 'px'); root.style.setProperty('--cw', cw + 'px'); root.style.setProperty('--ch', ch + 'px');
+  D.box = { ox, oy, cw, ch };
+  D.rest = { x: ox + cfg.x * cw, y: oy + cfg.y * ch, r: cfg.r * cw };
+}
+
+/* ---------- footer wordmark: as large as its row allows; split into letters for the closing rise ---------- */
+const fword = $('#fword');
+fword.innerHTML = [...fword.textContent].map(c => c === ' ' ? ' ' : `<span class="ch">${esc(c)}</span>`).join('');
+function fitWord() { fword.style.fontSize = ''; const cw = fword.clientWidth, sw = fword.scrollWidth; if (sw > cw) fword.style.fontSize = (parseFloat(getComputedStyle(fword).fontSize) * cw / sw * 0.985).toFixed(1) + 'px'; }
+
+/* ---------- headlines split into masked lines (re-split when the width changes) ---------- */
+function splitLines(el) {
+  const txt = el._src || (el._src = el.textContent.trim().replace(/\s+/g, ' '));
+  el.innerHTML = txt.split(' ').map(w => `<span class="wd">${esc(w)}</span>`).join(' ');
+  const lines = []; let cur = [], top = null;
+  for (const w of el.children) { const t = w.offsetTop; if (top !== null && Math.abs(t - top) > 3) { lines.push(cur); cur = []; } top = t; cur.push(w.textContent); }
+  lines.push(cur);
+  el.innerHTML = lines.map((l, i) => `<span class="ml"><span class="mi" style="--i:${i}">${l.map(esc).join(' ')}</span></span>`).join('');
+}
+
+/* =====================================================================================================
+   FILMS: canvas frame sequences, the scroll is the playhead (never a <video>; they run with Reduce Motion on).
+   Counts and folders come from the manifest at runtime. Coarse to fine; an HD layer swaps in when the manifest lists one.
+   The thermo film is a camera push: nearest frame. The burners are a locked camera: neighbouring frames blend.
+   ===================================================================================================== */
+const dstage = $('#dstage'), dinner = $('#dinner'), tcan = $('#thermoCan'), bcan = $('#burnCan'), tctx = tcan.getContext('2d'), bctx = bcan.getContext('2d');
+const halo = $('#halo'), dvig = $('#dvig'), khs = $$('.kh');
+const tiny = document.createElement('canvas'), tny = tiny.getContext('2d'), tiny2 = document.createElement('canvas'), tny2 = tiny2.getContext('2d');
+let portrait = innerHeight > innerWidth, dpr = 1;
+const FILM = { thermo: null, burner: null };
+const fname = (pat, i) => pat.replace(/%0(\d)d/, (_, w) => String(i).padStart(+w, '0'));
+function makeFilm(entry, fallbackDir) {
+  const e = entry || { n: 120, d: fallbackDir + '-d', m: fallbackDir + '-m', pattern: 'f%03d.jpg' };
+  return { n: +e.n, dirs: { d: e.d, m: e.m }, hd: e.hd || null, pattern: (WEBP && e.webpPattern) || e.pattern || 'f%03d.jpg', endblur: e.endblur || null,
+    frames: [], hdf: [], loaded: 0, hdLoaded: 0, set: '', id: 0, done: false, hdStarted: false };
+}
+/* base set, coarse to fine (key frames first, then every 8th, 4th, 2nd, 1st); the HD layer only after the base sets are in */
+function startFilm(f, then) {
+  if (!f) return; const setK = portrait ? 'm' : 'd'; if (f.set === setK) { if (f.done && then) then(); return; }
+  f.set = setK; const id = ++f.id; f.frames = new Array(f.n); f.hdf = new Array(f.n); f.loaded = 0; f.hdLoaded = 0; f.done = false; f.hdStarted = false;
+  const base = '../img/' + f.dirs[setK] + '/';
+  (async () => {
+    await loadFrame(f, id, 0, f.frames, base, f.pattern); await loadFrame(f, id, f.n - 1, f.frames, base, f.pattern);
+    for (const st of [8, 4, 2, 1]) { const q = []; for (let i = 0; i < f.n; i += st) if (!f.frames[i]) q.push(i); for (let k = 0; k < q.length; k += 6) { if (id !== f.id) return; await Promise.all(q.slice(k, k + 6).map(i => loadFrame(f, id, i, f.frames, base, f.pattern))); } }
+    f.done = true; if (then) then();
+  })();
+}
+async function startHD(f) {
+  if (!f || !f.hd || f.hdStarted || !f.done) return; const setK = f.set, dir = f.hd[setK]; if (!dir) return; f.hdStarted = true;
+  const id = f.id, hb = '../img/' + dir + '/', pat = f.hd.pattern || f.pattern;
+  for (const st of [4, 2, 1]) { const q = []; for (let i = 0; i < f.n; i += st) if (!f.hdf[i]) q.push(i); for (let k = 0; k < q.length; k += 4) { if (id !== f.id) return; await Promise.all(q.slice(k, k + 4).map(i => loadFrame(f, id, i, f.hdf, hb, pat))); } }
+}
+const loadFrame = (f, id, i, arr, b, pat) => new Promise(res => { if (arr[i]) return res(); const im = new Image(); im.decoding = 'async'; im.src = b + fname(pat, i);
+  im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (id === f.id) { arr[i] = im; if (arr === f.frames) f.loaded++; else f.hdLoaded++; dirty = true; kick(); } res(); }); im.onerror = res; });
+const frameAt = (f, i) => { if (!f) return null; if (f.hdf[i]) return f.hdf[i]; if (f.frames[i]) return f.frames[i]; for (let d = 1; d < f.n; d++) { if (f.frames[i - d]) return f.frames[i - d]; if (f.frames[i + d]) return f.frames[i + d]; } return null; };
+/* WebP base frames (JPG only where WebP can't be decoded) */
+let WEBP = true;
+const webpOK = new Promise(res => { const im = new Image(); im.onload = () => res(im.width === 1); im.onerror = () => res(false); im.src = 'data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA='; });
+/* the film in view first (thermo), then the next (burners); then their HD layers in the same order */
+const loadOrder = () => startFilm(FILM.thermo, () => startFilm(FILM.burner, async () => { await startHD(FILM.thermo); await startHD(FILM.burner); }));
+const endblurImg = $('#dblur');
+Promise.all([webpOK, fetch(DIAL.manifest).then(r => r.json()).catch(() => ({}))]).then(([ok, m]) => {
+  WEBP = ok;
+  FILM.thermo = makeFilm(m[DIAL.thermo], 'film-' + DIAL.thermo); FILM.burner = makeFilm(m[DIAL.burner], 'film-' + DIAL.burner);
+  loadOrder(); setEndblur();
+  dirty = true; kick();
+});
+/* the burners' pre-blurred last frame (baked file): the chapter dissolves into it as it steps back (opacity only, no live filter) */
+function setEndblur() { const B = FILM.burner; if (!B || !B.endblur) return; const src = '../img/' + B.endblur[portrait ? 'm' : 'd']; if (endblurImg.getAttribute('src') !== src) endblurImg.src = src; }
+function sizeCanvases() {
+  const sw = dstage.clientWidth, sh = dstage.clientHeight; D.SW = sw; D.SH = sh;
+  dpr = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(sw, sh, 1));
+  const cw = Math.round(sw * dpr), chh = Math.round(sh * dpr);
+  for (const c of [tcan, bcan]) if (c.width !== cw || c.height !== chh) { c.width = cw; c.height = chh; }
+  tiny.width = Math.max(8, Math.round(cw / 4)); tiny.height = Math.max(8, Math.round(chh / 4));
+  tiny2.width = Math.max(4, Math.round(cw / DIAL.burnerSoft)); tiny2.height = Math.max(4, Math.round(chh / DIAL.burnerSoft));
+  const nowP = innerHeight > innerWidth;
+  if (nowP !== portrait) { portrait = nowP; if (FILM.thermo) { loadOrder(); setEndblur(); } }
+  dirty = true;
+}
+const ringTable = () => DIAL.ring[portrait ? 'm' : 'd'];
+function ringAt(p) { const tb = ringTable(); if (p <= tb[0][0]) return tb[0]; for (let i = 1; i < tb.length; i++) if (p <= tb[i][0]) { const a = tb[i - 1], b = tb[i], k = (p - a[0]) / Math.max(1e-6, b[0] - a[0]); return [p, lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; } return tb[tb.length - 1]; }
+/* the ring's radius on screen (CSS px) at frame progress p when the frame just covers the stage (zoom 1); independent of frame resolution */
+const ringPx = p => ringAt(p)[3] * Math.max(D.SW, D.SH * (portrait ? 720 / 1280 : 1280 / 720));
+/* place the thermo frame at zoom z (>= 1) so its ring lands as close as possible to (cx, cy); returns where the ring actually is */
+function thermoPlace(im, p, cx, cy, z) {
+  const iw = im ? im.naturalWidth : (portrait ? 720 : 1280), ih = im ? im.naturalHeight : (portrait ? 1280 : 720);
+  const [, x, y, r] = ringAt(p), c0 = Math.max(D.SW / iw, D.SH / ih);
+  const S = c0 * Math.max(1, z), dw = iw * S, dh = ih * S;
+  const px = clamp(cx - x * dw, D.SW - dw, 0), py = clamp(cy - y * dh, D.SH - dh, 0);
+  return { iw, ih, S, px, py, ax: px + x * dw, ay: py + y * dh, aR: r * iw * S };
+}
+function drawThermo(im, g) {
+  const sx = -g.px / g.S, sy = -g.py / g.S, sw = D.SW / g.S, sh = D.SH / g.S;
+  tctx.drawImage(im, sx, sy, sw, sh, 0, 0, tcan.width, tcan.height);
+  if (PROBE) { tctx.strokeStyle = '#0f0'; tctx.lineWidth = 2; tctx.beginPath(); tctx.arc(g.ax * dpr, g.ay * dpr, g.aR * dpr, 0, 7); tctx.stroke(); }
+}
+function drawCover(ctx, im, cx, cy, k, alpha) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height, s = Math.max(cw / im.naturalWidth, chh / im.naturalHeight) * k, w = im.naturalWidth * s, h = im.naturalHeight * s;
+  const ox = clamp(cx * dpr - w / 2, cw - w, 0), oy = clamp(cy * dpr - h / 2, chh - h, 0);
+  ctx.globalAlpha = alpha; ctx.drawImage(im, ox, oy, w, h); ctx.globalAlpha = 1;
+}
+
+/* ---------- services: the photo rises out of the shadow for the row you point at, or the row you're reading ---------- */
+const SVC = [
+  ['Air conditioning', "New central air, replacements and repairs, so the house stays cool when it's in the 90s."],
+  ['Boilers', 'Gas and combi boilers replaced, repaired and leak-fixed, in houses and multi-family buildings.'],
+  ['Furnaces', 'Gas and oil furnaces installed or brought back to life, with new ductwork where it’s needed.'],
+  ['Heat pumps', 'Efficient heating and cooling from one outdoor unit, sized and set up for your home.'],
+  ['Ductless mini splits', 'Quiet comfort for rooms the main system doesn’t reach, with no ductwork.'],
+  ['Thermostats', 'New thermostats fitted and set up with your system so it runs when you need it.'],
+  ['Repairs and maintenance', 'Cleaning, tune-ups and fixes that keep the system you have running well.'],
+];
+const svcCard = $('#svc'), svcRows = $$('.svc__row'), svcMedia = [...$('#svcMedia').children].slice(0, 7), svcNow = $('#svcNow'), svcXl = $('#svcXl');
+let svcActive = 0, svcScrollIdx = -1, svcHover = false;
+/* exposure rise, time-based (for a choice the reader makes): the old picture sinks into shadow, the new one rises with a light band */
+function exposeIn(img, xl, delay = 0) {
+  img.getAnimations().forEach(a => a.cancel());
+  img.animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 0.12, offset: 0.3 }, { opacity: 0.6, offset: 0.62 }, { opacity: 1, transform: 'scale(1)' }], { duration: 1500, delay, easing: 'linear', fill: 'backwards' });
+  if (xl) xl.animate([{ opacity: 0, transform: 'translateX(-34%)' }, { opacity: 0.95, offset: 0.45 }, { opacity: 0, transform: 'translateX(34%)' }], { duration: 1600, delay: delay + 60, easing: E_SCRUB });
+}
+function setSvc(i) {
+  if (i === svcActive) return;
+  const old = svcMedia[svcActive], nu = svcMedia[i];
+  old.getAnimations().forEach(a => a.cancel());
+  old.classList.remove('is-on'); old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: E_SCRUB });
+  nu.classList.add('is-on'); exposeIn(nu, svcXl, 180);
+  svcActive = i; svcRows.forEach((r, k) => r.classList.toggle('is-on', k === i));
+  svcNow.innerHTML = `<b>${SVC[i][0]}</b><span>${SVC[i][1]}</span>`;
+  svcNow.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: E_OUT });
+}
+svcRows.forEach(r => { r.addEventListener('mouseenter', () => setSvc(+r.dataset.i)); r.addEventListener('focus', () => setSvc(+r.dataset.i)); r.addEventListener('click', () => setSvc(+r.dataset.i)); });
+svcCard.addEventListener('mouseenter', () => svcHover = true); svcCard.addEventListener('mouseleave', () => svcHover = false);
+
+/* ---------- figures count up when they arrive (true figures only) ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, t0 = performance.now();
+  const f = t => { const p = clamp((t - t0) / 1200); el.textContent = Math.round(to * easeOutCubic(p)); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+}), { threshold: 0.6 });
+$$('[data-count]').forEach(c => { c.textContent = '0'; cio.observe(c); });
+
+/* ---------- the Google review: words settle from faint to full as you read down ---------- */
+const quote = $('#quote');
+quote.innerHTML = quote.textContent.trim().split(/\s+/).map(w => `<span class="sq">${esc(w)}</span>`).join(' ');
+const qWords = $$('#quote .sq');
+
+/* ---------- know-how trays: phones tap a tab to push its tray home ---------- */
+const kts = $$('.kt'), trow = $$('#tabrow button');
+const showKt = i => {
+  if (kts[i].classList.contains('on')) return;
+  kts.forEach((p, k) => p.classList.toggle('on', k === i)); trow.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  const c = kts[i].querySelector('.kt-card'), im = kts[i].querySelector('.kt-img img');
+  c.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: E_OUT });
+  exposeIn(im, kts[i].querySelector('.xl'), 120);
+};
+trow.forEach(b => b.addEventListener('click', () => showKt(+b.dataset.i)));
+$$('.fold .tab').forEach(b => b.addEventListener('click', () => { const p = P.trays && P.trays[+b.dataset.i]; if (p) scrollTo({ top: p.top - p.st + 2, behavior: 'smooth' }); }));
+/* phones: the first tray's photo rises when the section arrives */
+const ktIO = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; ktIO.disconnect(); if (trayMQ.matches) { const on = $('.kt.on'); exposeIn(on.querySelector('.kt-img img'), on.querySelector('.xl'), 100); } }, { threshold: 0.35 });
+ktIO.observe($('#tabrow'));
+
+/* ---------- pain cards: desktop and phone positions (Shinta's layout) ---------- */
+const pcs = $$('.pc');
+const placeCards = () => pcs.forEach(c => { (phoneMQ.matches ? c.dataset.m : c.dataset.d).split(';').forEach(kv => { const i = kv.indexOf(':'); c.style[kv.slice(0, i).trim()] = kv.slice(i + 1).trim(); }); c._to = parseFloat(getComputedStyle(c).getPropertyValue(trayMQ.matches ? '--tom' : '--tod')); });
+const sdt = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+
+/* =====================================================================================================
+   SCRUBBED SEQUENCES on the document scroll timeline (compositor-driven where ScrollTimeline exists; else seeked from one rAF).
+   Geometry is measured once (load, fonts, resize) and turned into keyframe offsets. (AeroCore's engine.)
+   ===================================================================================================== */
+const HAS_ST = typeof ScrollTimeline === 'function';
+let tl = null, anims = [], M = 1;
+const docTop = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+const rel = (el, box) => el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+const capSec = $('#services'), capwrap = $('#capwrap');
+const natTop = el => el.closest('#services') ? G.capTop + rel(el, capSec) : docTop(el);
+function addAnim(el, kf) { const an = HAS_ST ? el.animate(kf, { timeline: tl, fill: 'both' }) : el.animate(kf, { duration: 1000, fill: 'both' }); if (!HAS_ST) { an.pause(); an.currentTime = clamp(scrollY / M) * 1000; } anims.push(an); return an; }
+function mk(el, from, to, s, e, easing = E_SCRUB) {
+  let a = clamp(s / M), b = clamp(e / M);
+  if (b - a < 0.0002) { if (b >= 0.9998) a = b - 0.0002; else b = a + 0.0002; }
+  return addAnim(el, [{ ...from, offset: 0 }, { ...from, offset: a, easing }, { ...to, offset: b }, { ...to, offset: 1 }]);
+}
+function mkMulti(el, prop, pts) {
+  const kf = [{ [prop]: pts[0][1], offset: 0 }]; pts.forEach(([y, v]) => kf.push({ [prop]: v, offset: clamp(y / M) })); kf.push({ [prop]: pts[pts.length - 1][1], offset: 1 });
+  for (let i = 1; i < kf.length; i++) if (kf[i].offset < kf[i - 1].offset) kf[i].offset = kf[i - 1].offset;
+  return addAnim(el, kf);
+}
+/* exposure rise, scroll-scrubbed (reversible): out of deep shadow, then a soft light band crosses */
+function mkExpose(wrap, top, V) {
+  const im = wrap.querySelector('img'), xl = wrap.querySelector('.xl');
+  mkMulti(im, 'opacity', [[top - V * 0.95, '0'], [top - V * 0.72, '0.14'], [top - V * 0.5, '0.62'], [top - V * 0.3, '1']]);
+  mk(im, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }, top - V * 0.95, top - V * 0.2);
+  if (xl) { mk(xl, { transform: 'translateX(-34%)' }, { transform: 'translateX(34%)' }, top - V * 0.78, top - V * 0.22); mkMulti(xl, 'opacity', [[top - V * 0.78, '0'], [top - V * 0.5, '0.95'], [top - V * 0.22, '0']]); }
+}
+
+/* the band's colours, so stages that cover it can hand back to it seamlessly */
+const STOPS = [[0, '#6f8fd0'], [0.09, '#9cafd6'], [0.185, '#dfe3ea'], [0.27, '#e2e8f1'], [0.4, '#e9ecef'], [0.52, '#eeece7'], [0.64, '#f1e9dd'], [0.76, '#f0e0c8'], [0.88, '#ead3b0'], [1, '#e3c59c']].map(([o, h]) => [o, [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))]);
+let BANDPTS = [[0, 0]];
+const gradAt = f => { f = clamp(f); for (let i = 1; i < STOPS.length; i++) if (f <= STOPS[i][0]) { const [o0, c0] = STOPS[i - 1], [o1, c1] = STOPS[i], k = (f - o0) / (o1 - o0); return `rgb(${c0.map((v, j) => Math.round(lerp(v, c1[j], k))).join(' ')})`; } return 'rgb(227 197 156)'; };
+const bandPct = y => { const P2 = BANDPTS; if (y <= P2[0][0]) return P2[0][1]; for (let i = 1; i < P2.length; i++) if (y <= P2[i][0]) { const k = (y - P2[i - 1][0]) / Math.max(1, P2[i][0] - P2[i - 1][0]); return lerp(P2[i - 1][1], P2[i][1], k); } return P2[P2.length - 1][1]; };
+const bandCol = (y, v) => gradAt(v / G.BH - bandPct(y) / 100);
+
+const band = $('#band'), stats = $('#stats'), foot = $('#contact');
+const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll'), plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT'), pcool = $('#pcool');
+const lock = $('#lock'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i'), sbg = $('#sbg');
+const G = {}, P = {};
+function build() {
+  anims.forEach(a => a.cancel()); anims = [];
+  /* the service text box keeps the height of its longest entry, so switching rows never moves the list */
+  svcNow.style.minHeight = ''; let mh = 0;
+  SVC.forEach(([t, d]) => { svcNow.innerHTML = `<b>${t}</b><span>${d}</span>`; mh = Math.max(mh, svcNow.offsetHeight); });
+  svcNow.innerHTML = `<b>${SVC[svcActive][0]}</b><span>${SVC[svcActive][1]}</span>`; svcNow.style.minHeight = mh + 'px';
+  placeCards();
+
+  const V = innerHeight, sc = document.scrollingElement || root;
+  M = Math.max(1, sc.scrollHeight - sc.clientHeight);
+  if (HAS_ST) tl = new ScrollTimeline({ source: sc, axis: 'block' });
+  G.V = V; G.BH = 5 * $('.thermo').clientHeight;
+  sizeCanvases();
+  D.top = docTop(dial); D.L = Math.max(1, dial.offsetHeight - dstage.offsetHeight);
+  G.pTop = docTop(pain); G.pH = pain.offsetHeight; G.sh = pstage.offsetHeight; G.trTop = docTop(ptrack); G.trH = ptrack.offsetHeight;
+  G.qTop = docTop(quote); G.qH = quote.offsetHeight;
+  G.capTop = docTop(capwrap);
+  const capH = capSec.offsetHeight; root.style.setProperty('--capTop', Math.min(24, V - capH) + 'px');
+  G.svcTop = G.capTop + rel(svcCard, capSec); G.svcH = svcCard.offsetHeight;
+  G.statsTop = docTop(stats); G.statsBot = G.statsTop + stats.offsetHeight;
+  G.knowTop = docTop($('#know')); G.costTop = docTop($('#cost'));
+  G.lTop = docTop(lock); G.lH = lock.offsetHeight; G.lsh = stick.offsetHeight;
+  G.revTop = docTop($('#reviews')); G.footTop = docTop(foot);
+  /* the logo lock: gap between the halves follows the quote's height; travel clears the screen */
+  lock.style.setProperty('--g', (say.offsetHeight / 2 + (phoneMQ.matches ? 24 : 34)) + 'px');
+  G.xi = innerWidth / 2 + ice.offsetWidth / 2 + 40; G.xf = innerWidth / 2 + flm.offsetWidth / 2 + 40;
+  /* trays (desktop sticky stack) */
+  if (!trayMQ.matches) { const b = docTop($('#kts')); let acc = 0; P.trays = kts.map(p => { const t = b + acc; acc += p.offsetHeight; return { top: t, st: parseFloat(getComputedStyle(p).top) || 0, h: p.querySelector('.kt-card').offsetHeight, el: p.firstElementChild, dim: p.querySelector('.kt-dim'), img: p.querySelector('.kt-img img'), xl: p.querySelector('.kt-img .xl') }; }); }
+  else { P.trays = null; kts.forEach(p => { p.firstElementChild.style.transform = ''; const im = p.querySelector('.kt-img img'), xl = p.querySelector('.kt-img .xl'); im.style.opacity = ''; im.style.transform = ''; xl.style.opacity = ''; xl.style.transform = ''; }); W.clear(); }
+
+  /* 1. THE BAND rises behind the page: sky over the landing, mist for the pain stage, neutral for services, warm sand at the end */
+  BANDPTS = [[0, 0], [G.pTop, -10], [G.qTop - V * 0.3, -18], [G.capTop, -28], [G.statsTop, -36], [G.knowTop, -42], [G.costTop, -52], [G.lTop, -55], [G.lTop + G.lH, -63], [G.revTop, -65], [M, -80]];
+  for (let i = 1; i < BANDPTS.length; i++) if (BANDPTS[i][0] <= BANDPTS[i - 1][0]) BANDPTS[i][0] = BANDPTS[i - 1][0] + 1;
+  mkMulti(band, 'transform', BANDPTS.map(([y, p]) => [y, `translateY(${p}%)`]));
+  /* the cool air and the warm light take the band's exact colours at the moment they hand back to it */
+  const R = G.pH - G.sh, yc = G.pTop + R - 0.1 * V;
+  root.style.setProperty('--c0', bandCol(yc, 0)); root.style.setProperty('--c1', bandCol(yc, G.sh));
+  const yw = G.lTop + 0.92 * (G.lH - G.lsh);
+  lock.style.setProperty('--warmgrad', `linear-gradient(180deg, ${bandCol(yw, 0)}, ${bandCol(yw, G.lsh)})`);
+  G.sayCol = 'rgb(' + bandCol(yw, G.lsh / 2).match(/\d+/g).map(v => Math.abs(250 - +v)).join(' ') + ')';
+
+  /* 2. headlines rise line by line from behind their masks; small text follows; hairlines draw; pictures rise out of shadow */
+  $$('[data-lines]').forEach(h => { splitLines(h); const top = natTop(h);
+    [...h.querySelectorAll('.mi')].forEach((l, i) => mk(l, { transform: 'translateY(112%)' }, { transform: 'translateY(0%)' }, top - V * 1.0 + i * V * 0.04, top - V * 0.66 + i * V * 0.04)); });
+  $$('[data-rise]').forEach(el => { const top = natTop(el); mk(el, { opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'translateY(0px)' }, top - V * 0.9, top - V * 0.6); });
+  $$('[data-draw]').forEach(el => { const top = natTop(el); mk(el, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, top - V * 0.88, top - V * 0.45); });
+  $$('[data-xr]').forEach(el => mkExpose(el, natTop(el.parentElement), V));
+  $$('[data-klines]').forEach(splitLines);
+
+  /* 3. bento lift-in */
+  $$('[data-lift]').forEach(c => { const top = natTop(c), k = +c.dataset.lift;
+    mk(c, { transform: 'translateY(110px) scale(0.965)' }, { transform: 'translateY(0px) scale(1)' }, top - V * 1.0 + k * V * 0.05, top - V * 0.5 + k * V * 0.05);
+    mk(c, { opacity: 0 }, { opacity: 1 }, top - V * 1.0 + k * V * 0.05, top - V * 0.72 + k * V * 0.05); });
+  /* the first service photo rises out of the shadow as the card arrives */
+  { const im = svcMedia[0]; if (svcActive === 0) { mkMulti(im, 'opacity', [[G.svcTop - V * 0.9, '0'], [G.svcTop - V * 0.66, '0.14'], [G.svcTop - V * 0.45, '0.62'], [G.svcTop - V * 0.28, '1']]); } }
+  mk(svcXl, { transform: 'translateX(-34%)' }, { transform: 'translateX(34%)' }, G.svcTop - V * 0.72, G.svcTop - V * 0.2);
+  mkMulti(svcXl, 'opacity', [[G.svcTop - V * 0.72, '0'], [G.svcTop - V * 0.46, '0.95'], [G.svcTop - V * 0.2, '0']]);
+
+  /* 4. the dark band arrives: the services step back (scale down, dim) as it rises over them; its rules fill blue to sand */
+  mk(capSec, { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.92)', opacity: 0.28 }, G.statsTop - V, G.statsTop - V * 0.12);
+  const figTop = natTop($('#figs'));
+  $$('.stats__fig i b').forEach((r, i) => mk(r, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, figTop - V * 0.85 + i * V * 0.05, figTop - V * 0.45 + i * V * 0.05));
+
+  /* 5. closing: the wordmark rises letter by letter as you reach the bottom */
+  const wTop = docTop(fword), letters = [...fword.querySelectorAll('.ch')], s0 = Math.min(wTop - V, M - 260);
+  letters.forEach((l, i) => mk(l, { transform: 'translateY(105%)' }, { transform: 'translateY(0%)' }, s0 + i * 14, Math.min(M, s0 + 170 + i * 14)));
+  W.clear(); dirty = true;
+}
+
+/* =====================================================================================================
+   ONE SCROLL UPDATE: the dial camera and both films, the pain stage, the review words, services, trays, the lock, the header.
+   Reads only geometry measured in build(); writes only transforms, opacity and clip-path, and only when they change.
+   ===================================================================================================== */
+const PROBE = /[?&]probe\b/.test(location.search);
+const probe = { s: 0, frameT: -1, frameB: -1, draws: 0, worst: 0, rm: matchMedia('(prefers-reduced-motion: reduce)').matches, z: 0 };
+let lastT = '', lastB = '';
+/* the hand-off, solved once per stage size: the cut-out's ring grows to Rh, and the film enters at the first frame (pS) whose ring
+   can match Rh within zoomMax. The film then plays pS -> 1 while its zoom eases back to 1, so the ring stays matched and sharp. */
+let HO = null;
+function handoff() {
+  const r0 = D.rest.r, zM = DIAL.zoomMax; let Rh = r0 * DIAL.handoff, pS = 0;
+  if (ringPx(0) * zM >= Rh) Rh = Math.max(Rh, ringPx(0));
+  else { pS = 1; for (let k = 0; k <= 400; k++) { const p = k / 400; if (ringPx(p) * zM >= Rh) { pS = p; break; } } }
+  const z0 = clamp(Rh / ringPx(pS), 1, zM), at = thermoPlace(null, pS, D.SW / 2, D.SH / 2, z0);
+  let pE = 1; const goal = DIAL.fill * Math.min(D.SW, D.SH) / 2; for (let k = 0; k <= 400; k++) { const p = pS + (1 - pS) * k / 400; if (ringPx(p) >= goal) { pE = p; break; } }
+  return HO = { Rh, pS, pE, z0, tx: at.ax, ty: at.ay, key: D.SW + 'x' + D.SH + 'x' + r0.toFixed(1) + portrait };
+}
+function camera(s) {
+  const t = DIAL.t, h = (HO && HO.key === D.SW + 'x' + D.SH + 'x' + D.rest.r.toFixed(1) + portrait) ? HO : handoff();
+  const zq = clamp(s / t.zoom[1]), ez = 1 - Math.cos(zq * Math.PI / 2), cz = smooth(zq);   /* starts from rest, leaves at speed */
+  const cx = lerp(D.rest.x, h.tx, cz), cy = lerp(D.rest.y, h.ty, cz), R = lerpExp(D.rest.r, h.Rh, ez);
+  /* the film: held at pS during the cross-fade, then a straight push to the close-up; zoom eases from z0 to 1, then grows a touch as the burners open */
+  const u = clamp((s - t.push[0]) / (t.push[1] - t.push[0])), fp = h.pS + (h.pE - h.pS) * u;
+  let z = s < t.push[0] ? clamp(R / ringPx(h.pS), 1, h.z0) : lerp(h.z0, 1, io3(u));
+  if (s > t.grow[0]) z *= 1 + 0.12 * io3(clamp((s - t.grow[0]) / (t.grow[1] - t.grow[0])));
+  return { cx, cy, R, ez, fp, z };
+}
+function dialUpdate(y) {
+  const t = DIAL.t, s = (y - D.top) / D.L * DIAL.T; probe.s = s;
+  if (s > DIAL.T + 0.05) { set(dinner, 'visibility', 'hidden'); return; }
+  set(dinner, 'visibility', 'visible');
+  const cam = camera(Math.max(0, s));
+  /* the landing: the cut-out is carried by the camera; the front line passes the lens, the back row and the rating fall away */
+  if (s < t.cutOut[1] + 0.02) {
+    const sc = cam.R / D.rest.r, b = D.box, c = D.cfg;
+    set(cut, 'transform', `translate(${(cam.cx - b.ox - c.x * b.cw * sc).toFixed(2)}px, ${(cam.cy - b.oy - c.y * b.ch * sc).toFixed(2)}px) scale(${sc.toFixed(4)})`);
+    set(cut, 'opacity', (1 - io3(clamp((s - t.cutOut[0]) / (t.cutOut[1] - t.cutOut[0])))).toFixed(3));
+    set(cut, 'visibility', 'visible');
+  } else set(cut, 'visibility', 'hidden');
+  const e = cam.ez;
+  set(title, 'transform', `translate(${(-D.SW * 0.04 * e).toFixed(1)}px, ${(-D.SH * 0.42 * e).toFixed(1)}px) scale(${(1 + 0.32 * e).toFixed(4)})`);
+  set(title, 'opacity', (1 - clamp((s - 0.12) / 0.42)).toFixed(3));
+  set(row, 'transform', `translateY(${(-D.SH * 0.08 * e).toFixed(1)}px) scale(${(1 + 0.08 * e).toFixed(4)})`);
+  set(row, 'opacity', (1 - clamp((s - 0.08) / 0.4)).toFixed(3));
+  set(cap, 'opacity', (1 - clamp(s / 0.28)).toFixed(3));
+  set(glow, 'opacity', (1 - clamp(s / 0.6)).toFixed(3));
+
+  /* the thermo film: crossfades in under the cut-out at a matched framing, then keeps pushing into the ring */
+  const tOn = io3(clamp((s - t.xfade[0]) / (t.xfade[1] - t.xfade[0])));
+  const g1 = clamp((s - t.grow[0]) / (t.grow[1] - t.grow[0]));
+  set(tcan, 'opacity', tOn.toFixed(3));
+  const thermoVisible = tOn > 0 && g1 < 1;
+  set(tcan, 'visibility', thermoVisible ? 'visible' : 'hidden');
+  const fp = cam.fp, TF = FILM.thermo;
+  const fiT = TF ? Math.round(fp * (TF.n - 1)) : 0, imT = frameAt(TF, fiT);
+  const g = thermoPlace(imT, fp, cam.cx, cam.cy, cam.z);
+  probe.frameT = fiT; probe.z = g.S;
+  if (thermoVisible && imT) { const key = `${fiT}|${imT.naturalWidth}|${g.S.toFixed(4)}|${g.px.toFixed(1)}|${g.py.toFixed(1)}|${tcan.width}`; if (key !== lastT || dirty) { lastT = key; drawThermo(imT, g); probe.draws++; } }
+
+  /* the burners: appear inside the display (soft, out of a blur), then open THROUGH the ring's own circle to full screen */
+  const op = io3(clamp((s - t.open[0]) / (t.open[1] - t.open[0]))), ge = io3(g1);
+  const BF = FILM.burner, bOn = op > 0.001;
+  set(bcan, 'visibility', bOn ? 'visible' : 'hidden'); set(bcan, 'opacity', op.toFixed(3));
+  if (bOn) {
+    const Rfull = Math.hypot(Math.max(g.ax, D.SW - g.ax), Math.max(g.ay, D.SH - g.ay)) + 4;
+    const Rb = g.aR * Math.pow(Rfull / Math.max(1, g.aR), ge);
+    set(bcan, 'clipPath', ge >= 0.999 ? 'none' : `circle(${Rb.toFixed(1)}px at ${g.ax.toFixed(1)}px ${g.ay.toFixed(1)}px)`);
+    set(halo, 'transform', `translate(${g.ax.toFixed(1)}px, ${g.ay.toFixed(1)}px) scale(${(Rb / 100).toFixed(4)})`);
+    /* the edge glow follows the opening and fades as the circle grows (it is gone before the circle leaves the screen) */
+    set(halo, 'opacity', (op * (1 - io3(clamp(g1 / 0.7))) * 0.9).toFixed(3));
+    const bp = clamp((s - t.burn[0]) / (t.burn[1] - t.burn[0])), fb = BF ? bp * (BF.n - 1) : 0, i0 = Math.floor(fb), fr = fb - i0;
+    const imA = frameAt(BF, i0), imB = fr > 0.02 ? frameAt(BF, Math.min(BF ? BF.n - 1 : 0, i0 + 1)) : null;
+    const settle = 1 + 0.1 * (1 - ge), blur = 1 - op;
+    probe.frameB = i0;
+    if (imA) { const key = `${i0}|${fr.toFixed(2)}|${settle.toFixed(4)}|${blur.toFixed(3)}|${g.ax.toFixed(0)}|${g.ay.toFixed(0)}|${bcan.width}|${imA.naturalWidth}`;
+      if (key !== lastB || dirty) { lastB = key;
+        drawCover(bctx, imA, g.ax, g.ay, settle, 1); if (imB) drawCover(bctx, imB, g.ax, g.ay, settle, fr);
+        if (blur > 0.01) { tny.drawImage(bcan, 0, 0, tiny.width, tiny.height); tny2.drawImage(tiny, 0, 0, tiny2.width, tiny2.height); bctx.globalAlpha = Math.min(1, blur * 1.15); bctx.imageSmoothingQuality = 'high'; bctx.drawImage(tiny2, 0, 0, bcan.width, bcan.height); bctx.globalAlpha = 1; }
+        probe.draws++; } }
+  } else set(halo, 'opacity', '0');
+
+  /* vignette and the know-how captions */
+  const u = io3(clamp((s - t.exit[0]) / (t.exit[1] - t.exit[0])));
+  set(dvig, 'opacity', (clamp((s - 0.7) / 0.4) * (1 - u)).toFixed(3));
+  khs.forEach((k, i) => { const [a, b2] = DIAL.captions[i]; const on = s >= a && s <= b2, past = s > b2;
+    if (k._on !== on) { k._on = on; k.classList.toggle('is-on', on); } if (k._past !== past) { k._past = past; k.classList.toggle('is-past', past); } });
+  /* exit: the chapter steps back and fades as the pain stage rises over it */
+  set(dinner, 'transform', u ? `translateY(${(-D.SH * 0.03 * u).toFixed(1)}px) scale(${(1 - 0.08 * u).toFixed(4)})` : 'none');
+  set(dinner, 'clipPath', u ? `inset(0px round ${(28 * Math.min(1, u * 3)).toFixed(1)}px)` : 'none');
+  set(dinner, 'opacity', (1 - clamp((u - 0.08) / 0.5)).toFixed(3));
+  set(endblurImg, 'opacity', clamp(u / 0.45).toFixed(3)); set(endblurImg, 'visibility', u > 0 ? 'visible' : 'hidden');
+  P.dialDark = s > 0.78 && s < t.exit[0] + 0.35 * (t.exit[1] - t.exit[0]);
+}
+function painUpdate(y) {
+  const vh = G.V, relY = y - G.pTop, SH = G.sh, R = G.pH - SH;
+  const d = io3(clamp((relY + 0.12 * vh) / (0.85 * vh)));
+  const c = io3(clamp((relY - (R - 1.0 * vh)) / (0.9 * vh)));
+  const Td = SH * (1 - 1.4 * d), dEdge = clamp(Td + 0.2 * SH, 0, SH);
+  const Tc = -1.15 * SH * (1 - c), cEdge = clamp(Tc + 1.075 * SH, 0, SH);
+  const done = c > 0.999; /* fully cool: hand back to the band itself (same colours), so the release is seamless */
+  set(plDark, 'transform', `translateY(${Td.toFixed(1)}px)`); set(plDark, 'visibility', done ? 'hidden' : 'visible');
+  set(plCool, 'transform', `translateY(${Tc.toFixed(1)}px)`); set(plCool, 'visibility', done ? 'hidden' : 'visible');
+  set(phLt, 'clipPath', `inset(0 0 ${(SH - dEdge).toFixed(1)}px 0)`);
+  set(phDk, 'clipPath', `inset(${dEdge.toFixed(1)}px 0 0 0)`);
+  set(phWrap, 'clipPath', cEdge > 0 ? `inset(${cEdge.toFixed(1)}px 0 0 0)` : 'none');
+  set(phCl, 'clipPath', `inset(0 0 ${(SH - cEdge).toFixed(1)}px 0)`);
+  const out = io3(clamp(c / 0.35)), inn = io3(clamp((c - 0.35) / 0.55));
+  set(phWrap, 'opacity', out ? (1 - out).toFixed(3) : ''); set(phWrap, 'transform', out ? `translateY(${(-26 * out).toFixed(1)}px)` : '');
+  set(phClT, 'opacity', inn.toFixed(3)); set(phClT, 'transform', `translateY(${(-30 * (1 - inn)).toFixed(1)}px)`);
+  P.painDark = dEdge < 38 && cEdge < 38 && relY > -vh && relY < G.pH;
+  if (!sdt) { const p = clamp((y + vh - G.trTop) / G.trH); pcs.forEach(el => set(el, 'transform', `translateY(${(p * el._to).toFixed(1)}px)`)); }
+  /* the review settles word by word as you read down */
+  const s2 = clamp((y + vh * 0.86 - G.qTop) / (G.qH + vh * 0.3)), lit = s2 * (qWords.length + 3);
+  qWords.forEach((w, k) => set(w, 'opacity', (0.14 + 0.86 * clamp(lit - k)).toFixed(2)));
+}
+function traysUpdate(y) {
+  if (!P.trays) return;
+  const vh = G.V, T2 = P.trays, k = T2.map(p => { const span = Math.min(p.h, vh * 0.7); return io3(clamp((y - (p.top - p.st - span)) / span)); });
+  T2.forEach((p, i) => { let sum = 0; for (let j = i + 1; j < T2.length; j++) sum += k[j];
+    set(p.el, 'transform', sum ? `translateY(${(-12 * sum).toFixed(1)}px)` : '');
+    set(p.dim, 'opacity', (0.2 * Math.min(1, sum)).toFixed(3));
+    /* each tray's photo rises out of the shadow as the tray docks, a light band crossing it */
+    const kk = i === 0 ? clamp((y - (p.top - p.st - vh * 0.95)) / (vh * 0.75)) : k[i];
+    const ex = kk < 0.3 ? kk / 0.3 * 0.14 : kk < 0.62 ? 0.14 + (kk - 0.3) / 0.32 * 0.48 : 0.62 + (kk - 0.62) / 0.38 * 0.38;
+    set(p.img, 'opacity', ex.toFixed(3)); set(p.img, 'transform', `scale(${(1.05 - 0.05 * kk).toFixed(4)})`);
+    const lb = clamp((kk - 0.15) / 0.8);
+    set(p.xl, 'transform', `translateX(${(-34 + 68 * io3(lb)).toFixed(2)}%)`); set(p.xl, 'opacity', (Math.sin(Math.PI * lb) * 0.95).toFixed(3)); });
+}
+function lockUpdate(y) {
+  const qq = clamp((y - G.lTop) / Math.max(1, G.lH - G.lsh), -0.4, 1), q = clamp(qq);
+  const tt = clamp((qq + 0.3) / 0.9), e = io3(tt);
+  set(ice, 'transform', e < 1 ? `translateX(${(-(1 - e) * G.xi).toFixed(2)}px)` : 'none');
+  set(flm, 'transform', e < 1 ? `translateX(${((1 - e) * G.xf).toFixed(2)}px)` : 'none');
+  set(say, 'transform', `translate(-50%, -50%) scale(${e.toFixed(4)})`); set(say, 'opacity', clamp((e - 0.05) / 0.25).toFixed(3));
+  const b = easeOutCubic(clamp((q - 0.6) / 0.08)); set(sayby, 'opacity', b.toFixed(3)); set(sayby, 'transform', b < 1 ? `translateY(${((1 - b) * 12).toFixed(2)}px)` : 'none');
+  const w = io3(clamp((q - 0.66) / 0.26)), wdone = w > 0.999;
+  set(warm, 'transform', w < 1 ? `translateY(${((1 - w) * 100).toFixed(3)}%)` : 'none'); set(wline, 'opacity', (1 - clamp((w - 0.8) / 0.2)).toFixed(3));
+  /* once the warm light fills the stage, the stage hands back to the band itself (same colours) */
+  set(sbg, 'visibility', wdone ? 'hidden' : 'visible'); set(warm, 'visibility', wdone ? 'hidden' : 'visible');
+  /* with nothing left to blend against inside the stage, the words take the colour the blend gave them over the warm light */
+  set(say, 'mixBlendMode', wdone ? 'normal' : ''); set(say, 'color', wdone ? G.sayCol : '');
+  const nearL = y > G.lTop - G.V && y < G.lTop + G.lH;
+  P.lockDark = nearL && (1 - w) * G.lsh > (phoneMQ.matches ? 44 : 52) && y + 44 > G.lTop;
+}
+const nav = $('#nav');
+let lastY = -1, queued = false;
+function update() {
+  queued = false;
+  const t0 = performance.now(), y = scrollY, vh = G.V || innerHeight;
+  if (y === lastY && !dirty) return;
+  if (!HAS_ST) { const ct = clamp(y / M) * 1000; for (const a of anims) a.currentTime = ct; }
+  dialUpdate(y); painUpdate(y); traysUpdate(y); lockUpdate(y);
+  /* services follow the reader on scroll unless the pointer is over the card */
+  const st = G.svcTop - y;
+  if (st < vh && st + G.svcH > 0) { const idx = Math.min(6, Math.floor(clamp((vh * 0.4 - st) / (G.svcH * 0.8)) * 7)); if (idx !== svcScrollIdx) { svcScrollIdx = idx; if (!svcHover) setSvc(idx); } }
+  /* header: frosted bar at the top, frosted pill once scrolled; light text over the films and the dark sections */
+  nav.classList.toggle('is-scrolled', y > 8);
+  const line = y + 44;
+  nav.classList.toggle('is-dark', !!(P.dialDark || P.painDark || P.lockDark || (line > G.statsTop && line < G.statsBot) || line > G.footTop));
+  lastY = y; dirty = false;
+  const dt = performance.now() - t0; if (dt > probe.worst) probe.worst = dt;
+}
+const kick = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+addEventListener('scroll', kick, { passive: true });
+
+let lastW = innerWidth, lastH = innerHeight;
+function full() { placeHero(); fitWord(); build(); lastT = lastB = ''; dirty = true; update(); }
+let rz = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => {
+  /* a phone's toolbar sliding in or out changes the height a little: keep the sequences, just refit the canvases */
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160 && matchMedia('(pointer: coarse)').matches) { sizeCanvases(); dirty = true; kick(); return; }
+  lastW = innerWidth; lastH = innerHeight; full(); }); });
+full();
+if (!cutImg.complete) cutImg.addEventListener('load', full, { once: true });
+document.fonts && document.fonts.ready.then(full);
+addEventListener('load', () => { full();
+  /* load and decode every lazy photo during idle, so nothing decodes as it arrives; then retire the blend warm-up */
+  setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => $$('img[loading=lazy]').forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); })), 900);
+});
+setTimeout(() => { const w = $('#bwarm'); if (w) w.remove(); }, 2500);
+
+/* ?probe on the address shows a readout for checking a real phone (and draws the configured ring); never shown to visitors */
+if (PROBE) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;font:600 12px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.78);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.body.appendChild(box); let lastD = 0, fc = 0, ft = performance.now(), jank = 0, prev = performance.now(); const errs = [];
+  addEventListener('error', e => errs.push(e.message));
+  const loop = t => { fc++; if (t - prev > 34) jank++; prev = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  setInterval(() => { const now = performance.now(), fps = Math.round(fc * 1000 / (now - ft)); fc = 0; ft = now; const d = probe.draws - lastD; lastD = probe.draws; const T1 = FILM.thermo, B1 = FILM.burner;
+    box.textContent = `dial s ${probe.s.toFixed(2)} / ${DIAL.T}  reduce-motion ${probe.rm ? 'on' : 'off'}  timeline ${HAS_ST ? 'scroll' : 'js'}\nthermo ${probe.frameT}/${T1 ? T1.n : '-'} loaded ${T1 ? T1.loaded : 0}  scale ${probe.z.toFixed(2)}\nburner ${probe.frameB}/${B1 ? B1.n : '-'} loaded ${B1 ? B1.loaded : 0}  hd ${T1 ? T1.hdLoaded : 0}/${B1 ? B1.hdLoaded : 0}  ${WEBP ? 'webp' : 'jpg'}  frames ${HO ? Math.round(HO.pS * 119) + '-' + Math.round(HO.pE * 119) : '-'}\nscreen ${fps} fps  draws ${d}/s  slow ${jank}  worst ${probe.worst.toFixed(1)}ms\ncut-out ${D.cfg === DIAL.cutout.round ? 'round' : 'tall'} ${cutImg.naturalWidth}x${cutImg.naturalHeight}` + (errs.length ? '\nERR ' + errs.slice(-2).join(' | ') : ''); }, 1000);
+}
+window.__dial = { DIAL, D, G, P, FILM, probe, get HO() { return HO; } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-season="heat">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our work: real heating and cooling jobs | Climate Home Solutions</title>
+<meta name="description" content="Photos of real boiler, furnace, A/C, heat pump and mini split jobs by Climate Home Solutions in New Britain, Connecticut, captioned from what you can see.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3f5288">
+<script>(function(){var q=new URLSearchParams(location.search).get('season'),s=(q==='heat'||q==='cool')?q:null;try{s=s||sessionStorage.getItem('chs-season')}catch(e){}if(s!=='heat'&&s!=='cool'){var m=new Date().getMonth()+1;s=(m>=5&&m<=9)?'cool':'heat'}try{sessionStorage.setItem('chs-season',s)}catch(e){}document.documentElement.dataset.season=s})()</script>
+<link rel="icon" href="../../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+
+.ihero--work .ihero__grid { grid-template-columns: minmax(0, 1fr); }
+.ihero--work h1 { font-size: clamp(64px, 9vw, 170px); }
+.kinds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; width: min(100% - 96px, var(--max)); margin: 0 auto; }
+.kind { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-height: 128px; padding: 18px; border: 1px solid rgb(16 21 33 / 0.12); border-radius: 14px; background: rgb(255 255 255 / 0.42); color: var(--nink); text-align: left; cursor: pointer; transition: background-color 600ms var(--e-out), border-color 600ms var(--e-out), transform 600ms var(--e-out); }
+.kind:hover { background: rgb(255 255 255 / 0.7); transform: translateY(-2px); }
+.kind svg { width: 22px; height: 22px; }
+.kind b { display: block; font-size: 16px; font-weight: 560; }
+.kind small { display: block; margin-top: 4px; color: var(--mute); font-size: 13px; }
+.kind[aria-selected="true"] { background: var(--nink); border-color: var(--nink); color: #fff; }
+.kind[aria-selected="true"] small { color: rgb(255 255 255 / 0.7); }
+.gal { width: min(100% - 96px, var(--max)); margin: clamp(40px, 5vw, 80px) auto 0; }
+.gal__intro { margin: 0 0 clamp(24px, 3vw, 44px); color: var(--body); font-size: clamp(18px, 1.3vw, 22px); }
+.feat { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 64px); align-items: end; }
+.feat__ph { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #d9d4cc; }
+.feat__ph img, .job__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feat .eyebrow { color: var(--accent); }
+.feat h2 { margin: 12px 0 0; font-size: clamp(30px, 2.8vw, 52px); font-weight: 250; line-height: 1.06; letter-spacing: -0.03em; color: var(--nink); }
+.feat p { margin: 16px 0 0; color: var(--body); font-size: clamp(16px, 1.1vw, 19px); line-height: 1.55; }
+.pos { display: block; margin-top: 18px; color: var(--mute); font-size: 12px; font-weight: 650; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
+.feat .tlink { display: inline-block; margin-top: 22px; font-weight: 600; }
+.jobs2 { display: grid; gap: clamp(40px, 5vw, 90px); margin-top: clamp(56px, 7vw, 120px); }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 80px); align-items: center; }
+.job:nth-child(even) .job__ph { order: 2; }
+.job__ph { position: relative; aspect-ratio: 5 / 4; border-radius: 20px; overflow: hidden; background: #d9d4cc; max-width: 720px; width: 100%; }
+.job:nth-child(even) .job__ph { justify-self: end; }
+.job h3 { margin: 0; font-size: clamp(24px, 2vw, 38px); font-weight: 270; line-height: 1.1; letter-spacing: -0.025em; color: var(--nink); }
+.job p { margin: 12px 0 0; max-width: 520px; color: var(--body); font-size: clamp(16px, 1.05vw, 18px); line-height: 1.55; }
+.ask { position: relative; margin-top: clamp(70px, 8vw, 140px); padding: clamp(40px, 5vw, 80px) 0; border-top: 1px solid var(--hair); text-align: center; }
+.ask h2 { margin: 0 auto; max-width: 900px; font-size: clamp(34px, 3.8vw, 70px); font-weight: 230; line-height: 1.02; letter-spacing: -0.035em; color: var(--nink); }
+.ask p { margin: 16px 0 0; color: var(--body); font-size: 16px; }
+.ask .acts { justify-content: center; margin-top: 28px; }
+.gal__body.in > * { animation: fade-up 0.9s var(--e-out) both; }
+.gal__body.in > :nth-child(2) { animation-delay: 0.08s; }
+.gal__body.in > :nth-child(n+3) { animation-delay: 0.14s; }
+@media (max-width: 1080px) {
+  .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feat { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .kinds, .gal { width: min(100% - 32px, var(--max)); }
+  .kinds { gap: 8px; }
+  .kind { min-height: 104px; padding: 14px; gap: 12px; }
+  .kind b { font-size: 14.5px; }
+  .job { grid-template-columns: 1fr; gap: 16px; }
+  .job:nth-child(even) .job__ph { order: 0; }
+  .feat__ph { aspect-ratio: 4 / 3.4; border-radius: 18px; }
+}
+
+</style>
+</head>
+<body data-base="../">
+<div class="temp" aria-hidden="true"><div class="temp__band temp__band--heat"></div><div class="temp__band temp__band--cool"></div><div class="temp__grain"></div><div class="temp__mark"><img src="../../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img src="../../img/mark-flame.png" alt="" width="442" height="132"></div></div>
+<div class="wash" id="wash" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="../" aria-label="Climate Home Solutions, home">
+    <span class="bmark" aria-hidden="true"><img class="r" src="../../img/mark-roof-snowflake.png" alt="" width="528" height="168"><img class="f" src="../../img/mark-flame.png" alt="" width="442" height="132"></span>
+    <span class="brand__name">Climate Home Solutions</span>
+  </a>
+  <nav class="nav__links" aria-label="Main"><a href="../heating/">Heating</a><a href="../cooling/">Cooling</a><a href="../work/" aria-current="page">Our work</a><a href="../#reviews">Reviews</a></nav>
+  <div class="nav__act">
+    <div class="sw" role="group" aria-label="Season: heating or cooling"><button type="button" data-season="heat" aria-pressed="true" aria-label="Heating"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="l">Heating</span><span class="s">Heat</span></button><button type="button" data-season="cool" aria-pressed="false" aria-label="Cooling"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><span class="l">Cooling</span><span class="s">Cool</span></button><i></i></div>
+    <a class="cta cta--call" href="tel:+14752284977"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+    <a class="cta cta--book" href="../book/" data-book><span class="l" data-book-label>Book a heating visit</span><span class="s">Book</span></a>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="../">Home</a><a href="../heating/">Heating</a><a href="../cooling/">Cooling</a><a href="../work/">Our work</a><a href="../#reviews">Reviews</a>
+</nav>
+
+<main id="top">
+  <section class="ihero ihero--work" aria-labelledby="page-title">
+    <div class="ihero__grid">
+      <div>
+        <p class="eyebrow fade-up" style="--d:.35s">Our work · New Britain, Connecticut</p>
+        <h1 id="page-title" class="rise-in" aria-label="Our own jobs."><span class="ml"><span class="mi" style="--i:0">Our own jobs.</span></span></h1>
+        <p class="ihero__sub fade-up" style="--d:.5s;max-width:640px">Every photo here is a real install or repair by Climate Home Solutions. Pick a kind of work to see it up close.</p>
+      </div>
+    </div>
+  </section>
+  <div class="kinds" role="tablist" aria-label="Kinds of work" id="kinds"></div>
+  <section class="gal" id="gal" role="tabpanel" aria-live="polite"><div class="gal__body" id="galBody"></div></section>
+  <div style="height:var(--sec)"></div>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="site-footer__glow" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div><h2 data-rise>See something like yours? Call or text<br><a href="tel:+14752284977">(475) 228-4977</a></h2></div>
+      <nav class="site-footer__nav" aria-label="Pages"><p>Pages</p><a href="../">Home</a><a href="../heating/">Heating</a><a href="../cooling/">Cooling</a><a href="../work/">Our work</a></nav>
+      <nav class="site-footer__nav" aria-label="Reach us"><p>Reach us</p><a href="mailto:climatehomesolutions@gmail.com">Email</a><a href="https://www.instagram.com/climatehomesolutions/" target="_blank" rel="noopener">Instagram</a><a href="../book/" data-book><span data-book-label>Book a heating visit</span></a></nav>
+    </div>
+    <a class="site-footer__brand" href="#top" aria-label="Climate Home Solutions, back to top">
+      <span class="site-footer__mark" id="flogo" aria-hidden="true"><canvas></canvas></span>
+      <span class="site-footer__word" id="fword" aria-hidden="true">Climate Home</span>
+    </a>
+    <div class="site-footer__legal"><p>© 2026 Climate Home Solutions LLC · New Britain, Connecticut</p><p>Demo site</p></div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>window.__KINDS = {"boilers": {"name": "Boilers", "icon": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M9 17h6\"/>", "intro": "Gas and wall-hung boilers, with the copper to match.", "ask": "Boiler acting up, or past its best?", "need": "kind-boilers", "jobs": [["r5-job-boiler-2.webp", 1800, 2400, "50% 40%", "Navien wall-hung boiler install.", "Copper piping, two circulator pumps and the venting sit in clean, level lines on a dark board. Neat runs are easier to trace when something ever needs a look.", "A Navien wall-hung boiler with copper piping, two circulator pumps, an expansion tank and PVC venting"], ["r5-job-boiler-1.webp", 2179, 2400, "50% 35%", "Wall-hung boiler with copper near-boiler piping.", "Every pipe runs square on its board, with the circulator and separator where a technician can reach them.", "A wall-hung boiler on a plywood board with copper near-boiler piping, a red circulator pump, a blue hydraulic separator and an expansion tank"], ["r5-job-boiler-3.webp", 1999, 2400, "50% 45%", "Gas boiler and manifold in a basement boiler room.", "The copper supply manifold and its valves are set out in order beside the water heater. Clear work like this makes every later service quicker.", "A floor-standing gas boiler with its front panel open, a copper supply manifold with yellow valves and an expansion tank, beside a water heater"]]}, "furnaces": {"name": "Furnaces & ducts", "icon": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "intro": "Gas and oil furnaces, and the ductwork that carries the heat.", "ask": "Furnace not keeping up?", "need": "kind-furnaces", "jobs": [["r5-job-furnace-1.webp", 1800, 2400, "50% 45%", "Bryant gas furnace with new galvanized plenum and return.", "The supply plenum and trunk are built to fit the space and shaped around the brick, so the warm air goes where it should.", "A Bryant gas furnace with a galvanized supply plenum and trunk, a return drop and a flue pipe, against brick and plaster walls"], ["r5-job-furnace-3.webp", 1800, 2400, "58% 60%", "Bryant furnace in a stone-walled basement.", "PVC venting rises straight from the unit, with foil-wrapped ducts overhead. A tidy install leaves the rest of the basement free to use.", "A Bryant furnace with PVC venting in a whitewashed stone basement, foil-wrapped ducts overhead"], ["r5-job-furnace-2.webp", 1223, 2400, "50% 45%", "Bryant furnace with insulated supply trunk.", "Two white PVC pipes run straight up and out of the way, and the supply trunk under the joists is wrapped in foil.", "A Bryant furnace with PVC intake and exhaust pipes and a foil-wrapped supply trunk under the joists"], ["furnace-plenum.jpg", 750, 1000, "50% 50%", "A furnace and plenum, ducts wrapped in silver.", "Wrapped ducts keep more of the warmth inside them on its way upstairs.", "A furnace with its new supply plenum and silver-wrapped ductwork in an unfinished basement"]]}, "ac": {"name": "AC & condensers", "icon": "<path d=\"M2 12h20\"/><path d=\"M12 2v20\"/><path d=\"m20 16-4-4 4-4\"/><path d=\"m4 8 4 4-4 4\"/><path d=\"m16 4-4 4-4-4\"/><path d=\"m8 20 4-4 4 4\"/>", "intro": "Central air condensers, set level and given room to breathe.", "ask": "Thinking about new central air?", "need": "kind-ac", "jobs": [["r5-job-condensers-1.webp", 2043, 2400, "50% 62%", "Two outdoor condensers set side by side on pads.", "Each sits level on its own pad, with its line set and disconnect run neatly up the wall. Two systems, one tidy corner of the yard.", "Two outdoor condensers on pads beside a stucco and shingle wall, with line sets, disconnects and white downspouts"], ["r5-job-condensers-2.webp", 1800, 2400, "50% 70%", "Bryant condenser on a new pad beside the porch.", "It sits level on a concrete pad, clear of the lattice, with space all round. An outdoor unit that can move air freely has an easier summer.", "A Bryant condenser on a concrete pad beside a porch with a white lattice skirt"], ["house-job-bryant-pad.jpg", 480, 452, "50% 45%", "A new Bryant condenser on a fresh pad.", "A concrete pad on a bed of gravel keeps the unit level and well drained.", "A new Bryant condenser on a concrete pad and gravel"], ["house-job-condenser-pad.jpg", 360, 640, "50% 55%", "A condenser tucked against the house.", "Lines and wiring come in low and tight to the wall, out of the way of the mower.", "A grey condenser on a level pad beside a house"]]}, "heatpumps": {"name": "Heat pumps", "icon": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 7v10\"/><path d=\"M7 12h10\"/>", "intro": "Outdoor units that heat in winter and cool in summer.", "ask": "Curious whether a heat pump suits your house?", "need": "kind-heatpumps", "jobs": [["r5-job-heatpump-1.webp", 1978, 2400, "45% 40%", "Two-fan outdoor heat pump behind a protective fence.", "The outdoor unit stands on its own frame in a fenced corner: protected, and still easy to reach for service.", "A two-fan outdoor heat pump on a stand behind a chain-link fence, its line set running to the wall"], ["house-job-bosch-outdoor.jpg", 360, 468, "40% 30%", "A Bosch outdoor unit on a wall bracket.", "Mounted up off the ground, with its lines in a neat cover down the siding.", "A Bosch ductless outdoor unit on a wall bracket"]]}, "minisplits": {"name": "Mini splits", "icon": "<rect x=\"2\" y=\"4\" width=\"20\" height=\"9\" rx=\"2\"/><path d=\"M6 10h12\"/><path d=\"M8 17l-1 3\"/><path d=\"M12 17v3\"/><path d=\"M16 17l1 3\"/>", "intro": "Wall units that give one room its own heating and cooling.", "ask": "A room that needs its own comfort?", "need": "kind-minisplits", "jobs": [["r5-job-minisplit-1.webp", 1800, 2400, "50% 30%", "Ductless wall unit installed in a green room.", "Set high and level so the air spreads across the room. One room, its own comfort.", "A Mitsubishi ductless wall unit high on a green wall, under a ceiling light"], ["r5-job-minisplit-3.webp", 2047, 2400, "50% 40%", "Samsung WindFree ductless wall unit.", "Fitted under the crown moulding, with no lines in sight.", "A Samsung WindFree ductless wall unit under crown moulding, its display reading 68 degrees"], ["r5-job-minisplit-2.webp", 1350, 2400, "50% 35%", "Outdoor mini-split condenser on a wall bracket.", "Mounted off the ground under the walkway roof, its line set runs down in a neat cover.", "An outdoor mini-split unit on a wall bracket under a covered walkway, with a line-set cover to the ground"]]}, "beforeafter": {"name": "Before & after", "icon": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>", "intro": "The same spot, before he started and after he finished.", "ask": "Got piping or a furnace that looks like a \u201cbefore\u201d?", "need": "kind-beforeafter", "jobs": [["before-after-pipes.jpg", 1000, 872, "50% 55%", "Rusted boiler piping, rebuilt.", "Before: corroded steel fittings. After: new fittings and a clean run. Catching it at this stage helps head off a leak.", "Boiler piping before, rusted, and after, rebuilt with new fittings"], ["house-job-furnace-before-after.jpg", 640, 528, "50% 50%", "An old furnace out, a new Goodman in.", "The same corner of the basement, with a new furnace, new venting and new connections.", "An old furnace before, and a new Goodman furnace after, in the same spot"]]}}; window.__ORDER = {"heat": ["boilers", "furnaces", "heatpumps", "minisplits", "ac", "beforeafter"], "cool": ["ac", "minisplits", "heatpumps", "furnaces", "boilers", "beforeafter"]};</script>
+<script src="../assets/work.js"></script>
+</body>
+</html>

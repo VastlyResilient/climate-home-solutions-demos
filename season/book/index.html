@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Book a visit | Climate Home Solutions</title>
+<meta name="description" content="Book a heating or cooling visit with Climate Home Solutions in New Britain, CT. Five short steps, or call or text (475) 228-4977.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7191d0">
+<link rel="icon" href="../../img/mark-roof-snowflake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+/* Booking demo in the AeroCore language: sky-to-sand gradient, ultra-light Geist, 6px buttons, hairlines, --e-out.
+   Structure and class names follow the skill's own-booking flow (book.js depends on them). Only transform / opacity animate. */
+:root {
+  color-scheme: light;
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --flame: #f7701f;
+  --ink: #111111;
+  --body: #3d4148;
+  --mute: #6b7079;
+  --ice: #d8e8ff;
+  --iceblue: #4f74e8;
+  --hair: rgb(20 24 30 / 0.1);
+  --hair2: rgb(20 24 30 / 0.16);
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #e8cfa8; scroll-padding-top: 100px; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; overflow-x: clip;
+  background:
+    radial-gradient(circle at 52% 12%, rgb(255 255 255 / 0.22), transparent 34%),
+    linear-gradient(180deg, #6f8fd0 0, #9cafd6 560px, #dfe3ea 1000px, #eceae4 70%, #f0e0c8 90%, #e8cfa8 100%);
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--iceblue); outline-offset: 3px; border-radius: 4px; }
+svg.i { width: 1em; height: 1em; flex: 0 0 auto; }
+
+/* ---------- header (AeroCore frosted bar; turns to white glass once the page moves) ---------- */
+.nav {
+  position: fixed; top: 0; left: 50%; z-index: 10; transform: translate(-50%, 0);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(100% - 96px, 1820px); padding: 16px; color: #ffffff;
+  background-color: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15);
+  border: 1px solid rgb(255 255 255 / 0.32); border-top-color: transparent; border-radius: 0 0 18px 18px;
+  transition: background-color 500ms var(--e-out), color 500ms var(--e-out), transform 700ms var(--e-out), box-shadow 500ms var(--e-out), border-color 500ms var(--e-out), padding 700ms var(--e-out), border-radius 700ms var(--e-out);
+}
+.nav.is-scrolled {
+  transform: translate(-50%, 14px); background-color: rgb(255 255 255 / 0.66); color: var(--ink);
+  padding: 10px 12px 10px 20px; border-radius: 40px; border-color: rgb(0 0 0 / 0.07); box-shadow: 0 12px 30px -12px rgb(40 30 10 / 0.12);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 520; letter-spacing: -0.015em; white-space: nowrap; }
+.brand img { height: 30px; width: auto; display: block; }
+.cta { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 17px; border-radius: 6px; background: var(--flame); color: #1a0a00; font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform 500ms var(--e-out), box-shadow 500ms var(--e-out); }
+.cta svg.i { font-size: 16px; }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgb(247 112 31 / 0.7); }
+.cta .s { display: none; }
+
+/* ---------- headline (masked line rise, as on the AeroCore pages) ---------- */
+main { width: min(100% - 96px, 1820px); margin: 0 auto; padding: clamp(132px, 19vh, 210px) 0 96px; }
+.k { margin: 0 0 22px 0.06em; font-size: 12px; font-weight: 620; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 0.92); animation: fade 1s var(--e-out) 0.4s both; }
+h1 { margin: 0; color: #ffffff; font-size: clamp(72px, 11vw, 200px); font-weight: 200; line-height: 0.88; letter-spacing: -0.035em; }
+.ml { display: block; overflow: hidden; padding: 0.22em 0.06em 0.22em; margin: -0.22em -0.06em -0.22em; }
+.ml + .ml { margin-top: -0.44em; }
+.ml > span { display: block; animation: rise 1.3s var(--e-out) both; animation-delay: calc(0.1s + var(--i) * 0.09s); }
+p.l { max-width: 620px; margin: 34px 0 0; color: #141414; font-size: clamp(20px, 1.5vw, 26px); font-weight: 360; line-height: 1.28; letter-spacing: -0.012em; animation: fade 1s var(--e-out) 0.45s both; }
+p.l a { border-bottom: 1px solid rgb(20 20 20 / 0.4); white-space: nowrap; }
+@keyframes rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes step-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- booking flow ---------- */
+.bk { margin-top: clamp(48px, 6vw, 88px); animation: fade 1s var(--e-out) 0.55s both; }
+.bk [hidden] { display: none !important; }
+.bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 3.4vw, 56px); max-width: 1400px; align-items: start; }
+.bk-panel { min-width: 0; scroll-margin-top: 104px; padding: clamp(24px, 2.8vw, 44px); background: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgb(255 255 255 / 0.7); border-radius: 18px; box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -36px rgb(30 42 74 / 0.28); }
+
+/* step bar: numbered text over a rule */
+.bk-steps { list-style: none; margin: 0 0 clamp(28px, 2.6vw, 40px); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.bk-steps li { position: relative; padding-top: 12px; font-size: 13px; font-weight: 520; line-height: 18px; color: var(--mute); }
+.bk-steps li::before, .bk-steps li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--hair2); }
+.bk-steps li::after { height: 2px; top: -0.5px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--e-out); }
+.bk-steps li.ok::after { background: rgb(17 17 17 / 0.35); transform: scaleX(1); }
+.bk-steps li.on::after { transform: scaleX(1); }
+.bk-steps li.on { color: var(--ink); }
+.bk-steps li.ok { color: var(--body); }
+.bk-steps li span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; opacity: 0.8; }
+
+.bk-step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.bk-step legend { display: block; width: 100%; padding: 0; margin-bottom: 24px; font-size: clamp(30px, 2.5vw, 42px); font-weight: 250; line-height: 1.08; letter-spacing: -0.025em; color: #121418; outline: none; }
+/* step change: the new legend and choices fade and rise in (keyframes restart whenever a step is shown) */
+.bk-step:not([hidden]) > * { animation: step-in 0.6s var(--e-out) both; }
+.bk-step:not([hidden]) > :nth-child(2) { animation-delay: 0.06s; }
+.bk-step:not([hidden]) > :nth-child(3) { animation-delay: 0.12s; }
+.bk-step:not([hidden]) > :nth-child(n+4) { animation-delay: 0.18s; }
+
+.bk input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+.bk-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bk-tile, .bk-row { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--hair2); border-radius: 10px; background: rgb(255 255 255 / 0.62); cursor: pointer; transition: border-color 400ms var(--e-out), background-color 400ms var(--e-out), box-shadow 400ms var(--e-out); }
+.bk-tile { flex-direction: column; align-items: flex-start; gap: 18px; min-height: 148px; padding: 18px; }
+.bk .bi { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 5px; background: var(--ice); color: var(--ink); flex: none; transition: background-color 400ms var(--e-out), color 400ms var(--e-out); }
+.bk .bi svg { width: 20px; height: 20px; }
+.bk .tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk .tx b { font-size: 16px; font-weight: 560; line-height: 21px; letter-spacing: -0.01em; color: var(--ink); }
+.bk .tx small { font-size: 13.5px; font-weight: 400; line-height: 19px; color: var(--body); }
+.bk-tile:has(input:checked), .bk-row:has(input:checked) { border-color: var(--ink); background: #ffffff; box-shadow: inset 0 0 0 1px var(--ink); }
+.bk-tile:has(input:checked) .bi, .bk-row:has(input:checked) .bi { background: var(--ink); color: #ffffff; }
+.bk-tile:has(input:focus-visible), .bk-row:has(input:focus-visible) { outline: 2px solid var(--iceblue); outline-offset: 2px; }
+@media (hover: hover) { .bk-tile:hover, .bk-row:hover { border-color: rgb(20 24 30 / 0.4); background: #ffffff; } }
+.bk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bk-list.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bk-list.three .bk-row { padding: 14px 16px; }
+.bk-row .rd { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgb(20 24 30 / 0.3); flex: none; transition: border 300ms var(--e-out); }
+.bk-row:has(input:checked) .rd { border: 5px solid var(--ink); }
+.bk-sub { margin: 30px 0 12px; font-size: 12px; font-weight: 620; letter-spacing: 0.16em; line-height: 16px; text-transform: uppercase; color: var(--mute); }
+.bk-urgent { display: flex; gap: 14px; align-items: flex-start; margin-top: 20px; padding: 18px 0 0; border-top: 1px solid rgb(247 112 31 / 0.45); animation: step-in 0.6s var(--e-out) both; }
+.bk-urgent svg { width: 20px; height: 20px; color: var(--flame); flex: none; margin-top: 2px; }
+.bk-urgent p { margin: 0; font-size: 15.5px; line-height: 23px; color: var(--ink); }
+.bk-urgent a { color: #b54a07; font-weight: 650; border-bottom: 1px solid rgb(181 74 7 / 0.4); white-space: nowrap; }
+
+/* time */
+.bk-dates-wrap { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 8px; align-items: center; }
+.bk-arrow { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; border: 1px solid var(--hair2); background: rgb(255 255 255 / 0.62); color: var(--ink); cursor: pointer; padding: 0; }
+.bk-arrow svg { width: 16px; height: 16px; }
+.bk-dates { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px; }
+.bk-dates::-webkit-scrollbar { display: none; }
+.bk-dates button { flex: 0 0 82px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border: 1px solid var(--hair2); border-radius: 10px; background: rgb(255 255 255 / 0.62); color: var(--ink); cursor: pointer; font-size: 13px; line-height: 18px; transition: background-color 400ms var(--e-out), border-color 400ms var(--e-out), color 400ms var(--e-out); }
+.bk-dates .dw { font-weight: 560; }
+.bk-dates .dn { font-size: 28px; font-weight: 250; line-height: 32px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.bk-dates .dm { color: var(--mute); }
+.bk-dates .do { font-size: 11px; color: var(--mute); }
+.bk-dates button[aria-checked=true] { border-color: var(--ink); background: var(--ink); color: #ffffff; }
+.bk-dates button[aria-checked=true] .dm, .bk-dates button[aria-checked=true] .do { color: rgb(255 255 255 / 0.72); }
+.bk-dates button:disabled { opacity: 0.42; cursor: default; }
+.bk-times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.bk-times button { padding: 15px 6px; border: 1px solid var(--hair2); border-radius: 10px; background: rgb(255 255 255 / 0.62); color: var(--ink); font-size: 14px; font-weight: 520; line-height: 18px; cursor: pointer; transition: background-color 400ms var(--e-out), border-color 400ms var(--e-out), box-shadow 400ms var(--e-out); }
+.bk-times button[aria-checked=true] { border-color: var(--ink); background: #ffffff; box-shadow: inset 0 0 0 1px var(--ink); }
+.bk-times button:disabled { opacity: 0.38; text-decoration: line-through; cursor: default; }
+.bk-pick { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--mute); }
+.bk-note { margin: 20px 0 0; font-size: 13.5px; line-height: 20px; color: var(--mute); max-width: 640px; }
+
+/* details */
+.bk-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.bk-fields label { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 14px; font-weight: 560; line-height: 18px; color: var(--ink); }
+.bk-fields .wide { grid-column: 1 / -1; }
+.bk-fields input:not([type=file]), .bk-fields textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--hair2); border-radius: 6px; background: #ffffff; font: 400 16px/22px var(--font-sans); color: var(--ink); -webkit-appearance: none; appearance: none; transition: border-color 300ms var(--e-out), box-shadow 300ms var(--e-out); }
+.bk-fields textarea { resize: vertical; }
+.bk-fields input:focus, .bk-fields textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.bk-fields small, .bk .opt { font-size: 12.5px; font-weight: 400; line-height: 16px; color: var(--mute); }
+.bk-photo { cursor: pointer; position: relative; }
+.bk-photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bk-photo > span { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px dashed rgb(20 24 30 / 0.28); border-radius: 6px; color: var(--body); font-size: 14px; font-weight: 400; line-height: 20px; }
+.bk-photo:has(input:focus-visible) > span { outline: 2px solid var(--iceblue); outline-offset: 2px; }
+.bk-photo svg { width: 18px; height: 18px; }
+.bk-thumbs { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.bk-thumbs:empty { display: none; }
+.bk-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+
+/* review */
+.bk-review { margin: 0; display: grid; }
+.bk-review > div { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; border-top: 1px solid var(--hair); align-items: baseline; }
+.bk-review dt { font-size: 11.5px; font-weight: 620; letter-spacing: 0.14em; line-height: 16px; text-transform: uppercase; color: var(--mute); }
+.bk-review dd { margin: 0; font-size: 15.5px; line-height: 22px; color: var(--ink); overflow-wrap: anywhere; }
+.bk-edit, .bk-again { border: 0; background: none; padding: 6px 0; font-size: 13px; font-weight: 620; line-height: 16px; color: var(--ink); cursor: pointer; border-bottom: 1px solid rgb(17 17 17 / 0.3); transition: border-color 400ms var(--e-out); }
+.bk-edit:hover, .bk-again:hover { border-color: var(--ink); }
+.bk-warn { margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 14px; line-height: 20px; color: #8a4a12; }
+.bk-err { margin: 20px 0 0; font-size: 14px; font-weight: 560; line-height: 20px; color: #b3261e; animation: step-in 0.5s var(--e-out) both; }
+
+/* nav: the only solid buttons */
+.bk-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--hair); }
+.bk-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: none; padding: 0; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.bk-back svg { width: 16px; height: 16px; transition: transform 500ms var(--e-out); }
+.bk-back:hover svg { transform: translateX(-3px); }
+.bk-back[hidden] + .bk-next { margin-left: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--ink); color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 500ms var(--e-out), background-color 500ms var(--e-out), box-shadow 500ms var(--e-out); }
+.btn:hover { transform: translateY(-1px); background: #2a2a2a; }
+.bk-panel:has(.bk-step[data-step="4"]:not([hidden])) .bk-next, .btn--flame { background: var(--flame); color: #1a0a00; }
+.bk-panel:has(.bk-step[data-step="4"]:not([hidden])) .bk-next:hover, .btn--flame:hover { background: #ff7f30; box-shadow: 0 10px 24px -10px rgb(247 112 31 / 0.7); }
+
+/* confirmation */
+.bk-done { outline: none; }
+.bk-done > * { animation: step-in 0.7s var(--e-out) both; }
+.bk-done > :nth-child(2) { animation-delay: 0.06s; }
+.bk-done > :nth-child(n+3) { animation-delay: 0.12s; }
+.bk-check { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 6px; background: var(--ice); color: var(--ink); margin-bottom: 22px; }
+.bk-check svg { width: 26px; height: 26px; }
+.bk-done h2 { margin: 0; font-size: clamp(34px, 3vw, 52px); font-weight: 250; line-height: 1.05; letter-spacing: -0.03em; color: #121418; }
+.bk-done p { margin: 14px 0 0; max-width: 620px; font-size: 16px; line-height: 25px; color: var(--body); }
+.bk-done .bk-when { color: var(--ink); font-weight: 560; }
+.bk-done .acts { display: flex; gap: 24px; align-items: center; margin-top: 30px; flex-wrap: wrap; }
+
+/* your visit */
+.bk-side { position: sticky; top: 104px; padding: 26px 26px 24px; border-radius: 18px; background: rgb(255 255 255 / 0.42); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgb(255 255 255 / 0.6); }
+.bk-side h2 { margin: 0; font-size: 28px; font-weight: 250; line-height: 1.1; letter-spacing: -0.02em; color: #121418; }
+.bk-sum { margin: 16px 0 0; }
+.bk-sum > div { padding: 12px 0; border-top: 1px solid var(--hair); }
+.bk-sum dt { font-size: 11.5px; font-weight: 620; letter-spacing: 0.14em; line-height: 16px; text-transform: uppercase; color: var(--mute); }
+.bk-sum dd { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--ink); overflow-wrap: anywhere; }
+.bk-trust { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--hair2); display: grid; gap: 12px; }
+.bk-trust li { display: flex; gap: 10px; align-items: center; font-size: 14px; line-height: 20px; color: var(--body); }
+.bk-trust svg { width: 18px; height: 18px; flex: none; color: var(--ink); }
+.bk-trust .star { color: var(--flame); }
+.bk-talk { margin: 18px 0 0; font-size: 14px; line-height: 21px; color: var(--body); }
+.bk-talk a { color: var(--ink); font-weight: 620; border-bottom: 1px solid rgb(17 17 17 / 0.3); white-space: nowrap; }
+
+/* back to home (AeroCore's icon + outline button) */
+.back { display: inline-flex; align-items: center; gap: 6px; margin-top: 56px; color: #171717; font-size: 14px; font-weight: 650; }
+.back span { transition: transform 600ms var(--e-out), background-color 600ms var(--e-out), border-color 600ms var(--e-out); }
+.back span:first-child { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 5px; background: var(--ice); }
+.back span:first-child svg { width: 20px; height: 20px; }
+.back span:last-child { display: inline-flex; align-items: center; min-height: 58px; padding: 0 20px; border: 1px solid rgb(20 20 20 / 0.25); border-radius: 5px; }
+.back:hover span:first-child { transform: translate(-2px, 0); background: #c7dcfb; }
+.back:hover span:last-child { border-color: rgb(20 20 20 / 0.5); }
+
+@media (max-width: 1100px) {
+  .bk-grid { grid-template-columns: minmax(0, 1fr); }
+  .bk-side { position: static; }
+}
+@media (max-width: 860px) {
+  .nav { width: calc(100% - 20px); padding: 10px 10px 10px 14px; }
+  .nav.is-scrolled { padding: 8px 8px 8px 14px; }
+  .brand span { display: none; }
+  .brand img { height: 26px; }
+  .cta .l { display: none; } .cta .s { display: inline; } .cta { min-height: 42px; font-size: 15px; }
+  main { width: calc(100% - 32px); padding-top: 18svh; padding-bottom: 64px; }
+  h1 { font-size: 21.4vw; }
+  p.l { margin-top: 26px; font-size: 19px; }
+  .bk { margin-top: 40px; }
+  .bk-panel { padding: 22px 16px; border-radius: 16px; scroll-margin-top: 90px; }
+  .bk-steps { gap: 6px; margin-bottom: 26px; }
+  .bk-steps li { font-size: 11.5px; line-height: 15px; }
+  .bk-steps li span { font-size: 10px; }
+  .bk-step legend { font-size: 30px; margin-bottom: 20px; }
+  .bk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bk-tile { min-height: 132px; padding: 14px; gap: 12px; }
+  .bk .tx b { font-size: 15px; line-height: 20px; }
+  .bk .tx small { font-size: 13px; line-height: 18px; }
+  .bk-list { grid-template-columns: minmax(0, 1fr); }
+  .bk-list.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .bk-list.three .bk-row { padding: 13px 12px; gap: 8px; }
+  .bk-dates-wrap { grid-template-columns: minmax(0, 1fr); }
+  .bk-arrow { display: none; }
+  .bk-dates button { flex-basis: 74px; }
+  .bk-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bk-fields { grid-template-columns: minmax(0, 1fr); }
+  .bk-review > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .bk-review dt { grid-column: 1 / -1; }
+  .bk-side { padding: 22px 18px; border-radius: 16px; }
+  .back { margin-top: 40px; }
+}
+
+/* ---------- header links + footer (round 6: the same footer as the home page, ported from round 5's cutaway/) ---------- */
+.nav__links { display: flex; gap: clamp(20px, 2.4vw, 40px); margin-left: auto; margin-right: 12px; font-size: 14px; font-weight: 560; }
+.nav__links a { opacity: 0.88; transition: opacity 400ms var(--e-out); }
+.nav__links a:hover { opacity: 1; }
+.ftr { position: relative; overflow: hidden; border-radius: 32px 32px 0 0; background: #07080b; color: #f4f2ee; }
+.ftr__in { width: min(100% - 96px, 1820px); margin: 0 auto; padding: clamp(64px, 6vw, 110px) 0 24px; }
+.ftr__top { display: grid; grid-template-columns: minmax(300px, 1.4fr) repeat(2, minmax(150px, 0.45fr)); gap: clamp(28px, 4vw, 76px); }
+.ftr__top h2 { margin: 0; font-size: clamp(34px, 3.4vw, 60px); font-weight: 200; line-height: 1.06; letter-spacing: -0.03em; }
+.ftr__top h2 a { white-space: nowrap; transition: color 600ms var(--e-out); }
+.ftr__top h2 a:hover { color: #e8cfa8; }
+.ftr__nav { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.ftr__nav p { margin: 0 0 4px; color: rgb(255 255 255 / 0.56); font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.ftr__nav a { color: rgb(255 255 255 / 0.88); font-size: 16px; font-weight: 520; transition: color 500ms var(--e-out), transform 600ms var(--e-out); }
+.ftr__nav a:hover { color: #ffffff; transform: translateX(3px); }
+.ftr__film { position: relative; margin: clamp(40px, 5vw, 80px) 0 0; aspect-ratio: 21 / 7; border-radius: 18px; overflow: hidden; background: #0a1020; }
+.ftr__film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ftr__film::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 90% at 50% 50%, transparent 55%, rgb(7 8 11 / 0.7) 100%); pointer-events: none; }
+.ftr__brand { display: flex; align-items: flex-end; margin-top: clamp(20px, 2.4vw, 40px); color: #e8cfa8; }
+.ftr__word { display: block; overflow: hidden; padding: 0.06em 0 0.1em; margin: -0.06em 0 -0.1em; font-size: clamp(58px, 13.4vw, 250px); font-weight: 720; letter-spacing: -0.055em; line-height: 0.82; white-space: nowrap; }
+.ftr__word .ch { display: inline-block; transform: translateY(105%); }
+.ftr__legal { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-top: 22px; color: rgb(255 255 255 / 0.56); font-size: 12px; }
+@media (max-width: 980px) { .ftr__in { width: min(100% - 48px, 1820px); } .ftr__top { grid-template-columns: 1fr 1fr; } .ftr__top h2 { grid-column: 1 / -1; } .ftr__film { aspect-ratio: 16 / 9; } }
+@media (max-width: 860px) { .nav__links { display: none; } }
+@media (max-width: 760px) { .ftr { border-radius: 24px 24px 0 0; } }
+@media (max-width: 560px) { .ftr__in { width: calc(100% - 32px); } .ftr__nav a { font-size: 15px; } }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="../"><img src="../../img/mark-roof-snowflake.png" alt="" width="528" height="168"><span>Climate Home Solutions</span></a>
+  <nav class="nav__links" aria-label="Main"><a href="../#services">Services</a><a href="../units/">How it works</a><a href="../#reviews">Reviews</a></nav>
+  <a class="cta" href="tel:+14752284977"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="l">Call (475) 228-4977</span><span class="s">Call</span></a>
+</header>
+
+<main>
+  <p class="k">Book online · New Britain, CT</p>
+  <h1><span class="ml"><span style="--i:0">Book</span></span><span class="ml"><span style="--i:1">a visit.</span></span></h1>
+  <p class="l">Five short steps, about a minute, and you pick the arrival window that suits you. Rather talk? Call or text <a href="tel:+14752284977">(475) 228-4977</a>.</p>
+
+  <!-- Climate Home Solutions' own 5-step booking flow. Demo only: openings are sample data inside the real office hours
+       (Mon–Fri 7 AM–6 PM, Sat 7 AM–2 PM, Sun closed) and nothing is sent; the page says so. -->
+  <section class="bk" aria-label="Book a visit">
+  <div class="bk-grid">
+  <form class="bk-panel" novalidate data-towns='["New Britain"]' data-phone="(475) 228-4977" data-brand="Climate Home Solutions" data-windows='[["7–9 AM",7],["9–11 AM",9],["11 AM–1 PM",11],["1–3 PM",13],["3–5 PM",15]]' data-closed='[0]' data-sat-last="11" data-out-note="We'll confirm we can reach {town}.">
+    <ol class="bk-steps" aria-label="Booking steps"><li class="on"><span>01</span>Service</li><li><span>02</span>System</li><li><span>03</span>Time</li><li><span>04</span>Details</li><li><span>05</span>Review</li></ol>
+
+    <fieldset class="bk-step" data-step="0"><legend>What do you need?</legend>
+      <div class="bk-tiles">
+        <label class="bk-tile"><input type="radio" name="need" value="Repair"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="tx"><b>Repair</b><small>Something isn’t working right</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="No heat or cooling"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>No heat or no cooling</b><small>The system has stopped</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Tune-up"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="tx"><b>Tune-up or cleaning</b><small>Keeps it running well all season</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="New system quote"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span><span class="tx"><b>New system quote</b><small>A visit, then a quote for your home</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Replacement"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span class="tx"><b>Replace an old system</b><small>Swap tired equipment for new</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Mini split"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="9" rx="2"/><path d="M6 10h12"/><path d="M8 17l-1 3"/><path d="M12 17v3"/><path d="M16 17l1 3"/></svg></span><span class="tx"><b>Mini split for a room</b><small>Heat and cool one space</small></span></label>
+      </div>
+      <div class="bk-urgent" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><p><b>No heat in freezing weather, or no cooling in a heat wave?</b> Calling is fastest: <a href="tel:+14752284977">(475) 228-4977</a>. You can still book a time here.</p></div>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="1" hidden><legend>Which system is it?</legend>
+      <div class="bk-list">
+        <label class="bk-row"><input type="radio" name="system" value="Furnace"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span class="tx"><b>Furnace</b><small>Warm air through vents, gas or oil</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Boiler"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><span class="tx"><b>Boiler</b><small>Radiators or baseboard, gas or combi</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Central air"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span><span class="tx"><b>Central air</b><small>Outdoor unit with ducts inside</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Heat pump"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10"/><path d="M7 12h10"/></svg></span><span class="tx"><b>Heat pump</b><small>Heats and cools from one unit</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Ductless mini split"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="9" rx="2"/><path d="M6 10h12"/><path d="M8 17l-1 3"/><path d="M12 17v3"/><path d="M16 17l1 3"/></svg></span><span class="tx"><b>Ductless mini split</b><small>Wall unit, no ducts needed</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Thermostat"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><span class="tx"><b>Thermostat</b><small>New, smart or not responding</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Ductwork"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M18.3 17.7a2.5 2.5 0 0 1-3.16 3.83 2.53 2.53 0 0 1-1.14-2V12"/><path d="M6.6 15.6A2 2 0 1 0 10 17v-5"/></svg></span><span class="tx"><b>Ductwork</b><small>Airflow, weak rooms, new ducts</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Not sure"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="tx"><b>Not sure</b><small>The technician will check</small></span><span class="rd" aria-hidden="true"></span></label>
+      </div>
+      <p class="bk-sub">Fuel, if you know it</p>
+      <div class="bk-list three">
+        <label class="bk-row"><input type="radio" name="fuel" value="Gas"><span class="tx"><b>Gas</b></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="fuel" value="Oil"><span class="tx"><b>Oil</b></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="fuel" value="Electric"><span class="tx"><b>Electric</b></span><span class="rd" aria-hidden="true"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="2" hidden><legend>When works for you?</legend>
+      <div class="bk-dates-wrap"><button type="button" class="bk-arrow prev" aria-label="Earlier dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="bk-dates" role="radiogroup" aria-label="Day"></div><button type="button" class="bk-arrow next" aria-label="Later dates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      <div class="bk-times" role="radiogroup" aria-label="Arrival window"></div>
+      <p class="bk-note">Two-hour arrival windows inside office hours: Monday to Friday 7 AM to 6 PM, Saturday 7 AM to 2 PM, closed Sunday. This demo shows sample openings; the live version shows the real calendar.</p>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="3" hidden><legend>Where should we come?</legend>
+      <div class="bk-fields">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(860) 555-0123"><small>Your confirmation is texted here.</small></label>
+        <label class="wide">Street address<input name="street" autocomplete="street-address" required></label>
+        <label>Town<input name="town" list="bk-towns" autocomplete="address-level2" required><datalist id="bk-towns"><option value="New Britain"></option></datalist></label>
+        <label class="wide">Anything the technician should know? <span class="opt">(optional)</span><textarea name="notes" rows="3" placeholder="Error codes, noises, when it started"></textarea></label>
+        <label class="bk-photo wide"><input type="file" name="photos" accept="image/*" multiple><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Add photos of the unit or the problem <span class="opt">(optional)</span></span></label>
+        <div class="bk-thumbs" aria-live="polite"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="4" hidden><legend>Check and book</legend>
+      <dl class="bk-review"></dl>
+      <p class="bk-note">By booking, you agree Climate Home Solutions may call or text you about this visit.</p>
+    </fieldset>
+
+    <div class="bk-done" hidden tabindex="-1">
+      <div class="bk-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Demo booking complete.</h2>
+      <p class="bk-when"></p>
+      <p><b>Nothing was sent: this is a demo.</b> In the live version, Climate Home Solutions gets your booking right away and you get a text confirming your arrival window, then a reminder the day before.</p>
+      <div class="acts"><button type="button" class="btn bk-ics">Add to calendar</button><button type="button" class="bk-again">Book another visit</button></div>
+    </div>
+
+    <p class="bk-err" role="alert" hidden></p>
+    <div class="bk-nav"><button type="button" class="bk-back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button><button type="button" class="btn bk-next">Continue</button></div>
+  </form>
+
+  <aside class="bk-side">
+    <h2>Your visit</h2>
+    <dl class="bk-sum"><div><dt>Service</dt><dd data-sum="need">Not chosen yet</dd></div><div><dt>System</dt><dd data-sum="system">Not chosen yet</dd></div><div><dt>Arrival</dt><dd data-sum="time">Not chosen yet</dd></div><div><dt>Where</dt><dd data-sum="where">Not entered yet</dd></div></dl>
+    <ul class="bk-trust">
+      <li><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>5.0 on Google from 7 reviews</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon–Fri 7–6, Sat 7–2</li>
+    </ul>
+    <p class="bk-talk">Rather talk? <a href="tel:+14752284977">Call</a> or <a href="sms:+14752284977">text (475) 228-4977</a></p>
+  </aside>
+  </div>
+  </section>
+
+  <a class="back" href="../"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span><span>Back to home</span></a>
+</main>
+
+<footer class="ftr" id="contact"><div class="ftr__in">
+  <div class="ftr__top"><h2>Call or text<br><a href="tel:+14752284977">(475) 228-4977</a></h2>
+    <nav class="ftr__nav" aria-label="Pages"><p>Pages</p><a href="../#services">Services</a><a href="../units/">How systems work</a><a href="./">Book online</a></nav>
+    <nav class="ftr__nav" aria-label="Reach us"><p>Reach us</p><a href="sms:+14752284977">Text</a><a href="mailto:climatehomesolutions@gmail.com">Email</a><a href="https://www.instagram.com/climatehomesolutions/" target="_blank" rel="noopener">Instagram</a></nav></div>
+  <div class="ftr__film" role="img" aria-label="The Climate Home Solutions mark: frost forms the roof and snowflake, then the flame lights beneath it"><canvas id="logoFilm" aria-hidden="true"></canvas></div>
+  <a class="ftr__brand" href="../" aria-label="Climate Home Solutions, home"><span class="ftr__word" id="fword" aria-hidden="true">Climate Home</span></a>
+  <div class="ftr__legal"><span>© 2026 Climate Home Solutions LLC · New Britain, Connecticut</span><span>Booking on this site is a demo: nothing is sent.</span></div>
+</div></footer>
+
+<script src="book.js"></script>
+<script>
+/* header: frosted over the sky, white glass once the page moves (class toggle only) */
+(() => { const n = document.getElementById('nav'); let t = 0;
+  const set = () => { t = 0; n.classList.toggle('is-scrolled', scrollY > 24); };
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(set); }, { passive: true }); set(); })();
+</script>
+<script>
+/* footer: the wordmark rises letter by letter once it's in view (time-based, runs for everyone); the logo film (r5-logo) is scrubbed by the scroll */
+(() => { const fw = document.getElementById('fword'), lc = document.getElementById('logoFilm'); if (!fw || !lc) return;
+  fw.innerHTML = [...fw.textContent].map(c => c === ' ' ? ' ' : '<span class="ch">' + c + '</span>').join('');
+  const fit = () => { fw.style.fontSize = ''; const cw = fw.parentElement.clientWidth, sw = fw.scrollWidth; if (sw > cw) fw.style.fontSize = (parseFloat(getComputedStyle(fw).fontSize) * cw / sw * 0.985).toFixed(1) + 'px'; };
+  fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
+    [...fw.children].forEach((c, i) => c.animate([{ transform: 'translateY(105%)' }, { transform: 'translateY(0%)' }], { duration: 1100, delay: i * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' })); }), { threshold: 0.3 }).observe(fw);
+  const L = { f: [], n: 0, last: '', want: false };
+  const top = () => { let y = 0, e = lc; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
+  const size = () => { const r = lc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); lc.width = Math.round(r.width * d); lc.height = Math.round(r.height * d); L.last = ''; draw(); };
+  const draw = () => { if (!L.n) return; const p = Math.min(1, Math.max(0, (scrollY + innerHeight - top()) / (innerHeight * 0.85))), fi = Math.round(p * (L.n - 1)); let im = L.f[fi];
+    if (!im) for (let d = 1; d < L.n && !im; d++) im = L.f[fi - d] || L.f[fi + d]; if (!im) return; const k = fi + ':' + lc.width + ':' + im.src; if (k === L.last) return; L.last = k;
+    const x = lc.getContext('2d'), s = Math.max(lc.width / im.naturalWidth, lc.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; x.drawImage(im, (lc.width - w) / 2, (lc.height - h) * 0.42, w, h); };
+  const want = () => { if (L.want) return; L.want = true; fetch('../../img/films-r5.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { const m = j['r5-logo']; if (!m) return; L.n = m.n;
+    const pat = m.webpPattern || m.pattern, nm = i => pat.replace(/%0(\d)d/, (_, n) => String(i).padStart(+n, '0')), ks = innerWidth <= 900 ? 2 : 1, order = [];
+    for (const st of [8, 2, 1]) for (let i = 0; i < m.n; i += st * ks) if (!order.includes(i)) order.push(i); if (!order.includes(m.n - 1)) order.push(m.n - 1);
+    let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async'; im.onload = () => { L.f[i] = im; L.last = ''; draw(); next(); }; im.onerror = next; im.src = '../../img/' + m.d + '/' + nm(i); };
+    next(); next(); next(); }).catch(() => {}); };
+  let q = 0; addEventListener('scroll', () => { if (q) return; q = requestAnimationFrame(() => { q = 0; if (scrollY + innerHeight * 2.5 > top()) want(); draw(); }); }, { passive: true });
+  addEventListener('resize', size); addEventListener('load', () => { size(); if (scrollY + innerHeight * 2.5 > top()) want(); });
+})();
+</script>
+</body>
+</html>

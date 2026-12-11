@@ -1,0 +1,135 @@
+{
+ "boilers": [
+  {
+   "photo": "r5-job-boiler-1.webp",
+   "headline": "A wall-hung boiler on a plywood board.",
+   "note": "Copper lines run straight and square down the board, with the pump, valves and gauges set out in a row. Neat piping is easier to service, and it shows."
+  },
+  {
+   "photo": "r5-job-boiler-3.webp",
+   "headline": "A gas boiler beside the water heater.",
+   "note": "Black-iron gas line, copper water lines and an expansion tank, each on its own run. Every shut-off you might need is in plain sight."
+  },
+  {
+   "photo": "r5-job-boiler-2.webp",
+   "headline": "A Navien wall-hung boiler.",
+   "note": "Two circulator pumps sit side by side on their own copper lines, with the expansion tank below and the white vent runs above."
+  },
+  {
+   "photo": "craft-ig-boiler-a.jpg",
+   "headline": "A new boiler on a dark wall.",
+   "note": "Copper loops around the unit with the expansion tank below. A new install, ready for its first cold night."
+  },
+  {
+   "photo": "craft-ig-boiler-c.jpg",
+   "headline": "A Navien boiler with a bank of valves.",
+   "note": "A row of valves sits under the unit, so each line has its own shut-off."
+  }
+ ],
+ "furnaces": [
+  {
+   "photo": "r5-job-furnace-1.webp",
+   "headline": "A Bryant gas furnace with a new plenum.",
+   "note": "The galvanized supply plenum rises straight from the cabinet, with the return drop and flue beside it. Clean metal, warm rooms upstairs."
+  },
+  {
+   "photo": "furnace-plenum.jpg",
+   "headline": "A furnace and an insulated plenum.",
+   "note": "Foil-wrapped ductwork leaves the furnace and spreads along the ceiling. Insulated ducts keep the heat in the air until it reaches your rooms."
+  },
+  {
+   "photo": "r5-job-furnace-2.webp",
+   "headline": "A Bryant furnace under an insulated trunk.",
+   "note": "A foil-wrapped supply trunk runs under the joists, with the white intake and exhaust pipes beside the cabinet, all standing plumb."
+  },
+  {
+   "photo": "r5-job-furnace-3.webp",
+   "headline": "A Bryant furnace in a stone-walled basement.",
+   "note": "White venting runs up the whitewashed wall, foil-wrapped ducts run overhead, and the floor is left clear."
+  },
+  {
+   "photo": "craft-ig-furn-a.jpg",
+   "headline": "A Bryant furnace beside the water heater.",
+   "note": "The furnace sits square under insulated ductwork, next to the water heater it shares the room with."
+  }
+ ],
+ "ac": [
+  {
+   "photo": "r5-job-condensers-1.webp",
+   "headline": "Two condensers on their own pads.",
+   "note": "Each has its own pad and its own line set, tucked close to the wall and out of the way."
+  },
+  {
+   "photo": "r5-job-condensers-2.webp",
+   "headline": "A Bryant condenser by the deck.",
+   "note": "Set level on its pad beside the porch, with open space around it for air to move."
+  },
+  {
+   "photo": "craft-ig-ac-a.jpg",
+   "headline": "A Bryant condenser on a new pad.",
+   "note": "A fresh concrete pad on a gravel bed keeps the unit level and dry."
+  },
+  {
+   "photo": "craft-ig-ac-b.jpg",
+   "headline": "A Bryant condenser on a black pad.",
+   "note": "A new unit set square on its pad, with its lines run close to the house."
+  },
+  {
+   "photo": "craft-ig-ac-c.jpg",
+   "headline": "A grey condenser on a fresh pad.",
+   "note": "Level, clear of the plants and ready for the first hot day."
+  }
+ ],
+ "heatpumps": [
+  {
+   "photo": "r5-job-heatpump-1.webp",
+   "headline": "A twin-fan heat pump behind its fence.",
+   "note": "The outdoor unit stands behind a chain-link guard, clear of the yard and the mower."
+  },
+  {
+   "photo": "r5-job-minisplit-2.webp",
+   "headline": "An outdoor unit on a brick wall.",
+   "note": "Mounted up on wall brackets, with its lines run straight down the brick."
+  },
+  {
+   "photo": "craft-ig-hp-a.jpg",
+   "headline": "A Bosch outdoor unit by the house.",
+   "note": "Raised off the ground on its stand, with the lines covered on their way inside."
+  }
+ ],
+ "minisplits": [
+  {
+   "photo": "r5-job-minisplit-1.webp",
+   "headline": "A wall unit in a green room.",
+   "note": "Mounted high and level, so the air can spread across the whole room."
+  },
+  {
+   "photo": "craft-ig-ms-a.jpg",
+   "headline": "A Mitsubishi wall unit.",
+   "note": "A clean white casing and no ductwork: heating and cooling for just this room."
+  },
+  {
+   "photo": "r5-job-minisplit-3.webp",
+   "headline": "A Samsung wall unit showing 68°.",
+   "note": "Set just under the crown molding, quiet and out of the way."
+  }
+ ],
+ "beforeafter": [
+  {
+   "photo": [
+    "craft-ba-before.jpg",
+    "craft-ba-after.jpg"
+   ],
+   "headline": "Rusted boiler pipe, replaced.",
+   "note": "Corroded pipe and fittings came out; new black-iron pipe, unions and tees went in."
+  },
+  {
+   "photo": [
+    "craft-ig-furn-before.jpg",
+    "craft-ig-furn-after.jpg"
+   ],
+   "headline": "An old furnace, replaced.",
+   "note": "A rusted old furnace came out and a new furnace went into the same spot, with insulated ductwork above it."
+  }
+ ]
+}

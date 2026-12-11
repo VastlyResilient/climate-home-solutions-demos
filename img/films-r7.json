@@ -1,0 +1,531 @@
+{
+ "hero": {
+  "png": "r7-hero.png",
+  "webp": "r7-hero.webp",
+  "webp2400": "r7-hero-2400.webp",
+  "size": [
+   2007,
+   3840
+  ],
+  "provisional": false,
+  "door": [
+   0.33,
+   0.785
+  ],
+  "window": [
+   0.327,
+   0.392
+  ],
+  "doorRect": [
+   0.06,
+   0.64,
+   0.6,
+   0.93
+  ],
+  "upperDoorRect": [
+   0.05,
+   0.31,
+   0.6,
+   0.6
+  ],
+  "windowRect": [
+   0.235,
+   0.365,
+   0.405,
+   0.42
+  ],
+  "note": "New landing unit (round 7): same system as round 4 (light-grey furnace, galvanized cased-coil plenum, white PVC vent) remade clean in 4K with a lit status window in the upper (burner) door. Nano Banana Pro in-place edit of the round 4 hero, 4K upscale, keyed locally. door = lower blower door centre, window = status window centre; fractions of the cut-out's width/height (x, y). *Rect = [x0, y0, x1, y1] fractions. Generated studio product image, unbranded, not his equipment."
+ },
+ "r7-open-a": {
+  "n": 120,
+  "d": "film-r7-open-a-d",
+  "m": "film-r7-open-a-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-open-a-dh",
+   "m": "film-r7-open-a-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-open-a-d/endblur.jpg",
+   "m": "film-r7-open-a-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-open-start.webp",
+   "end": "r7-open-a-end.webp"
+  },
+  "startRect": {
+   "note": "frame 0 = the landing at 1920x1080: r7-hero.png drawn at these fractions of the 16:9 frame (x, y = top-left; base runs off the bottom)",
+   "x": 0.3666,
+   "y": 0.17,
+   "w": 0.2668,
+   "h": 0.9074
+  },
+  "compartment": {
+   "name": "lower blower door",
+   "x": 0.4546,
+   "y": 0.8823
+  },
+  "phonePath": [
+   [
+    0,
+    0.456
+   ],
+   [
+    40,
+    0.46
+   ],
+   [
+    52,
+    0.42
+   ],
+   [
+    62,
+    0.4
+   ],
+   [
+    75,
+    0.46
+   ],
+   [
+    90,
+    0.5
+   ],
+   [
+    119,
+    0.5
+   ]
+  ],
+  "roomFrame": 104,
+  "calm": "left",
+  "clips": [
+   "4k/clip-r7-A1-50ebc172-4k.mp4 (push to the lower door, it swings open, warm light)",
+   "4k/clip-r7-A2-da306b86-4k.mp4 (into the glow, out into the winter living room)"
+  ],
+  "source": "flow-omni",
+  "take": "A1 50ebc172 + A2 da306b86, 4K, re-timed (0.5 / 0.6, A2 to 150 frames), joined with a 0.17 s crossfade on matching frames (2.8 levels)",
+  "note": "Opening a, The door. Generated studio + generated room (not his home or job)."
+ },
+ "r7-open-b": {
+  "n": 120,
+  "d": "film-r7-open-b-d",
+  "m": "film-r7-open-b-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-open-b-dh",
+   "m": "film-r7-open-b-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-open-b-d/endblur.jpg",
+   "m": "film-r7-open-b-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-open-start.webp",
+   "end": "r7-open-b-end.webp"
+  },
+  "startRect": {
+   "note": "frame 0 = the landing at 1920x1080 (same as r7-open-a)",
+   "x": 0.3666,
+   "y": 0.17,
+   "w": 0.2668,
+   "h": 0.9074
+  },
+  "compartment": {
+   "name": "status window (upper burner door)",
+   "x": 0.4538,
+   "y": 0.5257
+  },
+  "phonePath": [
+   [
+    0,
+    0.456
+   ],
+   [
+    50,
+    0.46
+   ],
+   [
+    60,
+    0.4
+   ],
+   [
+    75,
+    0.45
+   ],
+   [
+    85,
+    0.55
+   ],
+   [
+    98,
+    0.62
+   ],
+   [
+    110,
+    0.86
+   ],
+   [
+    119,
+    0.92
+   ]
+  ],
+  "roomFrame": 108,
+  "calm": "left",
+  "clips": [
+   "4k/clip-r7-B1-4f3fcc14-4k.mp4 (push to the status window, its cover hinges up, board light pulses)",
+   "4k/clip-r7-B2-a09cd7d2-4k.mp4 (follow the thermostat wire up to the wall thermostat)"
+  ],
+  "source": "flow-omni",
+  "take": "B1 4f3fcc14 + B2 a09cd7d2, 4K, re-timed (0.5 / 0.5), joined with a 0.17 s crossfade (seam 2.5 levels)",
+  "note": "Opening b, The control window. Known flaws: the glass lid flashes white for about 5 frames as it lifts; the climb along the wire dissolves the galvanized coil box into the sunlit wall over about 1 s. End is a close view of the thermostat by the window; on phones the window ends on the thermostat at the right."
+ },
+ "r7-open-c": {
+  "n": 120,
+  "d": "film-r7-open-c-d",
+  "m": "film-r7-open-c-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-open-c-dh",
+   "m": "film-r7-open-c-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-open-c-d/endblur.jpg",
+   "m": "film-r7-open-c-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-open-start.webp",
+   "end": "r7-open-c-end.webp"
+  },
+  "startRect": {
+   "note": "frame 0 = the landing at 1920x1080 (same as r7-open-a)",
+   "x": 0.3666,
+   "y": 0.17,
+   "w": 0.2668,
+   "h": 0.9074
+  },
+  "compartment": {
+   "name": "whole cabinet (front door and side panel unfold)",
+   "x": 0.4546,
+   "y": 0.62
+  },
+  "phonePath": [
+   [
+    0,
+    0.456
+   ],
+   [
+    55,
+    0.47
+   ],
+   [
+    62,
+    0.48
+   ],
+   [
+    95,
+    0.5
+   ],
+   [
+    110,
+    0.6
+   ],
+   [
+    119,
+    0.65
+   ]
+  ],
+  "roomFrame": 110,
+  "calm": "left",
+  "clips": [
+   "4k/clip-r7-C1-7afd5c9a-4k.mp4 (the cabinet opens like rigid wings, coil box rises, warm light, blower starts)",
+   "4k/clip-r7-C2r-dd0d90d4-4k.mp4 frames 0-168 (down to the blower, up through the cabinet in warm air streaks, out of a floor register into the room)"
+  ],
+  "source": "flow-omni",
+  "take": "C1 7afd5c9a + C2 retake dd0d90d4 (cut at frame 168), 4K, re-timed (0.5 / 0.6 to 150 frames), joined with a 0.17 s crossfade (seam 3.4 levels)",
+  "note": "Opening c, The unfolding cabinet. Known flaws: the warm air is drawn as stylized golden light streaks (about 1.5 s); a white door-frame edge passes the right side as the camera leaves the register. The room is low-angle, register in the right foreground; calm open floor and wall on the left."
+ },
+ "r7-u-furnace-open": {
+  "n": 120,
+  "d": "film-r7-u-furnace-open-d",
+  "m": "film-r7-u-furnace-open-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-furnace-open-dh",
+   "m": "film-r7-u-furnace-open-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-furnace-open-d/endblur.jpg",
+   "m": "film-r7-u-furnace-open-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "film-r7-u-furnace-open-dh/f000.webp",
+   "end": "r7-u-furnace-end.webp"
+  },
+  "parts": "r7-u-furnace-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.275,
+   "w": 0.46
+  },
+  "clips": [
+   "4k/clip-r7-UF-d7047f14-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "d7047f14, 4K, re-timed 0.5",
+  "note": "Furnace (the new landing unit) opens in depth: doors swing open, side panel slides out and back, blower spins, burners light blue (a brief orange flash at ignition); camera eases right. Known liberty: the side panel stands off to the right for about a second before settling. Phones: letterboxed band x 0.275-0.735, the same band as the orbit film. Generated studio product film, unbranded."
+ },
+ "r7-u-furnace-orbit": {
+  "n": 120,
+  "d": "film-r7-u-furnace-orbit-d",
+  "m": "film-r7-u-furnace-orbit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-furnace-orbit-dh",
+   "m": "film-r7-u-furnace-orbit-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-furnace-orbit-d/endblur.jpg",
+   "m": "film-r7-u-furnace-orbit-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-u-furnace-end.webp"
+  },
+  "startsOn": "r7-u-furnace-open last frame (seam 2.8 levels)",
+  "orbit": {
+   "direction": "camera moves right",
+   "degrees": 45
+  },
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.275,
+   "w": 0.46
+  },
+  "clips": [
+   "4k/clip-r7-OF-9dff77e0-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "9dff77e0, 4K, constant-speed orbit (no re-time)",
+  "note": "Opened, running furnace; the camera orbits about 45 degrees further right at constant speed; burners and blower keep running. Scrub with vertical scroll and drag left/right either way within this film."
+ },
+ "r7-u-boiler-open": {
+  "n": 120,
+  "d": "film-r7-u-boiler-open-d",
+  "m": "film-r7-u-boiler-open-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-boiler-open-dh",
+   "m": "film-r7-u-boiler-open-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-boiler-open-d/endblur.jpg",
+   "m": "film-r7-u-boiler-open-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "film-r7-u-boiler-open-dh/f000.webp",
+   "end": "r7-u-boiler-end.webp"
+  },
+  "parts": "r7-u-boiler-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.13,
+   "w": 0.56
+  },
+  "clips": [
+   "4k/clip-r7-UB-034f105c-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "034f105c, 4K, re-timed 0.5",
+  "note": "Wall-hung combi boiler: casing swings open on its left hinge, burner fires (brief orange flash, then blue), pump turns. The camera turn is small; the orbit film adds the turn. Phones: letterboxed band x 0.13-0.69, same as the orbit. Generated, unbranded."
+ },
+ "r7-u-boiler-orbit": {
+  "n": 120,
+  "d": "film-r7-u-boiler-orbit-d",
+  "m": "film-r7-u-boiler-orbit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-boiler-orbit-dh",
+   "m": "film-r7-u-boiler-orbit-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-boiler-orbit-d/endblur.jpg",
+   "m": "film-r7-u-boiler-orbit-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-u-boiler-end.webp"
+  },
+  "startsOn": "r7-u-boiler-open last frame (seam 3.0 levels)",
+  "orbit": {
+   "direction": "camera moves right",
+   "degrees": 40
+  },
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.13,
+   "w": 0.56
+  },
+  "clips": [
+   "4k/clip-r7-OB-08d5ecc7-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "08d5ecc7, 4K, constant-speed orbit",
+  "note": "Opened, running boiler; the camera turns about 40 degrees right and drifts a little closer; flame, pump and green light steady. Drag left/right to turn within this film."
+ },
+ "r7-u-heatpump-open": {
+  "n": 120,
+  "d": "film-r7-u-heatpump-open-d",
+  "m": "film-r7-u-heatpump-open-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-heatpump-open-dh",
+   "m": "film-r7-u-heatpump-open-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-heatpump-open-d/endblur.jpg",
+   "m": "film-r7-u-heatpump-open-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "film-r7-u-heatpump-open-dh/f000.webp",
+   "end": "r7-u-heatpump-end.webp"
+  },
+  "parts": "r7-u-heatpump-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.12,
+   "w": 0.8
+  },
+  "clips": [
+   "4k/clip-r7-UH-598b632a-4k.mp4 frames 0-134"
+  ],
+  "source": "flow-omni",
+  "take": "598b632a, 4K, cut at frame 134 (panel wide open), re-timed 0.5",
+  "note": "Outdoor heat pump: fan guard lifts and tilts back, fan spins, corner service panel swings open, compressor and copper revealed, coil beaded. Phones: letterboxed band x 0.12-0.92, same as the orbit. Heavy frames (fine fin texture). Generated, unbranded."
+ },
+ "r7-u-heatpump-orbit": {
+  "n": 120,
+  "d": "film-r7-u-heatpump-orbit-d",
+  "m": "film-r7-u-heatpump-orbit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-heatpump-orbit-dh",
+   "m": "film-r7-u-heatpump-orbit-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-heatpump-orbit-d/endblur.jpg",
+   "m": "film-r7-u-heatpump-orbit-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-u-heatpump-end.webp"
+  },
+  "startsOn": "r7-u-heatpump-open last frame",
+  "orbit": {
+   "direction": "camera moves right",
+   "degrees": 50
+  },
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.12,
+   "w": 0.8
+  },
+  "clips": [
+   "4k/clip-r7-OH-9432f3d7-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "9432f3d7, 4K, constant-speed orbit",
+  "note": "Opened, running heat pump; the camera turns about 50 degrees right to the coil and service-valve side; panel stays open, fan keeps spinning. Drag left/right to turn within this film."
+ },
+ "r7-u-minisplit-open": {
+  "n": 120,
+  "d": "film-r7-u-minisplit-open-d",
+  "m": "film-r7-u-minisplit-open-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-minisplit-open-dh",
+   "m": "film-r7-u-minisplit-open-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-minisplit-open-d/endblur.jpg",
+   "m": "film-r7-u-minisplit-open-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "film-r7-u-minisplit-open-dh/f000.webp",
+   "end": "r7-u-minisplit-end.webp"
+  },
+  "parts": "r7-u-minisplit-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.06,
+   "w": 0.68
+  },
+  "clips": [
+   "4k/clip-r7-UM-ec30af84-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "ec30af84, 4K, re-timed 0.5",
+  "note": "Ductless indoor head: front panel lifts on its hinges, filters and coil revealed, blower wheel spins, louvre opens. Phones: letterboxed band x 0.06-0.74, same as the orbit. Generated, unbranded."
+ },
+ "r7-u-minisplit-orbit": {
+  "n": 120,
+  "d": "film-r7-u-minisplit-orbit-d",
+  "m": "film-r7-u-minisplit-orbit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "film-r7-u-minisplit-orbit-dh",
+   "m": "film-r7-u-minisplit-orbit-mh",
+   "pattern": "f%03d.webp"
+  },
+  "endblur": {
+   "d": "film-r7-u-minisplit-orbit-d/endblur.jpg",
+   "m": "film-r7-u-minisplit-orbit-m/endblur.jpg"
+  },
+  "provisional": false,
+  "keys": {
+   "start": "r7-u-minisplit-end.webp"
+  },
+  "startsOn": "r7-u-minisplit-open last frame (seam 2.5 levels)",
+  "orbit": {
+   "direction": "camera drifts right and in",
+   "degrees": 20
+  },
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.06,
+   "w": 0.68
+  },
+  "clips": [
+   "4k/clip-r7-OM-cd06016c-4k.mp4"
+  ],
+  "source": "flow-omni",
+  "take": "cd06016c, 4K, constant-speed move",
+  "note": "Opened, running mini split; a slow, small turn (about 20 degrees) with a gentle push in, rather than the 50 degrees asked. Drag left/right to turn within this film."
+ }
+}

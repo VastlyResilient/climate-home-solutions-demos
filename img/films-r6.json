@@ -1,0 +1,170 @@
+{
+  "r6-arrive": {
+    "n": 120,
+    "d": "film-r6-arrive-d",
+    "m": "film-r6-arrive-m",
+    "pattern": "f%03d.jpg",
+    "webpPattern": "f%03d.webp",
+    "hd": {
+      "d": "film-r6-arrive-dh",
+      "m": "film-r6-arrive-mh",
+      "pattern": "f%03d.webp"
+    },
+    "endblur": {
+      "d": "film-r6-arrive-d/endblur.jpg",
+      "m": "film-r6-arrive-m/endblur.jpg"
+    },
+    "provisional": false,
+    "keys": {
+      "start": "r6-arrive-start.webp",
+      "end": "r6-arrive-end.webp"
+    },
+    "startRect": {
+      "note": "frame 0 = the landing at 1920x1080: the furnace cut-out r4-hero-furnace.png drawn at these fractions of the 16:9 frame (x, y = top-left; its base runs off the bottom)",
+      "x": 0.3599,
+      "y": 0.1713,
+      "w": 0.2797,
+      "h": 0.9056
+    },
+    "phonePath": "media/flow/sheets/r6-arrive-path.json",
+    "source": "flow-omni",
+    "take": "b, 4K"
+  },
+  "r6-panel": {
+    "n": 120,
+    "d": "film-r6-panel-d",
+    "m": "film-r6-panel-m",
+    "pattern": "f%03d.jpg",
+    "webpPattern": "f%03d.webp",
+    "hd": {
+      "d": "film-r6-panel-dh",
+      "m": "film-r6-panel-mh",
+      "pattern": "f%03d.webp"
+    },
+    "endblur": {
+      "d": "film-r6-panel-d/endblur.jpg",
+      "m": "film-r6-panel-m/endblur.jpg"
+    },
+    "provisional": false,
+    "keys": {
+      "start": "r6-panel-start.webp",
+      "end": "film-r4-burner-dh/f000.webp"
+    },
+    "phonePath": "media/flow/sheets/r6-panel-path.json",
+    "endsOn": "r4-burner frame 0 (desktop and phone windows both match: phone path ends at x 0.358 = the burner film phone window)",
+    "clips": [
+      "4k/clip-r6-panelA2-b-4k.mp4 (door off)",
+      "4k/clip-r6-panelB2-a-4k.mp4 (light falls to the burner film key)"
+    ],
+    "source": "flow-omni",
+    "take": "A2 b + B2 a, 4K, re-timed, joined with a 0.17 s crossfade on identical frames",
+    "note": "Bridge into r4-burner: the upper (burner-compartment) door comes off, then the studio light falls to the burner film look. Known flaw: the cabinet edges fade from light grey to dark during the light change (about 1.5 s)."
+  },
+  "r6-x-furnace": {
+    "n": 120,
+    "d": "film-r6-x-furnace-d",
+    "m": "film-r6-x-furnace-m",
+    "pattern": "f%03d.jpg",
+    "webpPattern": "f%03d.webp",
+    "hd": {
+      "d": "film-r6-x-furnace-dh",
+      "m": "film-r6-x-furnace-mh",
+      "pattern": "f%03d.webp"
+    },
+    "endblur": {
+      "d": "film-r6-x-furnace-d/endblur.jpg",
+      "m": "film-r6-x-furnace-m/endblur.jpg"
+    },
+    "provisional": false,
+    "keys": {
+      "start": "r6-x-furnace-asm.webp",
+      "end": "r6-x-furnace-exp.webp"
+    },
+    "parts": "r6-x-furnace-parts.json",
+    "phonePath": "media/flow/sheets/r6-x-furnace-path.json",
+    "source": "flow-omni",
+    "take": "a, 4K",
+    "note": "Assembled to exploded; the last frame is the exploded state the parts.json centres describe."
+  },
+  "r6-x-boiler": {
+    "n": 120,
+    "d": "film-r6-x-boiler-d",
+    "m": "film-r6-x-boiler-m",
+    "pattern": "f%03d.jpg",
+    "webpPattern": "f%03d.webp",
+    "hd": {
+      "d": "film-r6-x-boiler-dh",
+      "m": "film-r6-x-boiler-mh",
+      "pattern": "f%03d.webp"
+    },
+    "endblur": {
+      "d": "film-r6-x-boiler-d/endblur.jpg",
+      "m": "film-r6-x-boiler-m/endblur.jpg"
+    },
+    "provisional": false,
+    "keys": {
+      "start": "r6-x-boiler-asm.webp",
+      "end": "r6-x-boiler-exp.webp"
+    },
+    "parts": "r6-x-boiler-parts.json",
+    "source": "flow-omni",
+    "take": "a, 4K",
+    "note": "Assembled to exploded, locked camera; the last frame is the exploded state the parts.json centres describe. Phone frames are letterboxed: see parts.json phone."
+  },
+  "r6-x-heatpump": {
+    "n": 120,
+    "d": "film-r6-x-heatpump-d",
+    "m": "film-r6-x-heatpump-m",
+    "pattern": "f%03d.jpg",
+    "webpPattern": "f%03d.webp",
+    "hd": {
+      "d": "film-r6-x-heatpump-dh",
+      "m": "film-r6-x-heatpump-mh",
+      "pattern": "f%03d.webp"
+    },
+    "endblur": {
+      "d": "film-r6-x-heatpump-d/endblur.jpg",
+      "m": "film-r6-x-heatpump-m/endblur.jpg"
+    },
+    "provisional": false,
+    "keys": {
+      "start": "r6-x-heatpump-asm.webp",
+      "end": "r6-x-heatpump-exp.webp"
+    },
+    "parts": "r6-x-heatpump-parts.json",
+    "source": "flow-omni",
+    "take": "a, 4K",
+    "note": "Assembled to exploded; the last frame is the exploded state the parts.json centres describe."
+  },
+  "r6-x-minisplit": {
+    "n": 120,
+    "d": "film-r6-x-minisplit-d",
+    "m": "film-r6-x-minisplit-m",
+    "pattern": "f%03d.jpg",
+    "webpPattern": "f%03d.webp",
+    "hd": {
+      "d": "film-r6-x-minisplit-dh",
+      "m": "film-r6-x-minisplit-mh",
+      "pattern": "f%03d.webp"
+    },
+    "endblur": {
+      "d": "film-r6-x-minisplit-d/endblur.jpg",
+      "m": "film-r6-x-minisplit-m/endblur.jpg"
+    },
+    "provisional": false,
+    "keys": {
+      "start": "r6-x-minisplit-asm.webp",
+      "end": "r6-x-minisplit-exp.webp"
+    },
+    "parts": "r6-x-minisplit-parts.json",
+    "source": "flow-omni",
+    "take": "a, 4K",
+    "note": "Assembled to exploded, locked camera; the last frame is the exploded state the parts.json centres describe. Phone frames are letterboxed: see parts.json phone."
+  },
+  "r6-rev": [
+    "r6-rev-5",
+    "r6-rev-2",
+    "r6-rev-3",
+    "r6-rev-1"
+  ]
+}

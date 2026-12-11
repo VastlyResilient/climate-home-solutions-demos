@@ -1,0 +1,74 @@
+{
+ "r4-thermo": {
+  "n": 120,
+  "d": "film-r4-thermo-d",
+  "m": "film-r4-thermo-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r4-thermo-d/endblur.jpg",
+   "m": "film-r4-thermo-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r4-burner": {
+  "n": 120,
+  "d": "film-r4-burner-d",
+  "m": "film-r4-burner-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r4-burner-d/endblur.jpg",
+   "m": "film-r4-burner-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r4-room": {
+  "n": 120,
+  "d": "film-r4-room-d",
+  "m": "film-r4-room-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r4-room-d/endblur.jpg",
+   "m": "film-r4-room-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r4-copper": {
+  "n": 120,
+  "d": "film-r4-copper-d",
+  "m": "film-r4-copper-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r4-copper-d/endblur.jpg",
+   "m": "film-r4-copper-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r4-orbit": {
+  "n": 120,
+  "d": "film-r4-orbit-d",
+  "m": "film-r4-orbit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r4-orbit-d/endblur.jpg",
+   "m": "film-r4-orbit-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r4-duct": {
+  "n": 120,
+  "d": "film-r4-duct-d",
+  "m": "film-r4-duct-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r4-duct-d/endblur.jpg",
+   "m": "film-r4-duct-m/endblur.jpg"
+  },
+  "provisional": false
+ }
+}

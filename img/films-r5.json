@@ -1,0 +1,124 @@
+{
+ "r5-winter-house": {
+  "n": 120,
+  "d": "film-r5-winter-house-d",
+  "m": "film-r5-winter-house-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-winter-house-d/endblur.jpg",
+   "m": "film-r5-winter-house-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-summer-house": {
+  "n": 120,
+  "d": "film-r5-summer-house-d",
+  "m": "film-r5-summer-house-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-summer-house-d/endblur.jpg",
+   "m": "film-r5-summer-house-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-cut-winter": {
+  "n": 120,
+  "d": "film-r5-cut-winter-d",
+  "m": "film-r5-cut-winter-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-cut-winter-d/endblur.jpg",
+   "m": "film-r5-cut-winter-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-cut-summer": {
+  "n": 120,
+  "d": "film-r5-cut-summer-d",
+  "m": "film-r5-cut-summer-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-cut-summer-d/endblur.jpg",
+   "m": "film-r5-cut-summer-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-logo": {
+  "n": 96,
+  "d": "film-r5-logo-d",
+  "m": "film-r5-logo-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-logo-d/endblur.jpg",
+   "m": "film-r5-logo-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-job-boiler": {
+  "n": 72,
+  "d": "film-r5-job-boiler-d",
+  "m": "film-r5-job-boiler-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-job-boiler-d/endblur.jpg",
+   "m": "film-r5-job-boiler-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-job-condensers": {
+  "n": 72,
+  "d": "film-r5-job-condensers-d",
+  "m": "film-r5-job-condensers-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-job-condensers-d/endblur.jpg",
+   "m": "film-r5-job-condensers-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-job-furnace": {
+  "n": 72,
+  "d": "film-r5-job-furnace-d",
+  "m": "film-r5-job-furnace-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-job-furnace-d/endblur.jpg",
+   "m": "film-r5-job-furnace-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-job-minisplit": {
+  "n": 72,
+  "d": "film-r5-job-minisplit-d",
+  "m": "film-r5-job-minisplit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-job-minisplit-d/endblur.jpg",
+   "m": "film-r5-job-minisplit-m/endblur.jpg"
+  },
+  "provisional": false
+ },
+ "r5-job-heatpump": {
+  "n": 72,
+  "d": "film-r5-job-heatpump-d",
+  "m": "film-r5-job-heatpump-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "endblur": {
+   "d": "film-r5-job-heatpump-d/endblur.jpg",
+   "m": "film-r5-job-heatpump-m/endblur.jpg"
+  },
+  "provisional": false,
+  "source": "local",
+  "note": "Not generated: a slow digital push-in on his real enhanced heat-pump photo (r5-job-heatpump-1). Both Omni takes were rejected because they rebuilt the fence."
+ }
+}
