@@ -563,7 +563,7 @@ html.nosnap { scroll-snap-type: none; }
 [data-ls="1"] .svl__grid, [data-ls="2"] .svl__grid, [data-ls="3"] .svl__grid,
 [data-ls="1"] .svl__film, [data-ls="2"] .svl__film, [data-ls="3"] .svl__film { display: none; }
 [data-ls="1"] .svx, [data-ls="2"] .svx, [data-ls="3"] .svx { display: block; position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%; max-width: var(--hero-max-width); margin: 0 auto; }
-.svx__fields, .svx__ghost, .svx__side, .svx__arrows, .svx__prog, .svx__tabs, .svx__v, .svx__cap { display: none; }
+.svx__fields, .svx__ghost, .svx__side, .svx__meter, .svx__prog, .svx__tabs, .svx__v, .svx__cap { display: none; }
 .svx__deck { position: absolute; inset: 0; }
 .svx__p { position: absolute; margin: 0; overflow: hidden; background: #d9d2c6; cursor: pointer; }
 .svx__p img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -645,11 +645,12 @@ html.nosnap { scroll-snap-type: none; }
 [data-ls="3"] .svx__info em { display: block; margin-bottom: 14px; font-style: normal; font-size: 12px; line-height: 1.4; color: rgb(255 255 255 / 0.72); }
 [data-ls="3"] .svx__info .svx__how { display: inline-block; margin-bottom: 18px; }
 [data-ls="3"] .svx__info { display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; }
-[data-ls="3"] .svx__arrows { display: flex; gap: 12px; }
-[data-ls="3"] .svx__arrows button { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 2px solid #ffffff; border-radius: 50%; background: transparent; color: #ffffff; cursor: pointer; transition: background-color 300ms ease; }
-[data-ls="3"] .svx__arrows button:hover { background: rgb(255 255 255 / 0.12); }
-[data-ls="3"] .svx__arrows svg { width: 22px; height: 22px; }
-[data-ls="3"] .svx__arrows button:first-child svg { transform: rotate(180deg); }
+/* round 9b: the arrows are gone; a slim meter shows how far through the eight services you are, so it's clear there is more below.
+   The fill follows the scroll smoothly; the count steps with each service. */
+[data-ls="3"] .svx__meter { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+[data-ls="3"] .svx__meter i { position: relative; width: min(220px, 100%); height: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.22); overflow: hidden; }
+[data-ls="3"] .svx__meter b { position: absolute; inset: 0; border-radius: 2px; background: rgb(255 255 255 / 0.92); transform-origin: 0 50%; transform: scaleX(0.125); will-change: transform; }
+[data-ls="3"] .svx__meter span { color: rgb(255 255 255 / 0.72); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
 [data-ls="3"] .svx__cta { position: absolute; z-index: 4; right: clamp(20px, 2.8vw, 40px); bottom: clamp(28px, 8.8vh, 80px); display: inline-flex; align-items: center; gap: 14px; color: #ffffff; font-size: clamp(30px, 3.4vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-decoration: none; opacity: 0.95; }
 [data-ls="3"] .svx__cta svg { width: 0.62em; height: 0.62em; }
 [data-ls="3"] .svx__cta:hover { opacity: 1; }
@@ -1110,9 +1111,10 @@ html.nosnap { scroll-snap-type: none; }
   [data-ls="3"] .svx__info p { margin-bottom: 6px; font-size: 14px; line-height: 1.45; }
   [data-ls="3"] .svx__info em { margin-bottom: 8px; font-size: 11.5px; }
   [data-ls="3"] .svx__info .svx__how { display: none; }
+  [data-ls="3"] .svx__meter { min-height: 48px; }
+  [data-ls="3"] .svx__meter i { width: 120px; }
   [data-ls="3"] .svx__info { min-height: 122px; }
-  [data-ls="3"] .svx__arrows button { width: 48px; height: 48px; }
-  [data-ls="3"] .svx__cta { right: 16px; bottom: 14px; height: 48px; font-size: 26px; }
+    [data-ls="3"] .svx__cta { right: 16px; bottom: 14px; height: 48px; font-size: 26px; }
   [data-lw="1"] .cap, [data-lw="1"] .wk__end { left: 12px; right: 12px; width: auto; top: max(280px, 40svh); padding: 20px; border-radius: 22px; }
   [data-lw="2"] .wk__stage > .film { left: 12px; right: 12px; top: 78px; bottom: auto; height: 28svh; }
   [data-lw="2"] .caps { left: 12px; right: 12px; top: calc(78px + 28svh + 12px); bottom: calc(100lvh - 100svh + 12px); margin-left: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -2182,7 +2184,7 @@ const SVX = {
   ac: { w: [675, 1200], bg: '#3f6488', pos: '50% 62%', cap: 'His work: Bryant condenser on a new pad beside the porch' },
 };
 const svxEl = $('#svx'), SVXON = LS === '1' || LS === '2' || LS === '3';
-let svxP = [], svxTabs = [], svxFields = [], svxGhost = [], svxInfo = null, svxDeck = null, svxProg = null, svxCta = null;
+let svxMeterB = null, svxMeterN = null, svxP = [], svxTabs = [], svxFields = [], svxGhost = [], svxInfo = null, svxDeck = null, svxProg = null, svxCta = null;
 if (svxEl && SVXON) {
   const sizes = LS === '3' ? '(max-width: 760px) 70vw, 45vh' : LS === '2' ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 62vw';
   svxEl.innerHTML = `<div class="svx__fields" aria-hidden="true">${ORDER.map(id => `<i style="background:${SVX[id].bg}"></i>`).join('')}</div>
@@ -2191,15 +2193,15 @@ if (svxEl && SVXON) {
     return `<figure class="svx__p" data-i="${i}"><img src="../img/svx-${id}-900.webp" srcset="../img/svx-${id}-900.webp ${x.w[0]}w, ../img/svx-${id}-1600.webp ${x.w[1]}w" sizes="${sizes}" alt="${esc(x.cap.replace(/^His work: /, ''))}" loading="lazy" decoding="async" style="object-position:${x.pos}"><span class="svx__v" aria-hidden="true">${esc(v.s || v.t)}</span><figcaption class="svx__cap"><b>${esc(v.t)}</b><span>${esc(v.d)}</span><em>${esc(x.cap)}</em><span class="svx__acts"><a class="svx__book" href="book/?${v.book}">Book this ${arrowSvg}</a>${v.how ? `<a class="svx__how" href="${v.how}">How it works</a>` : ''}</span></figcaption></figure>`; }).join('')}</div>
   <div class="svx__side"><div class="svx__tabs">${ORDER.map((id, i) => `<button type="button" data-i="${i}">${esc(SVC[id].s || SVC[id].t)}</button>`).join('')}</div>
     <div class="svx__info" aria-live="polite"></div><i class="svx__prog" aria-hidden="true"><b></b></i>
-    <div class="svx__arrows"><button type="button" data-d="-1" aria-label="Previous service">${arrowSvg}</button><button type="button" data-d="1" aria-label="Next service">${arrowSvg}</button></div></div>
+    <div class="svx__meter" aria-hidden="true"><i><b></b></i><span>01 / 08</span></div></div>
   <a class="svx__cta" href="book/">Book this ${arrowSvg}</a>`;
   if (document.fonts) document.fonts.ready.then(() => svxFit());
   svxP = $$('.svx__p', svxEl); svxTabs = $$('.svx__tabs button', svxEl); svxFields = $$('.svx__fields i', svxEl); svxGhost = $$('.svx__ghost span', svxEl);
+  svxMeterB = $('.svx__meter b', svxEl); svxMeterN = $('.svx__meter span', svxEl);
   svxInfo = $('.svx__info', svxEl); svxDeck = $('.svx__deck', svxEl); svxProg = $('.svx__prog', svxEl); svxCta = $('.svx__cta', svxEl);
   const go = i => scrollTo({ top: G.svlTop + clamp(i, 0, NS - 1) * G.step, behavior: 'smooth' });
   svxP.forEach(p => p.addEventListener('click', e => { if (e.target.closest('a')) return; const i = +p.dataset.i; if (i !== svcActive) go(i); }));
   svxTabs.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
-  $$('.svx__arrows button', svxEl).forEach(b => b.addEventListener('click', () => go((svcActive + +b.dataset.d + NS) % NS)));
 }
 /* accordion geometry: every panel is the open size; translate + a symmetric clip make the strip, so the photo never rescales */
 function svxLayout(i) {
@@ -2237,6 +2239,7 @@ function paintSvx(y, vh) {
     set(p, 'opacity', v[3].toFixed(3)); p.style.setProperty('--dim', v[4].toFixed(3));
     set(p, 'zIndex', String(10 - Math.round(a * 3))); set(p, 'pointerEvents', v[3] < 0.15 ? 'none' : '');
   });
+  if (svxMeterB) set(svxMeterB, 'transform', `scaleX(${((f + 1) / NS).toFixed(4)})`);
   svxFields.forEach((el, k) => set(el, 'opacity', clamp(1 - Math.abs(k - f)).toFixed(3)));
   svxGhost.forEach((el, k) => { const d = k - f, o = clamp(1 - Math.abs(d) * 1.8);
     set(el, 'opacity', o.toFixed(3)); set(el, 'transform', `translateX(calc(-50% + ${(d * -10 * W).toFixed(1)}px))`); });
@@ -2248,6 +2251,7 @@ function svxSet(i) {
     p.dataset.r = d === 0 ? 'c' : d === 1 ? 'r' : d === NS - 1 ? 'l' : d === 2 ? 'rr' : d === NS - 2 ? 'll' : 'h'; });
   [svxTabs, svxFields, svxGhost].forEach(list => list.forEach((el, k) => el.classList.toggle('is-on', k === i)));
   if (svxProg) svxProg.style.setProperty('--i', i);
+  if (svxMeterN) svxMeterN.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(NS).padStart(2, '0');
   if (svxInfo && LS === '3' && svxInfo.childElementCount) svxInfo.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: E_OUT });
   if (svxInfo) svxInfo.innerHTML = `<b>${esc(v.t)}</b><p>${esc(v.d)}</p><em>${esc(x.cap)}</em>${LS === '2' ? `<span class="svx__acts"><a class="svx__book" href="book/?${v.book}">Book this ${arrowSvg}</a>${v.how ? `<a class="svx__how" href="${v.how}">How it works</a>` : ''}</span>` : v.how ? `<a class="svx__how" href="${v.how}">How it works</a>` : ''}`;
   if (svxCta) { svxCta.href = 'book/?' + v.book; svxCta.setAttribute('aria-label', 'Book ' + v.t.toLowerCase()); }
