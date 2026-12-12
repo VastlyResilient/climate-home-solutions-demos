@@ -203,6 +203,8 @@ main { position: relative; z-index: 1; }
 
 /* ================= SERVICES, LOCKED: one pinned stage, one snap slot per service; nothing else on the page snaps ================= */
 html { scroll-snap-type: y proximity; }
+html.glide, html.glide body { scroll-snap-type: none; overscroll-behavior-y: none; }
+html.glide .svl__slot { scroll-snap-align: none; scroll-snap-stop: normal; }
 .svl { position: relative; z-index: 40; --step: 72vh; --step: 72svh; }
 .svl__pin { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; height: 100vh; height: 100svh; padding: clamp(96px, 12vh, 124px) clamp(16px, 3.8vw, 72px) clamp(18px, 3vh, 36px); color: #111111; transform-origin: 50% 70%; }
 .svl__film { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #7f9fd6, #e9d7bd); pointer-events: none; }
@@ -1652,7 +1654,7 @@ const hasHD = f => f && f.ok && f.spec.hd && f.spec.hd.d;
 /* only the films near the reader load: the arrival film on the first screen; the work films once that chapter is within ~2 screens */
 function pump() {
   if (loading || !manifestReady || !G.V) return;
-  const y = scrollY, V = G.V, sA = (y - G.cinTop) / G.SH, wS = (y - G.wkTop) / G.wSH, nearW = wS > -2.4 && wS < WP.end + 1;
+  const y = window.__glTo != null ? window.__glTo : scrollY, /* round 8h: a glide's destination loads first */ V = G.V, sA = (y - G.cinTop) / G.SH, wS = (y - G.wkTop) / G.wSH, nearW = wS > -2.4 && wS < WP.end + 1;
   const A = FILMS.arrive, P = FILMS.panel, B = FILMS.burner, D = FILMS.duct, S = FILMS.svcb, nearS = !!(S && S.ok && G.step) && y > G.svlTop - 4 * V && y < G.svlTop + NS * G.step + V;
   const idle = f => f && f.base === 'idle';
   const job =
@@ -1816,7 +1818,7 @@ const OPEN_ROOM = { a: 0.7, b: 0.72, c: 0.72 };
 const OPEN = (() => { const o = String(qs.get('open') || 'c').toLowerCase(); return o === 'a' || o === 'b' ? o : 'c'; })(); /* round 8: C is the pick */
 root.dataset.open = OPEN;
 /* round 8b: the looks (?look=1|2|3 for all three, or ?intro= ?svc= ?work= each); 0 = round 8 as reviewed */
-const lookOf = k => { const v = qs.get(k) || qs.get('look'); return v === '1' || v === '2' || v === '3' || (k === 'intro' && /^([4-9]|10|11)$/.test(v || '')) ? v : '0'; };
+const lookOf = k => { const v = qs.get(k) || qs.get('look') || ({ intro: '10', svc: '3' })[k]; return v === '1' || v === '2' || v === '3' || (k === 'intro' && /^([4-9]|10|11)$/.test(v || '')) ? v : '0'; };
 const LI = lookOf('intro'), LS = lookOf('svc'), LW = lookOf('work');
 let inkWords = [];
 if (LI === '3') { const ap = document.querySelector('.arr__p'); if (ap) { ap.querySelectorAll(document.documentElement.dataset.season === 'cool' ? '.s-heat' : '.s-cool').forEach(e => e.remove()); ap.innerHTML = ap.textContent.trim().split(/\s+/).map(w => '<span class="wi">' + w + '</span>').join(' '); inkWords = [...ap.querySelectorAll('.wi')]; } }
@@ -2239,6 +2241,7 @@ setSvc(0, false);
    Entering from above lands on the first service; scrolling up from the first or down from the last leaves the stage normally. */
 let wheelBusy = 0, wheelQuiet = 0;
 addEventListener('wheel', e => {
+  if (GLIDE) return;
   if (!G.step || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
   const y = scrollY, t = G.svlTop, last = t + (NS - 1) * G.step, dn = e.deltaY > 0, now = performance.now();
   const inside = dn ? (y >= t - G.V * 0.6 && y < last - 2) : (y > t + 2 && y <= last + 2);
@@ -2430,6 +2433,93 @@ const h2wLines = $$('#arr .h2w .mi');
 const arrVeil = $('#arrVeil'), arr = $('#arr'), arrLines = $$('#arr h2 .mi'), arrRest = [$('#arr .eyebrow'), $('.arr__p')], arrRows = $$('.arr__row'), arrBlur = $('#arrBlur'), arrBlurImg = $('#arrBlurImg'), arrEdge = $('#arrEdge');
 const wvig = $('#wvig'), wshade = $('#wshade'), wdim = $('#wdim'), wfta = $('#wfta'), wftaLines = $$('#wfta .mi'), wftaK = $('#wfta .fta__k'), wend = $('#wend'), wendLines = $$('#wend .mi'), wendRest = [$('#wend .eyebrow'), $('#wend .cap__fact'), $('#wend .wk__acts')];
 const G = {};
+/* ================= round 8h: ONE SWIPE, ONE STOP =================
+   Bobby: scrolling should not be a sensitive lever. A swipe (or one wheel flick, or one key) carries the page to the next point in a single
+   eased motion, and every animation between the two points plays through on the way. The stops are the rest moments of each chapter:
+   the landing, the intro, the heat / concerns / answer of the stage, the quote, each service, the readout, each tray, each step of the
+   work, the lock, each review, then page by page through the rest. ?glide=0 turns it off for comparison. */
+const GLIDE = qs.get('glide') !== '0';
+if (GLIDE) document.documentElement.classList.add('glide');
+let STOPS = [], gl = null, glEnd = 0;
+const maxY = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+function buildStops() {
+  if (!G.V) return;
+  const V = G.V, SH = G.SH || V, st = [0];
+  const a = roomScroll() + 0.12; st.push(G.cinTop + SH * Math.min(a + 1.2, PH.ce - 0.34));            /* the intro, every fact in */
+  const R = G.pH - G.psh;
+  st.push(G.pTop + V * 1.75, G.pTop + (V * 1.75 + R - V * 0.95) / 2, G.pTop + R - V * 0.05);          /* heat rises, the concerns, the answer */
+  st.push(G.qTop + G.qH / 2 - V / 2);                                                                  /* the quote, centred */
+  for (let i = 0; i < NS; i++) st.push(G.svlTop + i * G.step);                                          /* each service */
+  st.push(G.statsTop + Math.min(V * 0.92, Math.max(0, G.statsBot - G.statsTop - V)));                  /* the readout, all figures in */
+  if (G.trays) { st.push(G.whyTop); G.trays.forEach(p => st.push(p.top - p.st)); }                     /* each tray as it docks */
+  else pageThrough(st, G.whyTop, G.whyBot - G.whyTop, V);
+  [0.62, 1.95, 3.25, 4.1, Math.min(WP.end, (G.wkH - G.wSH) / G.wSH)].forEach(w => st.push(G.wkTop + w * G.wSH)); /* each step of the work */
+  $$('#inside ~ *').forEach(el => { if (el === adamEl || el.id === 'reviews' || el.offsetHeight < 40) return; pageThrough(st, docTop(el), el.offsetHeight, V); });
+  { const span = Math.max(1, G.aH - G.ash); st.push(G.aTop + span * 0.7, G.aTop + span); }            /* the lock: the line, then the warm close */
+  { const span = (G.rvSecH - G.rvSH) / V - 0.55; for (let j = 0; j < NR; j++) st.push(G.rvTop + V * (0.12 + j * Math.max(0.5, span) / Math.max(1, NR - 1))); }
+  const foot = $('footer') || $('#contact'); if (foot) pageThrough(st, docTop(foot), foot.offsetHeight, V);
+  st.push(maxY());
+  const M2 = maxY(); STOPS = [];
+  st.map(y => Math.round(clamp(y, 0, M2))).sort((p, q) => p - q).forEach(y => { if (!STOPS.length || y - STOPS[STOPS.length - 1] > V * 0.18) STOPS.push(y); });
+  if (STOPS.length > 1 && M2 - STOPS[STOPS.length - 2] < V * 0.4) STOPS.splice(STOPS.length - 2, 1); /* no near-twin of the very bottom */
+}
+function pageThrough(st, top, h, V) {                                                                   /* short blocks: centred; tall ones: a page at a time */
+  if (h <= V * 1.02) { st.push(top + h / 2 - V / 2); return; }
+  st.push(top); for (let y = top + V * 0.82; y < top + h - V; y += V * 0.82) st.push(y); st.push(top + h - V);
+}
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;                         /* one sway: eases in, glides, settles */
+function glideTo(y) {
+  const from = scrollY, to = Math.round(clamp(y, 0, maxY())), d = Math.abs(to - from); if (d < 2) return;
+  gl = { from, to, t0: performance.now(), dur: clamp(560 + Math.sqrt(d) * 17, 760, 1500) }; window.__glTo = to; pump();
+  requestAnimationFrame(glideStep);
+}
+function glideStep(now) {
+  if (!gl) return;
+  const k = clamp((now - gl.t0) / gl.dur);
+  scrollTo({ top: gl.from + (gl.to - gl.from) * ease(k), behavior: 'instant' });
+  if (k < 1) requestAnimationFrame(glideStep); else { gl = null; glEnd = performance.now(); window.__glTo = null; pump(); }
+}
+function nextStop(dir) {
+  const y = gl ? gl.to : scrollY;
+  if (dir > 0) { const n = STOPS.find(v => v > y + 3); return n == null ? maxY() : n; }
+  for (let i = STOPS.length - 1; i >= 0; i--) if (STOPS[i] < y - 3) return STOPS[i];
+  return 0;
+}
+const freeTarget = t => !!(t && t.closest && t.closest('input, textarea, select, [data-free], .menu.is-open'));
+if (GLIDE) {
+  /* wheel and trackpad: one flick = one stop. The trackpad's inertia tail is ignored; a fresh flick (a pause, or a jump in force) counts. */
+  let wLast = 0, wAbs = 0, wAcc = 0;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || freeTarget(e.target)) return;
+    e.preventDefault();
+    const now = performance.now(), a = Math.abs(e.deltaY), quiet = now - wLast > 220, fresh = quiet || a > Math.max(26, wAbs * 1.9);
+    wLast = now; wAbs = a;
+    if (gl) return;                                   /* mid-glide: the gesture is already being answered */
+    if (!fresh && now - glEnd < 1000) return;         /* the inertia tail of the flick that started it */
+    wAcc = quiet ? e.deltaY : wAcc + e.deltaY; if (Math.abs(wAcc) < 10) return;
+    wAcc = 0; glideTo(nextStop(Math.sign(e.deltaY)));
+  }, { passive: false });
+  /* touch: the page answers as soon as the finger has clearly moved, and carries on by itself; a second swipe mid-glide chains on */
+  let ts = null;
+  addEventListener('touchstart', e => { ts = e.touches.length === 1 && !freeTarget(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false } : null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!ts) return;
+    const dx = e.touches[0].clientX - ts.x, dy = e.touches[0].clientY - ts.y;
+    if (!ts.done && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { ts = null; return; }
+    e.preventDefault();
+    if (!ts.done && Math.abs(dy) > 26) { ts.done = true; glideTo(nextStop(dy < 0 ? 1 : -1)); }
+  }, { passive: false });
+  addEventListener('touchend', () => { ts = null; }, { passive: true });
+  /* keys */
+  addEventListener('keydown', e => {
+    if (freeTarget(e.target) || e.altKey || e.metaKey || e.ctrlKey) return;
+    const k = e.key, dn = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey), up = k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey);
+    if (dn || up) { e.preventDefault(); glideTo(nextStop(dn ? 1 : -1)); }
+    else if (k === 'Home') { e.preventDefault(); glideTo(0); } else if (k === 'End') { e.preventDefault(); glideTo(maxY()); }
+  });
+  new ResizeObserver(() => buildStops()).observe(document.body);
+}
+window.__glide = { stops: () => STOPS, go: d => glideTo(nextStop(d)), busy: () => !!gl };
 function build() {
   { const pin = $('#services'), hd = $('.svl__head'), cd = $('#svc'); if (pin && hd && cd) { pin.style.setProperty('--hb', Math.round(hd.offsetTop + hd.offsetHeight + 12) + 'px'); pin.style.setProperty('--cardH', Math.round(cd.offsetHeight) + 'px'); svxLayout(svcActive); svxFit(); } placePins();
   { const a7 = $('#arr'), c = $('.arr__ctas'), t = $('.arr__trust'); if (a7 && LI === '7' && c) a7.style.setProperty('--bandH', Math.round(c.offsetTop + c.offsetHeight + (innerWidth <= 760 ? 16 : 30)) + 'px');
@@ -2700,7 +2790,7 @@ addEventListener('scroll', kick, { passive: true });
 let pumpT = 0; addEventListener('scroll', () => { if (!pumpT) pumpT = setTimeout(() => { pumpT = 0; pump(); }, 150); }, { passive: true });
 
 let lastW = innerWidth, lastH = innerHeight;
-function full() { placeHero(); fitWord(); build(); camA.dirty = camW.dirty = camS.dirty = true; W8.clear(); camA.lastKey = camW.lastKey = camS.lastKey = ''; capList.forEach(c => c.last = ''); rvBlocks.forEach(b => b.last = ''); update(true); }
+function full() { placeHero(); fitWord(); build(); buildStops(); camA.dirty = camW.dirty = camS.dirty = true; W8.clear(); camA.lastKey = camW.lastKey = camS.lastKey = ''; capList.forEach(c => c.last = ''); rvBlocks.forEach(b => b.last = ''); update(true); }
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => {
   /* a phone's toolbar sliding in or out changes the height a little: keep the sequences, just refit the canvases */
