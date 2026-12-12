@@ -16,7 +16,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebPage","name":"How your system works","description":"A gas furnace, a combi boiler, a heat pump and a ductless mini split, taken apart in plain words.","isPartOf":{"@type":"WebSite","name":"Climate Home Solutions"}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"../"},{"@type":"ListItem","position":2,"name":"How your system works"}]}]}</script>
-<!-- Season site, "How your system works" (round 6, 2026-12-11; round 7 the same day). Same type, palette, header, motion grammar and film loader as ../index.html.
+<!-- Season site, "How your system works" (round 6, 2026-12-11; rounds 7 and 8 the same day; round 8: his job photo sits where the unit stands and dissolves into the film's first frame, labels with plain sentences, no numbered points). Same type, palette, header, motion grammar and film loader as ../index.html.
      Each unit: one of his real job photos, then an immersive stage: an "open" film scrubbed by scroll and an "orbit" film you can also turn
      by dragging sideways (r7-u-<unit>-open / -orbit in ../../img/films-r7.json, part positions from ../../img/r7-u-<unit>-parts.json;
      round 6's exploded film r6-x-<unit> plays until a unit's round 7 film lands), then How it works / What to look for / Sounds to notice / Safety, each fact
@@ -124,30 +124,37 @@ main { position: relative; z-index: 1; }
 /* ================= ONE UNIT ================= */
 .unit { position: relative; }
 .unit + .unit { margin-top: clamp(40px, 6vw, 100px); }
-/* 1. his job: a real photo of this kind of system, then the promise */
-.u-open { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(28px, 6vw, 120px); padding: clamp(60px, 7vw, 120px) 0 clamp(50px, 6vw, 100px); }
-.u-photo { position: relative; }
-.unit:nth-child(even) .u-open { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
-.unit:nth-child(even) .u-photo { order: 2; }
-.u-photo__f { position: relative; aspect-ratio: 4 / 5; max-height: 78vh; overflow: hidden; border-radius: 24px; background: rgb(13 23 51 / 0.08); box-shadow: 0 30px 60px -40px rgb(13 23 51 / 0.45); will-change: clip-path; }
-.u-photo__f img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.u-photo figcaption { display: flex; gap: 10px; margin-top: 14px; color: var(--ink2); font-size: 13.5px; line-height: 1.4; }
-.u-photo figcaption b { flex: none; color: var(--nink); font-weight: 620; }
+/* 1. the promise: eyebrow, headline, one sentence. Round 8: on desktop units.js moves it into the pinned stage, beside his job photo
+   (never over the film: it leaves before the film opens); on phones and portrait screens it stays here, above the stage. */
+.u-leadwrap { padding: clamp(60px, 7vw, 120px) 0 clamp(30px, 4vw, 60px); }
+.u-leadwrap.is-empty { display: none; }
 .u-lead .eyebrow { display: flex; gap: 14px; color: var(--mute); margin-bottom: clamp(18px, 2vw, 28px); }
 .u-lead .eyebrow em { font-style: normal; color: var(--nink); }
 .u-lead h2 { margin: 0; max-width: 760px; font-size: clamp(38px, 4.6vw, 86px); font-weight: 220; line-height: 1.0; letter-spacing: -0.04em; }
 .u-lead > p:last-child { max-width: 520px; margin: clamp(18px, 2vw, 30px) 0 0; color: var(--ink2); font-size: clamp(16px, 1.2vw, 20px); font-weight: 380; line-height: 1.5; }
+.u-in > .u-lead { position: absolute; left: 0; top: 0; z-index: 4; width: 440px; pointer-events: none; will-change: transform, opacity; }
+.u-in > .u-lead h2 { font-size: clamp(34px, 3.2vw, 60px); }
+.u-in > .u-lead > p:last-child { font-size: clamp(16px, 1.1vw, 19px); }
+/* his job: a real photo of this kind of system, sitting exactly where the unit stands in the film's first frame. It irises open as the
+   stage arrives, then dissolves into frame 0 in the same rounded window, and that window grows into the whole stage. */
+.u-job { position: absolute; left: 0; top: 0; z-index: 3; margin: 0; pointer-events: none; }
+.u-job__f { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; background: rgb(13 23 51 / 0.08); box-shadow: 0 30px 60px -40px rgb(13 23 51 / 0.45); will-change: clip-path, opacity; }
+.u-job__f img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.u-job figcaption { position: absolute; left: 0; right: 0; top: calc(100% + 12px); display: flex; gap: 10px; color: var(--ink2); font-size: 13.5px; line-height: 1.4; will-change: opacity; }
+.u-job figcaption b { flex: none; color: var(--nink); font-weight: 620; }
+/* the parts for screen readers (the labels on the stage are drawn for the eye) */
+.u-parts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 2. the unit, opened up and turnable: pinned; scroll is the playhead (runs with Reduce Motion on); a sideways drag turns it.
    touch-action pan-y: a vertical swipe always scrolls the page, a sideways one turns the unit. Depth layers move by transform/opacity only. */
-.u-film { position: relative; height: 460vh; height: 460lvh; }
+.u-film { position: relative; height: 560vh; height: 560lvh; }
 .u-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; will-change: clip-path; outline: none; }
-.u-in { position: absolute; inset: 0; overflow: hidden; background: #e3e6ec; will-change: clip-path; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.u-in { position: absolute; inset: 0; overflow: hidden; background: transparent; will-change: clip-path; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .u-in.can-turn { cursor: grab; }
 .u-in.is-turning { cursor: grabbing; }
 .u-stage:focus-visible .u-in::after { content: ""; position: absolute; inset: 10px; z-index: 5; border-radius: 22px; box-shadow: inset 0 0 0 2px var(--iceblue); pointer-events: none; }
 .u-cam { position: absolute; inset: 0; transform-origin: 50% 62%; will-change: transform; }
-.u-cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.u-cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: clip-path; }
 /* a warm key light that drifts across the unit as it opens and turns (a static gradient; only its transform and opacity move) */
 .u-light { position: absolute; top: 0; bottom: 0; left: -20%; z-index: 1; width: 140%; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: radial-gradient(ellipse 34% 52% at 36% 34%, rgb(255 238 212 / 0.34), rgb(255 238 212 / 0.12) 55%, rgb(255 238 212 / 0) 100%), radial-gradient(ellipse 30% 40% at 82% 78%, rgb(30 40 70 / 0.07), rgb(30 40 70 / 0) 100%); }
@@ -161,7 +168,7 @@ main { position: relative; z-index: 1; }
 .no-turn .u-hint .ht, .no-turn .u-hint .hb { display: none; }
 html.turned .u-hint { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .u-hint .hc { display: none; } .u-hint .hf { display: inline; } }
-.u-tag { position: absolute; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(28px, 5vh, 60px)); z-index: 3; margin: 0; pointer-events: none; }
+.u-tag { position: absolute; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(28px, 5vh, 60px)); z-index: 3; margin: 0; pointer-events: none; opacity: 0; }
 .u-tag .eyebrow { color: var(--mute); }
 .u-tag.dk .eyebrow { color: rgb(255 255 255 / 0.74); }
 .u-tag.dk b { color: #ffffff; }
@@ -182,17 +189,13 @@ html.turned .u-hint { opacity: 0; }
 .co.r .co__lab { text-align: left; }
 .co.l .co__lab { text-align: right; }
 .co.t .co__lab, .co.b .co__lab { text-align: center; }
-.co.n .co__dot { left: -9px; top: -9px; width: 18px; height: 18px; color: #ffffff; font-size: 10px; font-weight: 650; line-height: 18px; text-align: center; font-style: normal; font-variant-numeric: tabular-nums; }
-.co.n .co__lead, .co.n .co__lab { display: none; }
-
-/* the parts, as a list (until the film's part positions exist, and on phones for the one-line notes) */
-.u-parts { padding-top: clamp(40px, 5vw, 80px); }
-.u-parts[hidden] { display: none; }
-.plist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 56px); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); counter-reset: p; }
-.plist li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 13px 0; border-bottom: 1px solid var(--hair); counter-increment: p; }
-.plist li::before { content: counter(p, decimal-leading-zero); color: var(--mute); font-size: 11.5px; font-weight: 650; letter-spacing: 0.08em; padding-top: 3px; font-variant-numeric: tabular-nums; }
-.plist b { display: block; font-size: 16px; font-weight: 600; }
-.plist span { display: block; margin-top: 2px; color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
+/* phones: the name runs into its sentence ("Burners: a hot igniter lights the gas…"), so each label takes fewer lines */
+.co.il .co__lab b, .co.il .co__lab span { display: inline; }
+.co.il .co__lab b::after { content: ":"; }
+.co.il .co__lab span { margin-left: 0.3em; }
+.co.il .co__lab { line-height: 1.38; }
+.co.sm .co__lab b { font-size: 13.5px; }
+.co.sm .co__lab span { font-size: 12.5px; line-height: 1.34; }
 
 /* 3. what you can do with it: label left, rows right (no cards) */
 .grid2 { display: grid; grid-template-columns: minmax(200px, 0.6fr) minmax(0, 2fr); column-gap: clamp(40px, 7vw, 150px); }
@@ -284,15 +287,14 @@ html.turned .u-hint { opacity: 0; }
   .nav .cta { min-height: 42px; padding: 0 14px; font-size: 15px; }
   .subnav { top: 82px; width: calc(100% - 20px); }
   .subnav a { flex: 1 1 0; min-width: 0; padding: 9px 4px; font-size: 13px; }
-  .u-open, .unit:nth-child(even) .u-open { grid-template-columns: 1fr; gap: 26px; padding: 44px 0 46px; }
-  .unit:nth-child(even) .u-photo { order: 0; }
-  .u-photo__f { aspect-ratio: 4 / 4.2; max-height: 62vh; }
+  .u-leadwrap { padding: 44px 0 30px; }
   .u-lead h2 { font-size: clamp(34px, 9.4vw, 52px); }
-  .u-film { height: 420vh; height: 420lvh; }
-  .u-tag { display: none; }
+  .u-film { height: 540vh; height: 540lvh; }
+  .u-tag { left: 16px; bottom: calc(100lvh - 100svh + 14px); }
+  .u-tag b { display: none; }
 }
 @media (max-width: 760px) {
-  .signs, .plist { grid-template-columns: 1fr; }
+  .signs { grid-template-columns: 1fr; }
   .snd__h { display: none; }
   .snd__r { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 0; }
   .snd__s { font-size: 19px; }
@@ -371,11 +373,7 @@ html.turned .u-hint { opacity: 0; }
   <div id="units">
   <!-- ============================== GAS FURNACE ============================== -->
   <section class="unit" id="furnace" data-unit="furnace" aria-labelledby="furnace-h">
-    <div class="wrap u-open">
-      <figure class="u-photo">
-        <div class="u-photo__f" data-iris><img src="img/job-furnace.webp" alt="A Bryant gas furnace with a new galvanized supply plenum and return in a brick basement" width="1125" height="1500" loading="lazy" style="object-position:50% 55%"></div>
-        <figcaption><b>His job</b><span>Bryant gas furnace with a new galvanized plenum and return.</span></figcaption>
-      </figure>
+    <div class="wrap u-leadwrap">
       <div class="u-lead">
         <p class="eyebrow" data-rise><em class="u-num">01</em><span>Gas furnace</span></p>
         <h2 id="furnace-h" data-lines>Warm air to every room on a cold morning.</h2>
@@ -385,16 +383,15 @@ html.turned .u-hint { opacity: 0; }
     <div class="u-film">
       <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A gas furnace opening up: its doors swing open, the burners light and the blower spins. Scroll to open it; once it is open, drag sideways or use the left and right arrow keys to turn it.">
         <div class="u-in">
-          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i><div class="u-calls" aria-hidden="true"></div></div>
-          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Opened up</span><b>Gas furnace</b></p>
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><img src="img/job-furnace.webp" alt="A Bryant gas furnace with a new galvanized supply plenum and return in a brick basement" width="1125" height="1500" loading="lazy" style="object-position:50% 55%"></div><figcaption><b>His job</b><span>Bryant gas furnace with a new galvanized plenum and return.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Model</span><b>Gas furnace</b></p>
           <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
         </div>
       </div>
     </div>
-    <div class="wrap u-parts grid2" hidden>
-      <p class="eyebrow">The main parts</p>
-      <ol class="plist"></ol>
-    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
     <div class="wrap u-body">
       <div class="grid2 blk2">
         <p class="eyebrow" data-rise>How it works</p>
@@ -443,11 +440,7 @@ html.turned .u-hint { opacity: 0; }
 
   <!-- ============================== COMBI BOILER ============================== -->
   <section class="unit" id="boiler" data-unit="boiler" aria-labelledby="boiler-h">
-    <div class="wrap u-open">
-      <figure class="u-photo">
-        <div class="u-photo__f" data-iris><img src="img/job-boiler.webp" alt="A white wall-hung boiler on a plywood board with copper near-boiler piping, a red circulator pump and an expansion tank" width="1362" height="1500" loading="lazy" style="object-position:58% 50%"></div>
-        <figcaption><b>His job</b><span>Wall-hung boiler with copper near-boiler piping.</span></figcaption>
-      </figure>
+    <div class="wrap u-leadwrap">
       <div class="u-lead">
         <p class="eyebrow" data-rise><em class="u-num">02</em><span>Combi boiler</span></p>
         <h2 id="boiler-h" data-lines>Warm radiators and a hot shower, from one wall unit.</h2>
@@ -457,16 +450,15 @@ html.turned .u-hint { opacity: 0; }
     <div class="u-film">
       <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A wall-hung combi boiler opening up: the front comes away, the burner fires and the pump turns. Scroll to open it; once it is open, drag sideways or use the left and right arrow keys to turn it.">
         <div class="u-in">
-          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i><div class="u-calls" aria-hidden="true"></div></div>
-          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Opened up</span><b>Combi boiler</b></p>
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><img src="img/job-boiler.webp" alt="A white wall-hung boiler on a plywood board with copper near-boiler piping, a red circulator pump and an expansion tank" width="1362" height="1500" loading="lazy" style="object-position:58% 50%"></div><figcaption><b>His job</b><span>Wall-hung boiler with copper near-boiler piping.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Model</span><b>Combi boiler</b></p>
           <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
         </div>
       </div>
     </div>
-    <div class="wrap u-parts grid2" hidden>
-      <p class="eyebrow">The main parts</p>
-      <ol class="plist"></ol>
-    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
     <div class="wrap u-body">
       <div class="grid2 blk2">
         <p class="eyebrow" data-rise>How it works</p>
@@ -515,11 +507,7 @@ html.turned .u-hint { opacity: 0; }
 
   <!-- ============================== HEAT PUMP ============================== -->
   <section class="unit" id="heatpump" data-unit="heatpump" aria-labelledby="heatpump-h">
-    <div class="wrap u-open">
-      <figure class="u-photo">
-        <div class="u-photo__f" data-iris><img src="img/job-heatpump.webp" alt="A two-fan outdoor heat pump on a stand behind a chain-link fence beside a house with white siding" width="1236" height="1500" loading="lazy" style="object-position:42% 40%"></div>
-        <figcaption><b>His job</b><span>Two-fan outdoor heat pump behind a protective fence.</span></figcaption>
-      </figure>
+    <div class="wrap u-leadwrap">
       <div class="u-lead">
         <p class="eyebrow" data-rise><em class="u-num">03</em><span>Heat pump</span></p>
         <h2 id="heatpump-h" data-lines>Heat in winter and cool in summer, from one outdoor unit.</h2>
@@ -529,16 +517,15 @@ html.turned .u-hint { opacity: 0; }
     <div class="u-film">
       <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="An outdoor heat pump opening up: its panels come away, the fan spins and the coil goes to work. Scroll to open it; once it is open, drag sideways or use the left and right arrow keys to turn it.">
         <div class="u-in">
-          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i><div class="u-calls" aria-hidden="true"></div></div>
-          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Opened up</span><b>Heat pump</b></p>
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><img src="img/job-heatpump.webp" alt="A two-fan outdoor heat pump on a stand behind a chain-link fence beside a house with white siding" width="1236" height="1500" loading="lazy" style="object-position:42% 40%"></div><figcaption><b>His job</b><span>Two-fan outdoor heat pump behind a protective fence.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Model</span><b>Heat pump</b></p>
           <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
         </div>
       </div>
     </div>
-    <div class="wrap u-parts grid2" hidden>
-      <p class="eyebrow">The main parts</p>
-      <ol class="plist"></ol>
-    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
     <div class="wrap u-body">
       <div class="grid2 blk2">
         <p class="eyebrow" data-rise>How it works</p>
@@ -587,11 +574,7 @@ html.turned .u-hint { opacity: 0; }
 
   <!-- ============================== DUCTLESS MINI SPLIT ============================== -->
   <section class="unit" id="minisplit" data-unit="minisplit" aria-labelledby="minisplit-h">
-    <div class="wrap u-open">
-      <figure class="u-photo">
-        <div class="u-photo__f" data-iris><img src="img/job-minisplit.webp" alt="A white ductless wall unit mounted high on a green wall, below a ceiling light" width="1125" height="1500" loading="lazy" style="object-position:62% 40%"></div>
-        <figcaption><b>His job</b><span>Ductless wall unit installed in a green room.</span></figcaption>
-      </figure>
+    <div class="wrap u-leadwrap">
       <div class="u-lead">
         <p class="eyebrow" data-rise><em class="u-num">04</em><span>Ductless mini split</span></p>
         <h2 id="minisplit-h" data-lines>The room that never feels right, fixed on its own.</h2>
@@ -601,16 +584,15 @@ html.turned .u-hint { opacity: 0; }
     <div class="u-film">
       <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A ductless wall unit opening up: the front panel lifts, the blower wheel spins and the louvre swings. Scroll to open it; once it is open, drag sideways or use the left and right arrow keys to turn it.">
         <div class="u-in">
-          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i><div class="u-calls" aria-hidden="true"></div></div>
-          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Opened up</span><b>Ductless mini split</b></p>
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><img src="img/job-minisplit.webp" alt="A white ductless wall unit mounted high on a green wall, below a ceiling light" width="1125" height="1500" loading="lazy" style="object-position:62% 40%"></div><figcaption><b>His job</b><span>Ductless wall unit installed in a green room.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="eyebrow">Model</span><b>Ductless mini split</b></p>
           <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
         </div>
       </div>
     </div>
-    <div class="wrap u-parts grid2" hidden>
-      <p class="eyebrow">The main parts</p>
-      <ol class="plist"></ol>
-    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
     <div class="wrap u-body">
       <div class="grid2 blk2">
         <p class="eyebrow" data-rise>How it works</p>

@@ -65,7 +65,7 @@ main { position: relative; z-index: 1; }
 #why, #area, #faq { scroll-margin-top: 64px; }
 
 /* ================= HEADER (AeroCore: transparent bar, frosted pill once scrolled) ================= */
-.nav { position: fixed; top: 0; left: 50%; z-index: 100; display: grid; grid-template-columns: minmax(220px, 1fr) auto minmax(180px, 1fr); align-items: center; gap: 32px; width: min(100% - 96px, var(--hero-max-width)); padding: 16px; color: #ffffff; transform: translate(-50%, 0); background-color: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); border: 1px solid rgb(255 255 255 / 0.3); border-top-color: transparent; border-radius: 0 0 18px 18px; transition: background-color 500ms var(--e-out), color 500ms var(--e-out), transform 700ms var(--e-out), box-shadow 500ms var(--e-out), border-color 500ms var(--e-out), padding 700ms var(--e-out), border-radius 700ms var(--e-out); }
+.nav { position: fixed; top: 0; left: 50%; z-index: 200; display: grid; grid-template-columns: minmax(220px, 1fr) auto minmax(180px, 1fr); align-items: center; gap: 32px; width: min(100% - 96px, var(--hero-max-width)); padding: 16px; color: #ffffff; transform: translate(-50%, 0); background-color: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); border: 1px solid rgb(255 255 255 / 0.3); border-top-color: transparent; border-radius: 0 0 18px 18px; transition: background-color 500ms var(--e-out), color 500ms var(--e-out), transform 700ms var(--e-out), box-shadow 500ms var(--e-out), border-color 500ms var(--e-out), padding 700ms var(--e-out), border-radius 700ms var(--e-out); }
 .nav.is-scrolled { transform: translate(-50%, 14px); background-color: rgb(255 255 255 / 0.62); color: #111111; padding: 10px 12px 10px 24px; border-radius: 40px; border-color: rgb(0 0 0 / 0.07); box-shadow: 0 12px 30px -12px rgb(40 30 10 / 0.12); }
 .nav.is-scrolled.is-dark { background-color: rgb(10 14 26 / 0.36); color: #ffffff; border-color: rgb(255 255 255 / 0.14); box-shadow: none; }
 .brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-width: 0; }
@@ -90,14 +90,14 @@ main { position: relative; z-index: 1; }
 .cta svg.i { font-size: 16px; }
 .nav__menu { width: 44px; height: 44px; border: 0; border-radius: 6px; padding: 0; background: transparent; color: inherit; cursor: pointer; align-items: center; justify-content: center; }
 .nav__menu svg { width: 22px; height: 22px; }
-.menu { position: fixed; z-index: 99; left: 16px; right: 16px; top: 84px; padding: 10px 22px 16px; border-radius: 22px; background: rgb(255 255 255 / 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 22px 60px rgb(21 34 34 / 0.14); color: #111111; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 400ms var(--e-out), transform 700ms var(--e-out), visibility 0s linear 400ms; }
+.menu { position: fixed; z-index: 199; left: 16px; right: 16px; top: 84px; padding: 10px 22px 16px; border-radius: 22px; background: rgb(255 255 255 / 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 22px 60px rgb(21 34 34 / 0.14); color: #111111; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 400ms var(--e-out), transform 700ms var(--e-out), visibility 0s linear 400ms; }
 .menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 400ms var(--e-out), transform 700ms var(--e-out); }
 .menu a { display: block; padding: 14px 0; border-bottom: 1px solid rgb(0 0 0 / 0.08); font-size: 24px; font-weight: 300; letter-spacing: -0.01em; }
 .menu a:last-child { border-bottom: 0; }
 
 /* ================= HERO + CINEMATIC CHAPTER: one pinned stage. Line 1 in front of the furnace, row 2 behind it (AeroCore's depth sandwich);
    then the furnace comes toward you until its louvred door fills the screen, blur-dissolves into the burners, then follows the air ================= */
-.cin { position: relative; z-index: 30; height: 560vh; height: 560lvh; }
+.cin { position: relative; z-index: 30; height: 485vh; height: 485lvh; }
 .cin__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .hero__glow { position: absolute; inset: 0; background: radial-gradient(circle at 52% 26%, rgb(255 255 255 / 0.24), transparent 36%); pointer-events: none; will-change: opacity; }
 .hero__title { position: absolute; top: var(--t1, 168px); left: 4%; z-index: 10; margin: 0; width: 96vw; color: #ffffff; pointer-events: none; will-change: transform, opacity; }
@@ -128,11 +128,13 @@ main { position: relative; z-index: 1; }
 .film__dim { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: #06080d; }
 /* know-how captions ride the films: the outgoing line goes up, the incoming one comes from below (scrubbed, reversible) */
 .caps { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-.cap { position: absolute; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(32px, 6vh, 72px)); width: min(620px, calc(100% - 48px)); color: #ffffff; visibility: hidden; }
-.cap .eyebrow { color: rgb(255 255 255 / 0.72); margin-bottom: 14px; }
-.cap h3 { margin: 0; font-size: clamp(34px, 3.9vw, 72px); font-weight: 220; line-height: 1.02; letter-spacing: -0.035em; text-shadow: 0 1px 24px rgb(0 0 0 / 0.18); }
+.cap { position: absolute; left: clamp(24px, 5vw, 96px); top: 50%; transform: translateY(-46%); width: min(600px, 43vw); color: var(--nink); visibility: hidden; }
+.cap .eyebrow { color: #4a5670; margin-bottom: 14px; }
+.cap h3 { margin: 0; font-size: clamp(34px, 3.6vw, 64px); font-weight: 240; line-height: 1.02; letter-spacing: -0.035em; }
 .cap h3 .mi { will-change: transform; }
-.cap__fact { margin: clamp(14px, 1.3vw, 22px) 0 0; max-width: 470px; color: rgb(255 255 255 / 0.86); font-size: clamp(15px, 1.02vw, 18px); font-weight: 400; line-height: 1.55; text-shadow: 0 1px 12px rgb(0 0 0 / 0.25); }
+.cap__fact { margin: clamp(14px, 1.3vw, 22px) 0 0; max-width: 500px; color: #1f2b47; font-size: clamp(16px, 1.1vw, 19px); font-weight: 400; line-height: 1.55; }
+.cap__pts { margin-top: clamp(14px, 1.6vw, 22px); }
+.cap__pts, .cap__fact { will-change: opacity; }
 .cap__src { display: inline-block; margin-top: 10px; color: rgb(255 255 255 / 0.58); font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: color 500ms var(--e-out); }
 .cap__src:hover { color: #ffffff; }
 .cap__fact, .cap__src, .cap .eyebrow { will-change: opacity; }
@@ -183,37 +185,43 @@ main { position: relative; z-index: 1; }
 
 /* ================= OPENING (round 7): the film pushes into one compartment and comes out in a bright room; the company introduces itself
    on the room's calm side (measured from the film's last frame, or "calm" in the manifest). No panel: only a soft, edgeless light where needed ================= */
-.arr { position: absolute; z-index: 8; right: clamp(24px, 6vw, 112px); top: var(--arr-top, calc(50% - 170px)); width: min(520px, 36vw); color: var(--nink); pointer-events: none; visibility: hidden; }
-.arr.is-left { right: auto; left: clamp(24px, 6vw, 112px); }
-.arr-veil { position: absolute; inset: 0; z-index: 7; opacity: 0; pointer-events: none; background: radial-gradient(var(--vr, 42% 62%) at var(--vx, 76%) var(--vy, 50%), rgb(255 250 242 / 0.9), rgb(255 250 242 / 0.5) 46%, rgb(255 250 242 / 0) 100%); will-change: opacity; }
-.arr-veil.is-dark { background: radial-gradient(var(--vr, 42% 62%) at var(--vx, 76%) var(--vy, 50%), rgb(8 12 24 / 0.82), rgb(8 12 24 / 0.42) 46%, rgb(8 12 24 / 0) 100%); }
-.arr.is-light, .arr.is-light .arr__why b { color: #ffffff; }
-.arr.is-light .eyebrow, .arr.is-light .arr__p, .arr.is-light .arr__why, .arr.is-light .arr__why span { color: rgb(255 255 255 / 0.88); }
-.arr.is-light .arr__why { border-top-color: rgb(255 255 255 / 0.3); }
-.arr.is-light h2 { text-shadow: 0 1px 24px rgb(0 0 0 / 0.2); }
-.arr .eyebrow { color: #2c3a5c; margin-bottom: 18px; }
-.arr h2 { margin: 0; font-size: clamp(38px, 4.1vw, 74px); font-weight: 240; line-height: 1.02; letter-spacing: -0.035em; }
+.arr { position: absolute; z-index: 8; left: clamp(24px, 6vw, 112px); top: max(112px, calc(50% - 290px)); width: min(600px, 46vw); color: var(--nink); pointer-events: none; visibility: hidden; }
+.arr-blur { position: absolute; inset: 0; z-index: 6; overflow: hidden; opacity: 0; pointer-events: none; will-change: opacity; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 88%); mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 88%); }
+.arr-blur img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.arr-veil { position: absolute; inset: 0; z-index: 7; opacity: 0; pointer-events: none; background: linear-gradient(90deg, rgb(255 250 242 / 0.62) 0%, rgb(255 250 242 / 0.42) 44%, rgb(255 250 242 / 0) 80%); will-change: opacity; }
+.arr .eyebrow { color: #2c3a5c; margin-bottom: 16px; }
+.arr h2 { margin: 0; font-size: clamp(40px, 4.2vw, 76px); font-weight: 260; line-height: 1.02; letter-spacing: -0.035em; }
 .arr h2 .mi { will-change: transform; }
-.arr__p { margin: 22px 0 0; max-width: 450px; color: #1f2b47; font-size: clamp(16px, 1.12vw, 19px); font-weight: 380; line-height: 1.5; }
-.arr__why { margin: 22px 0 0; padding-top: 16px; max-width: 450px; border-top: 1px solid rgb(13 23 51 / 0.2); color: #1f2b47; font-size: 15px; line-height: 1.45; }
-.arr__why b { font-weight: 620; color: var(--nink); }
-.arr__why span { display: block; margin-top: 6px; color: #3d4966; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
+[data-season="cool"] .s-heat, [data-season="heat"] .s-cool, :root:not([data-season]) .s-cool { display: none; }
+.arr__p { margin: 18px 0 0; max-width: 520px; color: #1f2b47; font-size: clamp(16px, 1.15vw, 19px); font-weight: 400; line-height: 1.5; }
+.arr__rows { margin: 22px 0 0; padding: 0; max-width: 560px; }
+.arr__row { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid rgb(13 23 51 / 0.16); }
+.arr__row dt { color: #3d4966; font-size: 13px; font-weight: 620; line-height: 1.5; }
+.arr__row dd { margin: 0; color: #18233f; font-size: clamp(15px, 1.02vw, 17px); line-height: 1.5; }
+.arr__row a { color: var(--nink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .arr a { pointer-events: auto; }
 
 /* ================= SERVICES, LOCKED: one pinned stage, one snap slot per service; nothing else on the page snaps ================= */
 html { scroll-snap-type: y proximity; }
 .svl { position: relative; z-index: 40; --step: 72vh; --step: 72svh; }
 .svl__pin { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; height: 100vh; height: 100svh; padding: clamp(96px, 12vh, 124px) clamp(16px, 3.8vw, 72px) clamp(18px, 3vh, 36px); color: #111111; transform-origin: 50% 70%; }
+.svl__film { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #7f9fd6, #e9d7bd); pointer-events: none; }
+.svl__film canvas { display: block; width: 100%; height: 100%; }
+.svl__wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(246 242 236 / 0.62) 0%, rgb(246 242 236 / 0) 28%), linear-gradient(90deg, rgb(246 242 236 / 0.3) 0%, rgb(246 242 236 / 0) 46%); }
+.svl__head, .svl__grid { position: relative; z-index: 1; }
 .svl__head { width: 100%; max-width: var(--hero-max-width); margin: 0 auto clamp(14px, 2.6vh, 34px); }
 .svl__head h2 { margin: 0; color: #111111; font-size: clamp(29px, 3.4vw, 62px); font-weight: 260; line-height: 1.04; letter-spacing: -0.03em; }
-.svl__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); width: 100%; max-width: var(--hero-max-width); margin: 0 auto; }
-.svl__stack { display: grid; grid-template-rows: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); min-width: 0; min-height: 0; }
+.svl__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(14px, 1.25vw, 22px); width: 100%; max-width: var(--hero-max-width); margin: 0 auto; }
+.svl__stack { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: end; gap: clamp(14px, 1.25vw, 22px); min-width: 0; min-height: 0; }
 .svl__slots { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
 .svl__slot { height: var(--step); scroll-snap-align: start; scroll-snap-stop: always; }
 .svl__slot:last-child { height: 100vh; height: 100svh; }
 .cap-card { position: relative; overflow: hidden; border: 1px solid rgb(40 34 24 / 0.08); border-radius: 18px; background: rgb(255 255 255 / 0.66); box-shadow: 0 24px 60px -24px rgb(60 46 24 / 0.16); will-change: transform, opacity; }
 .cap-card__label { position: relative; z-index: 1; color: #6f7475; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; line-height: 1; text-transform: uppercase; }
-.svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
+.svc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); min-height: 0; background: rgb(255 255 255 / 0.74); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); border-color: rgb(255 255 255 / 0.5); }
+.svl__stack .meter { grid-row: 2; width: min(100%, 420px); background: rgb(255 255 255 / 0.74); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgb(255 255 255 / 0.5); }
+.svl__stack .cap-card--metric { display: none; }
+.meter__how { display: inline-block; margin-top: 12px; color: #111111; font-size: 14px; font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
 .svc__media { position: relative; min-height: 0; overflow: hidden; background: #2a2622; will-change: clip-path; }
 .svc__media > img, .svc__brand { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
 .svc__media .was, .svc__media .is-on { visibility: visible; }
@@ -266,7 +274,9 @@ html { scroll-snap-type: y proximity; }
 .cap-card--metric:hover em svg { transform: translateX(4px); }
 
 /* ================= WHAT YOU CAN COUNT ON: a precision readout on a frosted photo in the band's own colour (recipe 18) ================= */
-.stats { position: relative; z-index: 80; isolation: isolate; overflow: hidden; padding: clamp(56px, 6vw, 110px) clamp(16px, 3.8vw, 72px) clamp(56px, 5.5vw, 100px); border-radius: 32px; color: #f4f6fb; background: #10131c; }
+.stats { position: relative; z-index: 80; isolation: isolate; overflow: clip; height: 215vh; height: 215lvh; border-radius: 32px; color: #f4f6fb; background: #10131c; }
+/* round 8: the readout holds on screen while its four figures roll in one after another (it went by too fast) */
+.stats__pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding: clamp(88px, 10vh, 120px) clamp(16px, 3.8vw, 72px) clamp(40px, 6vh, 80px); }
 .stats__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .stats__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.08); }
 .stats__tint { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(circle at 84% 8%, rgb(113 145 208 / 0.16), transparent 40%), linear-gradient(180deg, rgb(14 18 30 / 0.8) 0%, rgb(14 18 30 / 0.88) 46%, rgb(12 15 24 / 0.93) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.05); }
@@ -304,6 +314,10 @@ html { scroll-snap-type: y proximity; }
 .tray-l { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .tray-l h3 { margin: 0; max-width: 520px; font-size: clamp(30px, 3vw, 48px); font-weight: 280; line-height: 1.08; letter-spacing: -0.03em; }
 .tray-l .ans { margin: 18px 0 0; max-width: 470px; color: #2e3a55; font-size: clamp(16px, 1.1vw, 19px); font-weight: 380; line-height: 1.5; }
+.pts { margin: 18px 0 0; padding: 0; max-width: 480px; list-style: none; }
+.pts li { position: relative; padding: 8px 0 8px 22px; border-top: 1px solid rgb(13 23 51 / 0.1); color: #1f2b47; font-size: clamp(14.5px, 0.98vw, 16px); line-height: 1.42; }
+.pts li::before { content: ""; position: absolute; left: 2px; top: 0.95em; width: 9px; height: 5px; border-left: 1.6px solid var(--iceblue); border-bottom: 1.6px solid var(--iceblue); transform: rotate(-45deg); }
+@media (max-height: 820px) and (min-width: 761px) { .tray-l h3 { font-size: clamp(28px, 2.6vw, 40px); } .pts { margin-top: 12px; } .pts li { padding: 6px 0 6px 22px; } .num strong { font-size: clamp(56px, 5.2vw, 88px); } }
 .num { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 20px; padding-top: 22px; border-top: 1px solid rgb(13 23 51 / 0.16); }
 .num strong { font-size: clamp(64px, 6.4vw, 112px); font-weight: 200; line-height: 0.84; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .num span { max-width: 300px; padding-bottom: 6px; color: #2e3a55; font-size: 15px; line-height: 1.4; }
@@ -321,13 +335,17 @@ html { scroll-snap-type: y proximity; }
 .tabrow { display: none; }
 
 /* ================= INSIDE THE WORK: the furnace front opens, the burners light, then the air (moved later in round 6) ================= */
-.wk { position: relative; z-index: 46; height: 680vh; height: 680lvh; }
-.wk__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #06080d; }
-.wk__end { position: absolute; z-index: 7; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(32px, 6vh, 72px)); width: min(620px, calc(100% - 48px)); color: #ffffff; visibility: hidden; }
-.wk__end .eyebrow { color: rgb(255 255 255 / 0.76); margin-bottom: 14px; }
-.wk__end h3 { margin: 0 0 22px; font-size: clamp(32px, 3.6vw, 64px); font-weight: 220; line-height: 1.02; letter-spacing: -0.035em; text-shadow: 0 1px 24px rgb(0 0 0 / 0.2); }
-.wk__go { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; border-radius: 6px; background: rgb(245 247 252 / 0.94); color: #111111; font-size: 15px; font-weight: 600; transition: background-color 500ms var(--e-out), transform 500ms var(--e-out); }
-.wk__go:hover { background: #ffffff; transform: translateY(-1px); }
+.wk { position: relative; z-index: 46; height: 590vh; height: 590lvh; }
+.wk__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: linear-gradient(180deg, #efe6d8 0%, #f4ede3 100%); }
+/* round 8: the film is a window (about 40% of the screen); the words get the rest */
+.wk__stage > .film { inset: auto; left: 53%; right: clamp(16px, 3vw, 48px); top: clamp(96px, 12vh, 124px); bottom: clamp(28px, 7vh, 72px); border-radius: 26px; overflow: hidden; background: #1a1712; box-shadow: 0 30px 70px -40px rgb(40 26 10 / 0.5); }
+.wk__stage .film__vig, .wk__stage .film__shade, .wk .fta { display: none; }
+.wk__end { position: absolute; z-index: 7; left: clamp(24px, 5vw, 96px); top: 50%; transform: translateY(-46%); width: min(600px, 43vw); color: var(--nink); visibility: hidden; }
+.wk__acts { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 24px; }
+.wk__end .eyebrow { color: #4a5670; margin-bottom: 14px; }
+.wk__end h3 { margin: 0; font-size: clamp(34px, 3.6vw, 64px); font-weight: 240; line-height: 1.02; letter-spacing: -0.035em; }
+.wk__go { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; border-radius: 6px; background: #111111; color: #ffffff; font-size: 15px; font-weight: 600; transition: background-color 500ms var(--e-out), transform 500ms var(--e-out); }
+.wk__go:hover { background: #2a2a2a; transform: translateY(-1px); }
 .wk__go svg { width: 18px; height: 18px; transition: transform 700ms var(--e-out); }
 .wk__go:hover svg { transform: translateX(4px); }
 
@@ -399,6 +417,12 @@ html { scroll-snap-type: y proximity; }
 .close { position: relative; z-index: 50; color: #161616; }
 .close__block { padding: clamp(80px, 8vw, 150px) 0 0; }
 .close__block:last-child { padding-bottom: clamp(80px, 8vw, 150px); }
+#faq { position: relative; margin-top: clamp(40px, 5vw, 90px); padding-top: clamp(120px, 12vw, 220px); padding-bottom: clamp(140px, 12vw, 220px); }
+#faq > :not(.faq__bg) { position: relative; z-index: 1; }
+.faq__bg { position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 74%, transparent 100%); }
+.faq__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0.94; }
+.faq__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(246 238 226 / 0) 0%, rgb(246 238 226 / 0) 26%, rgb(246 238 226 / 0.5) 52%, rgb(246 238 226 / 0.62) 100%); }
 .map { position: relative; margin-top: clamp(30px, 3vw, 52px); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #0b0d12; will-change: clip-path; }
 .map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
 .map__lb { position: absolute; left: calc(50% + 36px); top: 50.4%; transform: translateY(-50%); color: #ffffff; font-size: clamp(16px, 1.4vw, 22px); font-weight: 400; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgb(0 0 0 / 0.75); }
@@ -440,9 +464,15 @@ html { scroll-snap-type: y proximity; }
   .brand__name { display: none; }
 }
 @media (max-width: 1080px) {
-  .svl__grid { grid-template-columns: 1fr; }
+  .svl__grid { grid-template-columns: 1fr; align-content: end; }
   .svl__stack { display: none; }
-  .svc__count, .svc__bar { display: block; }
+  .svc { grid-template-columns: clamp(84px, 13vw, 132px) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "m n" "a a" "l l"; column-gap: 14px; row-gap: 10px; padding: 14px; }
+  .svc__body { display: contents; }
+  .svc__media { grid-area: m; aspect-ratio: 1; align-self: start; border-radius: 12px; }
+  .svc__media .cap-card__label, .svc__count, .svc__bar, .svc__shade { display: none; }
+  .svc__now { grid-area: n; align-self: center; }
+  .svc__acts { grid-area: a; }
+  .svc__list { grid-area: l; }
 }
 @media (max-width: 980px) {
   .ro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -478,19 +508,28 @@ html { scroll-snap-type: y proximity; }
   .hero__caption { top: calc(var(--t1) + 25px); bottom: auto; left: 5%; max-width: none; color: rgb(255 255 255 / 0.94); font-size: 15px; }
   .hero__caption::before { display: none; }
   .hero__caption .stars { display: inline; margin-right: 6px; }
-  .arr, .arr.is-left { left: 6%; right: 6%; top: 86px; width: auto; }
-  .arr.is-bottom { top: auto; bottom: calc(100lvh - 100svh + 30px); }
-  .arr-veil { --vr: 78% 34%; }
-  .arr .eyebrow { margin-bottom: 12px; }
-  .arr h2 { font-size: clamp(30px, 8.4vw, 42px); }
-  .arr__p { margin-top: 12px; font-size: 15px; line-height: 1.45; }
-  .arr__why { margin-top: 12px; padding-top: 10px; font-size: 14px; }
+  .arr { left: 6%; right: 6%; top: 84px; width: auto; }
+  .arr-blur { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 96%); mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 96%); }
+  .arr-veil { background: linear-gradient(180deg, rgb(255 250 242 / 0.62) 0%, rgb(255 250 242 / 0.5) 62%, rgb(255 250 242 / 0) 96%); }
+  .arr .eyebrow { margin-bottom: 10px; }
+  .arr h2 { font-size: clamp(30px, 8.4vw, 40px); }
+  .arr__p { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .arr__rows { margin-top: 14px; }
+  .arr__row { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
+  .arr__row dt { font-size: 12.5px; }
+  .arr__row dd { font-size: 14.5px; line-height: 1.42; }
   .grid2 { display: flex; flex-direction: column; width: min(100% - 48px, var(--hero-max-width)); }
+  #faq { margin-top: 30px; padding-top: calc(min(104vw, 560px) * 0.66); padding-bottom: 96px; }
+  .faq__bg { bottom: auto; height: min(104vw, 560px); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 58%, transparent 100%); }
+  .faq__bg::after { display: none; }
   .blk__main { margin-top: 18px; }
-  .cap, .wk__end { left: 24px; }
-  .cap h3 { font-size: clamp(32px, 9vw, 46px); }
-  .wk__end h3 { font-size: clamp(30px, 8.4vw, 42px); }
-  .cap__fact { font-size: 15px; }
+  .wk__stage > .film { left: 12px; right: 12px; top: 78px; bottom: auto; height: 36svh; border-radius: 20px; }
+  .cap, .wk__end { left: 22px; right: 22px; width: auto; top: calc(78px + 36svh + 22px); transform: none; }
+  .cap h3, .wk__end h3 { font-size: clamp(28px, 7.8vw, 38px); }
+  .cap__fact { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .cap__pts { margin-top: 10px; }
+  .cap__pts li { padding: 6px 0 6px 22px; font-size: 14px; }
+  .wk__acts { margin-top: 16px; gap: 18px; }
   .rvx__card { left: 14px; right: 14px; width: auto; top: auto; bottom: calc(100lvh - 100svh + 18px); border-radius: 22px; }
   .rvx__bar { left: 18px; right: 18px; top: 88px; font-size: 13px; }
 }
@@ -514,6 +553,8 @@ html { scroll-snap-type: y proximity; }
   .tray-card.last { border-top-right-radius: 0; }
   .tray-l h3 { font-size: 27px; }
   .tray-l .ans { margin-top: 10px; font-size: 15.5px; }
+  .pts { margin-top: 12px; }
+  .pts li { padding: 7px 0 7px 22px; font-size: 14.5px; }
   .num { margin-top: 18px; padding-top: 16px; column-gap: 14px; }
   .num strong { font-size: 58px; }
   .num span { font-size: 13.5px; }
@@ -527,7 +568,7 @@ html { scroll-snap-type: y proximity; }
   .svl__pin { padding: 84px 16px 14px; }
   .svl__head { margin-bottom: 12px; }
   .svl__head h2 { font-size: clamp(27px, 7.6vw, 36px); }
-  .svc { grid-template-columns: 1fr; grid-template-rows: minmax(clamp(110px, 22svh, 220px), 1fr) auto; }
+  .svc { padding: 12px; column-gap: 12px; row-gap: 8px; }
   .svc__media .cap-card__label { top: 14px; left: 16px; }
   .svc__count { top: 12px; right: 14px; }
   .svc__body { gap: 10px; padding: 14px 16px 12px; }
@@ -614,12 +655,20 @@ html { scroll-snap-type: y proximity; }
       </div>
       <p class="hero__caption" id="hCap"><span><span class="stars" aria-hidden="true">★★★★★</span><b id="rate">5.0</b> on Google from 7 reviews</span></p>
 
+      <div class="arr-blur" id="arrBlur" aria-hidden="true"><img id="arrBlurImg" alt="" decoding="async"></div>
       <div class="arr-veil" id="arrVeil" aria-hidden="true"></div>
+      <!-- round 8: the intro is stacked (opening A's layout, which Bobby praised) on the room, blurred behind the words. Written for someone in
+           a hurry: what he fixes, how fast, the price, when to reach him. Facts: claim-ledger rows 6, 7, 13-16 and the Google reviews. -->
       <div class="arr" id="arr">
-        <p class="eyebrow">Climate Home Solutions</p>
-        <h2><span class="ml"><span class="mi">Heating and cooling,</span></span><span class="ml"><span class="mi">run by its owner.</span></span></h2>
-        <p class="arr__p">Aneudy Tavarez runs it. Furnaces, boilers, heat pumps, central air and ductless mini splits, installed and repaired.</p>
-        <p class="arr__why"><b>Why people call him:</b> he answers, comes quickly and quotes fast.<span>From his Google reviews</span></p>
+        <p class="eyebrow">Climate Home Solutions · New Britain, CT</p>
+        <h2><span class="ml"><span class="mi"><span class="s-heat">No heat? Call</span><span class="s-cool">A/C quit? Call</span></span></span><span class="ml"><span class="mi">the owner directly.</span></span></h2>
+        <p class="arr__p">Aneudy Tavarez runs the company and answers his own phone. One person looks after you, from the first call to the finished job.</p>
+        <dl class="arr__rows">
+          <div class="arr__row"><dt>What he fixes</dt><dd>Furnaces (gas and oil), boilers, heat pumps, central air, mini splits, ductwork and thermostats. Repairs, new systems and yearly upkeep.</dd></div>
+          <div class="arr__row"><dt>How fast</dt><dd>Customers say he came the same day, or the next morning on a weekend.</dd></div>
+          <div class="arr__row"><dt>Your price</dt><dd>Every home gets its own quote. Customers call his prices reasonable, and one found his beat the other quotes she got.</dd></div>
+          <div class="arr__row"><dt>Reach him</dt><dd>Mon–Fri 7–6, Sat 7–2. <a href="tel:+14752284977">Call</a> or <a href="sms:+14752284977">text</a> (475) 228-4977.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -662,6 +711,9 @@ html { scroll-snap-type: y proximity; }
        service and the stage can't be left until all eight have been shown. Order follows the season (?season=heat|cool, else the date). -->
   <div class="svl" id="svl">
     <section class="svl__pin" id="services" aria-labelledby="services-title">
+      <!-- round 8: the control-window film from opening B (r7-open-b) plays behind the services, one stretch of it per service, as the
+           reader steps through them; the frosted card keeps his real job photo for each service -->
+      <div class="svl__film" id="sfilm" aria-hidden="true"><canvas id="scv"></canvas><i class="svl__wash"></i></div>
       <div class="svl__head"><h2 id="services-title" data-lines>Everything that keeps your home comfortable.</h2></div>
       <div class="svl__grid">
         <article class="cap-card svc" id="svc" data-lift="0">
@@ -673,9 +725,9 @@ html { scroll-snap-type: y proximity; }
           </div>
         </article>
         <div class="svl__stack">
-          <div class="cap-card meter" data-lift="1" aria-hidden="true">
+          <div class="cap-card meter" data-lift="1">
             <span class="cap-card__label">Service</span>
-            <div><p class="meter__n"><b id="meterN">01</b><span>/ 08</span></p><p class="meter__next" id="meterNext"></p><i class="meter__bar"><b id="meterBar"></b></i></div>
+            <div><p class="meter__n"><b id="meterN">01</b><span>/ 08</span></p><p class="meter__next" id="meterNext"></p><i class="meter__bar"><b id="meterBar"></b></i><a class="meter__how" href="units/">Not sure what you have? See how each system works</a></div>
           </div>
           <a class="cap-card cap-card--metric" href="units/" data-lift="2">
             <img src="../img/furnace-ductwork.jpg" alt="A furnace and its galvanised supply ductwork in a basement" width="750" height="1000" loading="lazy" style="object-position:50% 46%" data-settle>
@@ -692,6 +744,7 @@ html { scroll-snap-type: y proximity; }
     <section class="stats" id="figures" aria-labelledby="stats-title">
       <div class="stats__bg" aria-hidden="true"><img src="r6-frost-stats.webp" alt="" width="1400" height="1867" loading="lazy"></div>
       <div class="stats__tint" aria-hidden="true"></div>
+      <div class="stats__pin">
       <div class="stats__header"><h2 id="stats-title" data-lines>What you can count on.</h2></div>
       <div class="ro" id="ro">
         <div class="ro__cell">
@@ -723,6 +776,7 @@ html { scroll-snap-type: y proximity; }
           <p class="ro__sub"><a href="sms:+14752284977">(475) 228-4977</a></p>
         </div>
       </div>
+      </div>
     </section>
   </div>
 
@@ -744,7 +798,7 @@ html { scroll-snap-type: y proximity; }
         <div class="fold"><button class="tab" type="button" data-i="0" style="left:0;background:var(--k1)">01&nbsp;&nbsp;The owner</button></div>
         <div class="tray-card first" style="background:var(--k1);border-radius:0 32px 32px 32px">
           <div class="tray-l">
-            <div><h3>You deal with Aneudy, the owner.</h3><p class="ans">Call or text and you reach the name on the card. It's his business on the line, so your job gets his attention.</p></div>
+            <div><h3>You deal with Aneudy, the owner.</h3><p class="ans">Call or text and you reach the name on the card. It's his business on the line, so your job gets his attention.</p><ul class="pts"><li>He looks at the problem himself and tells you what he found.</li><li>He has promised customers he stands behind his work.</li><li>Gas, oil or electric: one company for the whole system.</li></ul></div>
             <div class="num"><strong>6 of 7</strong><span>Google reviews mention him by name</span></div>
           </div>
           <div class="tray-r card"><img src="../img/house-card.jpg" alt="Aneudy Tavarez's business card: CEO and founder of Climate Home Solutions LLC" width="1024" height="599" loading="lazy"></div>
@@ -755,7 +809,7 @@ html { scroll-snap-type: y proximity; }
         <div class="fold"><button class="tab" type="button" data-i="1" style="left:25%;background:var(--k2)">02&nbsp;&nbsp;Quick</button></div>
         <div class="tray-card" style="background:var(--k2)">
           <div class="tray-l">
-            <div><h3>Quick when the house can't wait.</h3><p class="ans">Call or text, and he comes out, takes a look and gets a price to you, fast.</p></div>
+            <div><h3>Quick when the house can't wait.</h3><p class="ans">Call or text, and he comes out, takes a look and gets a price to you, fast.</p><ul class="pts"><li>Open Monday to Saturday from 7 AM.</li><li>Breakdowns in his reviews were seen the same day or the next.</li><li>A text works as well as a call: send your town and what the system is doing.</li></ul></div>
             <div class="num"><strong>24</strong><span>business hours from his visit to Nora's quote</span></div>
           </div>
           <figure class="tray-r tray-q"><blockquote><span class="hang">“</span>He came that day and had a quote to me within 24 business hours.”</blockquote><figcaption>Nora Peck<span>★★★★★ Google review</span></figcaption></figure>
@@ -766,7 +820,7 @@ html { scroll-snap-type: y proximity; }
         <div class="fold"><button class="tab" type="button" data-i="2" style="left:50%;background:var(--k3)">03&nbsp;&nbsp;Straight quotes</button></div>
         <div class="tray-card" style="background:var(--k3)">
           <div class="tray-l">
-            <div><h3>Straight answers, in plain words.</h3><p class="ans">You hear what he found and what it means, in plain words, while the work is done.</p></div>
+            <div><h3>Straight answers, in plain words.</h3><p class="ans">You hear what he found and what it means, in plain words, while the work is done.</p><ul class="pts"><li>Your quote is for your home, after he has seen it.</li><li>Customers call his prices reasonable.</li><li>He points out other problems he finds: one customer had heating fixes she didn't know she needed.</li></ul></div>
             <div class="num num--link"><a href="sms:+14752284977">Ask him a question by text</a></div>
           </div>
           <figure class="tray-r tray-q"><blockquote><span class="hang">“</span>Honest, Knowledgeable and explains what's going on as they work…”</blockquote><figcaption>Dontay S.<span>★★★★★ Yelp review, January 2025</span></figcaption></figure>
@@ -777,7 +831,7 @@ html { scroll-snap-type: y proximity; }
         <div class="fold"><button class="tab" type="button" data-i="3" style="left:75%;background:var(--k4)">04&nbsp;&nbsp;Done right</button></div>
         <div class="tray-card last" style="background:var(--k4);border-radius:32px 0 32px 32px">
           <div class="tray-l">
-            <div><h3>Names you know, fitted neatly.</h3><p class="ans">This Navien combi boiler is one of his own jobs, its copper piping run in straight, tidy lines.</p></div>
+            <div><h3>Names you know, fitted neatly.</h3><p class="ans">This Navien combi boiler is one of his own jobs, its copper piping run in straight, tidy lines.</p><ul class="pts"><li>He does all the work he said he would.</li><li>Jobs finish on time, even when the install gets difficult.</li><li>Customers say the finished system looks really good.</li></ul></div>
             <div class="num"><strong>5</strong><span>equipment brands in his job photos: Bryant, Navien, Mitsubishi, Samsung, Bosch</span></div>
           </div>
           <div class="tray-r ph"><img src="../img/navien-and-furnace.jpg" alt="A wall-hung Navien combi boiler with copper piping in a basement, a Climate Home Solutions job" width="750" height="1000" loading="lazy" style="object-position:50% 38%"></div>
@@ -787,60 +841,49 @@ html { scroll-snap-type: y proximity; }
     </div>
   </section>
 
-  <!-- 8. INSIDE THE WORK (moved here in round 6): the furnace front, the panel comes off (r6-panel), the burners light (r4-burner),
+  <!-- 8. INSIDE THE WORK, round 8: about 60% information, 40% film. The work films play in a window beside (desktop) or above (phones) four
+       steps of what a visit gets the customer; the lessons moved to units/. Earlier note (round 6): the furnace front, the panel comes off (r6-panel), the burners light (r4-burner),
        then the air (r4-duct). Captions are what the homeowner can notice or do; facts from ../research/hvac-knowledge.md (read 2026-12-10).
        data-film: which film they ride; data-a / data-b: where they hold, as fractions of that film's scroll. -->
   <section class="wk" id="inside" aria-label="Inside the work">
     <div class="wk__stage" id="wstage">
-      <div class="film" id="wfilm" role="img" aria-label="The front panel of a gas furnace comes off, the burners light, then warm air travels through the ductwork into a living room.">
+      <div class="film" id="wfilm" role="img" aria-label="A generated film: the front panel of a gas furnace comes off, the burners light, then warm air travels through the ductwork into a living room.">
         <canvas id="wcv" aria-hidden="true"></canvas>
         <div class="film__vig" id="wvig"></div>
         <div class="film__shade" id="wshade"></div>
         <div class="film__dim" id="wdim"></div>
       </div>
       <div class="caps" id="wcaps">
-        <div class="cap" data-film="panel" data-a="0.04" data-b="0.62">
-          <p class="eyebrow">Inside the work</p>
-          <h3><span class="ml"><span class="mi">Behind the panel,</span></span><span class="ml"><span class="mi">once a year.</span></span></h3>
-          <p class="cap__fact">A good heating tune-up checks the gas connections, gas pressure, burner combustion and the heat exchanger.</p>
-          <a class="cap__src" href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist" target="_blank" rel="noopener">ENERGY STAR maintenance checklist</a>
+        <div class="cap" data-film="panel" data-a="0.04" data-b="0.96">
+          <p class="eyebrow">When you call</p>
+          <h3><span class="ml"><span class="mi">He finds the cause</span></span><span class="ml"><span class="mi">and tells you plainly.</span></span></h3>
+          <p class="cap__fact">Aneudy comes out himself, checks the system and explains what he found as he works, so you know what you are paying for.</p>
+          <ul class="pts cap__pts"><li>Furnaces, boilers, heat pumps, central air and mini splits</li><li>Gas, oil and electric systems</li><li>If it can’t be saved, you get a quote for a new one</li></ul>
         </div>
-        <div class="cap" data-film="burner" data-a="0.02" data-b="0.47">
-          <p class="eyebrow">If it lights, then stops</p>
-          <h3><span class="ml"><span class="mi">No proven flame,</span></span><span class="ml"><span class="mi">no gas.</span></span></h3>
-          <p class="cap__fact">A flame sensor must prove the flame within seconds or the gas shuts off. After a few tries the furnace locks out: that's the time to call.</p>
-          <a class="cap__src" href="https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81" target="_blank" rel="noopener">Bryant 912S manual</a>
+        <div class="cap" data-film="burner" data-a="0.03" data-b="0.96">
+          <p class="eyebrow">Repairs and upkeep</p>
+          <h3><span class="ml"><span class="mi">Heat back on,</span></span><span class="ml"><span class="mi">and running right.</span></span></h3>
+          <p class="cap__fact">When your system can be fixed, he fixes it. A yearly tune-up keeps it running well through the cold months.</p>
+          <ul class="pts cap__pts"><li>No heat, no cooling, leaks and short-cycling</li><li>Cleaning and tune-ups for furnaces, boilers and A/C</li><li>Fixes for the problems he finds along the way</li></ul>
         </div>
-        <div class="cap" data-film="burner" data-a="0.53" data-b="0.97">
-          <p class="eyebrow">Safety</p>
-          <h3><span class="ml"><span class="mi">You can't see or</span></span><span class="ml"><span class="mi">smell carbon monoxide.</span></span></h3>
-          <p class="cap__fact">Put a CO alarm on every level and outside bedrooms, and test it monthly.</p>
-          <a class="cap__src" href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/CO-Alarms" target="_blank" rel="noopener">US CPSC</a>
+        <div class="cap" data-film="duct" data-a="0.02" data-b="0.46">
+          <p class="eyebrow">New systems</p>
+          <h3><span class="ml"><span class="mi">A new system,</span></span><span class="ml"><span class="mi">quoted for your home.</span></span></h3>
+          <p class="cap__fact">When it is time to replace, you get a quote for your house and the install done the way he said, finished on time.</p>
+          <ul class="pts cap__pts"><li>Gas and oil furnaces, boilers, condensers and heat pumps</li><li>Air handlers and ductless mini splits</li><li>Thermostat fitted and set up with the new system</li></ul>
         </div>
-        <div class="cap" data-film="duct" data-a="0.02" data-b="0.30">
-          <p class="eyebrow">Weak air from one vent?</p>
-          <h3><span class="ml"><span class="mi">It's often the ducts,</span></span><span class="ml"><span class="mi">not the furnace.</span></span></h3>
-          <p class="cap__fact">Typical ducts lose 20–30% of the air they move through leaks, holes and loose joints.</p>
-          <a class="cap__src" href="https://www.energystar.gov/saveathome/heating-cooling/duct-sealing" target="_blank" rel="noopener">ENERGY STAR</a>
-        </div>
-        <div class="cap" data-film="duct" data-a="0.36" data-b="0.63">
-          <p class="eyebrow">Bills up, comfort down?</p>
-          <h3><span class="ml"><span class="mi">Check the filter</span></span><span class="ml"><span class="mi">first.</span></span></h3>
-          <p class="cap__fact">Poor airflow alone can cut a system's efficiency by up to 15%. Most filters need changing every 2–3 months.</p>
-          <a class="cap__src" href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist" target="_blank" rel="noopener">ENERGY STAR</a>
-        </div>
-        <div class="cap" data-film="duct" data-a="0.69" data-b="0.9">
-          <p class="eyebrow">Dusty house?</p>
-          <h3><span class="ml"><span class="mi">Cleaner air starts</span></span><span class="ml"><span class="mi">at the filter.</span></span></h3>
-          <p class="cap__fact">Use at least a MERV 13 filter, or the best your system can take.</p>
-          <a class="cap__src" href="https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home" target="_blank" rel="noopener">US EPA</a>
+        <div class="cap" data-film="duct" data-a="0.52" data-b="0.95">
+          <p class="eyebrow">Every room</p>
+          <h3><span class="ml"><span class="mi">Comfort in</span></span><span class="ml"><span class="mi">every room.</span></span></h3>
+          <p class="cap__fact">Ductwork and mini splits bring heat and cooling to the rooms that never feel right.</p>
+          <ul class="pts cap__pts"><li>New supply ducts fitted with new equipment</li><li>Mini splits for rooms the main system doesn’t reach</li><li>One company for the whole job, from the first call</li></ul>
         </div>
       </div>
-      <p class="fta" id="wfta" aria-hidden="true"><span class="fta__k">Then</span><span class="ml"><span class="mi">Follow</span></span><span class="ml"><span class="mi">the air.</span></span></p>
       <div class="wk__end" id="wend">
-        <p class="eyebrow">Furnace, boiler, heat pump, mini split</p>
-        <h3><span class="ml"><span class="mi">What's inside yours,</span></span><span class="ml"><span class="mi">and what to listen for.</span></span></h3>
-        <a class="wk__go" href="units/">See how every system works <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></a>
+        <p class="eyebrow">How your system works</p>
+        <h3><span class="ml"><span class="mi">Curious what’s</span></span><span class="ml"><span class="mi">inside yours?</span></span></h3>
+        <p class="cap__fact">See a furnace, boiler, heat pump and mini split opened up, with each part explained in plain words.</p>
+        <div class="wk__acts"><a class="wk__go" href="units/">See each system opened up <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></a><a class="svc__how" href="book/">Book a visit</a></div>
       </div>
     </div>
   </section>
@@ -905,8 +948,10 @@ html { scroll-snap-type: y proximity; }
         <div class="map" id="map" data-iris><picture><source media="(max-width: 760px)" srcset="../img/r5-map-m.webp" width="986" height="1752"><img src="../img/r5-map-d.webp" alt="Satellite map of Connecticut with the Climate Home Solutions mark on New Britain" width="2336" height="1314" loading="lazy" decoding="async"></picture><span class="map__lb" aria-hidden="true">New Britain</span></div>
       </div>
     </div>
-    <!-- 13. FAQ (4, kept) -->
+    <!-- 13. FAQ (4, kept). Round 8: a warm backdrop blended into the page: the thermostat-by-the-window still that ends the control-window
+         film (r7-open-b-end, mirrored; a generated room, not his job), faded out at every edge -->
     <div class="grid2 close__block" id="faq">
+      <div class="faq__bg" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="../img/r8-faq-m.webp" width="900" height="932"><img src="../img/r8-faq-d.webp" alt="" width="1920" height="1072" loading="lazy" decoding="async"></picture></div>
       <p class="eyebrow" data-rise>Questions</p>
       <dl class="blk__main faq"><i data-draw></i>
         <div class="faq__item" data-rise><dt>How do I get a quote?</dt><dd>Call or text, or <a class="tlink" href="book/">book online</a>. Tell us what's going on and we'll arrange a visit.</dd><i data-draw></i></div>
@@ -989,13 +1034,13 @@ function loadFrame(f, i, id, src) {
       /* repaint only when the new frame is (or replaces) the one on screen: an idle screen stays idle while the rest load */
       if (f.name === 'arrive' && i === f.n - 1 && !was) measureCalm(im);
       if (f.name === 'arrive' && i === 0 && !was) measureSoon();
-      if (!was || f.cur == null || Math.abs(i - f.cur) <= 1) { camA.dirty = camW.dirty = true; needPaint = true; kick(); } } res(); });
+      if (!was || f.cur == null || Math.abs(i - f.cur) <= 1 || f.name === 'svcb') { camA.dirty = camW.dirty = camS.dirty = true; needPaint = true; kick(); } } res(); });
     im.onerror = res; });
 }
 /* coarse to fine: first and last, every 4th, every 2nd, then the rest (6 requests in flight) */
 async function loadSet(f, hd) {
   const id = hd ? f.setId : ++f.setId; if (!hd) { f.frames = new Array(f.n); f.loaded = 0; }
-  const sp = f.spec, folder = hd ? (portrait ? sp.hd.m : sp.hd.d) : (portrait ? sp.m : sp.d);
+  const pt = portrait && !f.wide, sp = f.spec, folder = hd ? (pt ? sp.hd.m : sp.hd.d) : (pt ? sp.m : sp.d);
   const pat = hd ? sp.hd.pattern : (useWebp && sp.webpPattern ? sp.webpPattern : sp.pattern || 'f%03d.jpg');
   const N = f.n, done = new Set(), src = i => '../img/' + folder + '/' + fmt(pat, i);
   for (const st of [N, 4, 2, 1]) { const q = []; if (st === N) { q.push(0); if (N > 1) q.push(N - 1); } else for (let i = 0; i < N; i += st) if (!done.has(i)) q.push(i);
@@ -1004,7 +1049,7 @@ async function loadSet(f, hd) {
   return id === f.setId;
 }
 function loadEndblur(f) { const e = f.spec.endblur; if (!e || !e.d) return; const im = new Image(); im.decoding = 'async';
-  const p = portrait ? e.m : e.d; im.src = '../img/' + (useWebp ? p.replace(/\.jpg$/, '.webp') : p);
+  const p = portrait && !f.wide ? e.m : e.d; im.src = '../img/' + (useWebp ? p.replace(/\.jpg$/, '.webp') : p);
   im.onerror = () => { if (/\.webp$/.test(im.src)) im.src = '../img/' + p; };
   im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { f.endblur = im; camW.dirty = true; needPaint = true; kick(); }); }
 const near = (f, i) => { if (!f) return null; const fr = f.frames; if (fr[i]) return fr[i]; for (let d = 1; d < f.n; d++) { if (fr[i - d]) return fr[i - d]; if (fr[i + d]) return fr[i + d]; } return null; };
@@ -1013,10 +1058,12 @@ const hasHD = f => f && f.ok && f.spec.hd && f.spec.hd.d;
 function pump() {
   if (loading || !manifestReady || !G.V) return;
   const y = scrollY, V = G.V, sA = (y - G.cinTop) / G.SH, wS = (y - G.wkTop) / G.wSH, nearW = wS > -2.4 && wS < WP.end + 1;
-  const A = FILMS.arrive, P = FILMS.panel, B = FILMS.burner, D = FILMS.duct;
+  const A = FILMS.arrive, P = FILMS.panel, B = FILMS.burner, D = FILMS.duct, S = FILMS.svcb, nearS = !!(S && S.ok && G.step) && y > G.svlTop - 4 * V && y < G.svlTop + NS * G.step + V;
   const idle = f => f && f.base === 'idle';
   const job =
     A && A.ok && idle(A) && sA < PH.se + 1 ? [A, false] :
+    nearS && idle(S) ? [S, false] :
+    nearS && hasHD(S) && S.base === 'done' && S.hd === 'idle' ? [S, true] :
     nearW && idle(P) ? [P, false] :
     nearW && idle(B) ? [B, false] :
     nearW && idle(D) && wS > -1.2 ? [D, false] :
@@ -1025,7 +1072,7 @@ function pump() {
     nearW && hasHD(B) && B.base === 'done' && B.hd === 'idle' && wS > -0.3 && wS < WP.de ? [B, true] :
     nearW && hasHD(D) && D.base === 'done' && D.hd === 'idle' && wS > WP.be - 0.6 ? [D, true] : null;
   if (!job) return;
-  const [f, hd] = job; loading = true; f[hd ? 'hd' : 'base'] = 'loading'; if (!hd && f !== A) loadEndblur(f);
+  const [f, hd] = job; loading = true; f[hd ? 'hd' : 'base'] = 'loading'; if (!hd && f !== A && f !== S) loadEndblur(f);
   loadSet(f, hd).then(ok => { f[hd ? 'hd' : 'base'] = ok ? 'done' : 'idle'; probe.loaded[f.name] = f.loaded + (f.hd === 'done' ? ' hd' : ''); loading = false; pump(); });
 }
 const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1036,25 +1083,27 @@ async function startFilms() {
   /* the opening film: ?open=a|b|c (default a); a missing entry falls back to a, then to the provisional push (no film) */
   const ok = k => r7[k] && typeof r7[k] === 'object', k7 = ok('r7-open-' + OPEN) ? 'r7-open-' + OPEN : ok('r7-open-a') ? 'r7-open-a' : '';
   setupOpen(k7, k7 ? r7[k7] : null, r7.hero);
+  if (ok('r7-open-b')) setupFilm('svcb', r7['r7-open-b']); /* round 8: the services ride opening B's film */
   if (man['r6-panel']) setupFilm('panel', man['r6-panel']);
   if (man['r4-burner']) setupFilm('burner', man['r4-burner']);
   if (man['r4-duct']) setupFilm('duct', man['r4-duct']);
+  for (const k of ['panel', 'burner', 'duct']) if (FILMS[k]) FILMS[k].wide = true; /* round 8: shown in a near-square window */
   REVS = Array.isArray(man['r6-rev']) ? man['r6-rev'] : null;
   manifestReady = true; pump(); revWant();
 }
 
 /* --- two cameras: a canvas each, measured from its own sticky stage --- */
 const mkCam = (el, c) => ({ el, can: c, ctx: c.getContext('2d'), SW: 1, SH: 1, dpr: 1, BLUR: new Map(), lastKey: '', dirty: true });
-const camA = mkCam($('#film'), $('#cv')), camW = mkCam($('#wfilm'), $('#wcv'));
+const camA = mkCam($('#film'), $('#cv')), camW = mkCam($('#wfilm'), $('#wcv')), camS = mkCam($('#sfilm'), $('#scv'));
 function sizeCam(c) {
-  const st = c.el.parentElement; c.SW = st.clientWidth; c.SH = st.clientHeight;
+  const st = c.el; c.SW = st.clientWidth; c.SH = st.clientHeight; /* round 8: each film element fills or windows its stage */
   c.dpr = Math.min(devicePixelRatio || 1, 3, 1920 / Math.max(c.SW, c.SH, 1)); /* the films are 1920 at most (HD layer), so a bigger canvas only costs fill */
   const w = Math.round(c.SW * c.dpr), h = Math.round(c.SH * c.dpr);
   if (w !== c.can.width || h !== c.can.height) { c.can.width = w; c.can.height = h; }
   c.ctx.imageSmoothingEnabled = true; c.ctx.imageSmoothingQuality = 'high'; c.BLUR.clear(); c.dirty = true; c.lastKey = '';
 }
 function sizeCanvas() {
-  sizeCam(camA); sizeCam(camW);
+  sizeCam(camA); sizeCam(camW); sizeCam(camS);
   const np = innerHeight > innerWidth;
   if (np !== portrait) { portrait = np; for (const f of Object.values(FILMS)) { if (f.base !== 'idle' && !(f.name === 'arrive' && !f.ok)) { f.setId++; f.frames = new Array(f.n); f.loaded = 0; f.base = 'idle'; f.hd = 'idle'; f.endblur = null; } } loading = false;
     if (manifestReady && !(FILMS.arrive && FILMS.arrive.ok)) loadStandIn(); pump(); }
@@ -1165,11 +1214,11 @@ function placeHero() {
    m1-ce  the film is the playhead: the journey into the compartment (frames 0 to the room) takes the first split of the scroll (about
           two thirds, more when the room comes late in the film), the room the rest (slower, so the words can be read while the camera
           settles) · ce  the stage steps back · se  it has gone */
-const PH = { zs: 0.22, m1: 0.56, ce: 3.7, se: 4.6 };
+const PH = { zs: 0.1, m1: 0.26, room: 1.1, ce: 3.15, se: 3.85 }; /* round 8: one medium scroll to the room (was m1 0.56, room ~2.6, ce 3.7, se 4.6) */
 let OPEN_SPLIT = 0.62;
 /* where the room is clear in each film (fraction of the film); the manifest's "room" (fraction) or "roomFrame" wins */
 const OPEN_ROOM = { a: 0.7, b: 0.72, c: 0.72 };
-const OPEN = (() => { const o = String(qs.get('open') || 'a').toLowerCase(); return o === 'b' || o === 'c' ? o : 'a'; })();
+const OPEN = (() => { const o = String(qs.get('open') || 'c').toLowerCase(); return o === 'a' || o === 'b' ? o : 'c'; })(); /* round 8: C is the pick */
 root.dataset.open = OPEN;
 const OPENING = { key: '', spec: {}, room: OPEN_ROOM[OPEN], calm: null, standIn: null, map: null, measured: {}, side: '', veil: 0, light: false };
 /* where the landing unit sits in the film's first frame (fractions of that frame: x, y, w, h of the whole cut-out). From the manifest's
@@ -1180,7 +1229,7 @@ function setupOpen(key, spec, hero) {
   const sp = spec || {}; OPENING.key = key || ''; OPENING.spec = sp;
   const a = spec ? setupFilm('arrive', spec) : null; if (a && !a.ok) a.base = 'done';
   const rf = +sp.room || (sp.roomFrame && a && a.n > 1 ? sp.roomFrame / (a.n - 1) : 0);
-  OPENING.room = clamp(rf || OPEN_ROOM[OPEN] || 0.7, 0.3, 0.95); OPEN_SPLIT = clamp(0.35 + 0.35 * OPENING.room, 0.5, 0.68);
+  OPENING.room = clamp(rf || OPEN_ROOM[OPEN] || 0.7, 0.3, 0.95); OPEN_SPLIT = clamp((PH.room - PH.m1) / (PH.ce - 0.04 - PH.m1), 0.2, 0.68);
   /* "calm": "left" (wide screens; phones measure their own window) or { d: 'left'|'right', m: 'top'|'bottom' } */
   OPENING.calm = typeof sp.calm === 'string' ? { d: sp.calm } : sp.calm || null;
   const r = sp.startRect || (hero && hero.startRect); UNIT = { d: null, m: null };
@@ -1305,7 +1354,7 @@ function measureCalm(im) {
     /* a busy wall (picture frames, a lamp) gets a little more of the soft light behind the words, so the type reads first */
     const light = vLight + 0.08 < vDark, veil = clamp((light ? vLight : vDark) + clamp((S.sd - 0.06) * 3, 0, 0.3), 0, 0.85);
     OPENING.side = wide ? (pickA ? 'left' : 'right') : (pickA ? 'top' : 'bottom'); OPENING.light = light; OPENING.veil = veil;
-    arr.classList.toggle('is-left', OPENING.side === 'left'); arr.classList.toggle('is-bottom', OPENING.side === 'bottom'); arr.classList.toggle('is-light', light);
+    /* round 8: the words always stack top-left on a blurred copy of the room, so the calm-side pick only feeds the probe */
     arrVeil.classList.toggle('is-dark', light);
     const ty = wide ? Math.round(best.y * camA.SH + 0.02 * camA.SH) : 0; arr.style.setProperty('--arr-top', ty + 'px');
     arrVeil.style.setProperty('--vx', wide ? (pickA ? '22%' : '78%') : '50%'); arrVeil.style.setProperty('--vy', wide ? ((best.y + hb / 2) * 100).toFixed(1) + '%' : (pickA ? '24%' : '78%'));
@@ -1365,7 +1414,7 @@ function paintArrive(s) {
 
 /* ===== INSIDE THE WORK: phases in screen heights from the top of its stage =====
    0-pe the panel film (furnace front → panel off → in to the burners) · pe-be burners · be-de "Follow the air" · de-ce ducts · end */
-const WP = { pe: 1.5, be: 3.1, de: 3.7, ce: 5.6, end: 5.8 };
+const WP = { pe: 1.3, be: 2.55, de: 2.85, ce: 4.55, end: 4.85 }; /* round 8: shorter, the burners-to-ducts dissolve has no words now */
 const DUCT_MAP = [[0, 0], [0.15, 18 / 119], [0.175, 28 / 119], [1, 1]];
 const ductFrame = p => { for (let k = 1; k < DUCT_MAP.length; k++) { const [p0, f0] = DUCT_MAP[k - 1], [p1, f1] = DUCT_MAP[k]; if (p <= p1) return f0 + (f1 - f0) * (p - p0) / (p1 - p0); } return 1; };
 function paintWork(s) {
@@ -1420,7 +1469,7 @@ function paintWork(s) {
 }
 
 /* captions ride the films: lines rise in from their masks, hold, then leave upward (scrubbed, reversible) */
-const capList = $$('#wcaps .cap').map(el => ({ el, film: el.dataset.film, a: +el.dataset.a, b: +el.dataset.b, lines: $$('.mi', el), rest: [el.querySelector('.eyebrow'), el.querySelector('.cap__fact'), el.querySelector('.cap__src')].filter(Boolean), last: '' }));
+const capList = $$('#wcaps .cap').map(el => ({ el, film: el.dataset.film, a: +el.dataset.a, b: +el.dataset.b, lines: $$('.mi', el), rest: [el.querySelector('.eyebrow'), el.querySelector('.cap__fact'), el.querySelector('.cap__pts'), el.querySelector('.cap__src')].filter(Boolean), last: '' }));
 function paintCaps(list, film, p) {
   let shadeV = 0;
   for (const c of list) {
@@ -1501,6 +1550,18 @@ addEventListener('wheel', e => {
 }, { passive: false });
 /* a row in the index scrolls to its own step */
 svcRows.forEach(r => r.addEventListener('click', () => { const i = +r.dataset.i; scrollTo({ top: G.svlTop + i * G.step, behavior: 'smooth' }); }));
+
+/* round 8: the services film (opening B's control window → wire → thermostat), one stretch per service, crossfaded between frames so a
+   step glides; drawn only when the frame or the canvas changes, and only while the stage is near */
+function paintSvcFilm(y, vh) {
+  const F = FILMS.svcb; if (!F || !F.ok || !G.step) return;
+  if (y < G.svlTop - 1.2 * vh || y > G.svlTop + NS * G.step + vh) return;
+  const p = clamp((y - G.svlTop + 0.35 * vh) / ((NS - 1) * G.step + 0.35 * vh)), fi = p * (F.n - 1), i0 = Math.floor(fi), i1 = Math.min(F.n - 1, i0 + 1), fr = fi - i0;
+  const a = near(F, i0), b = F.frames[i1]; if (!a) return;
+  const key = i0 + ':' + (b && fr > 0.02 ? fr.toFixed(2) : '0') + ':' + a.src + (b ? b.src : '') + ':' + camS.can.width + 'x' + camS.can.height;
+  if (key === camS.lastKey && !camS.dirty) return; camS.lastKey = key; camS.dirty = false;
+  const x = camS.ctx; x.clearRect(0, 0, camS.can.width, camS.can.height); cover(camS, a); if (b && fr > 0.02) cover(camS, b, fr);
+}
 
 /* ---------- readout digits: a masked column 0-9 per figure, rolled into place on the scroll timeline ---------- */
 $$('.ro__dig').forEach(d => { d.innerHTML = '<span class="ro__col">' + Array.from({ length: 10 }, (_, i) => `<span>${i}</span>`).join('') + '</span>'; });
@@ -1626,8 +1687,8 @@ const band = $('#band'), stats = $('#figures'), foot = $('#contact'), why = $('#
 const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll');
 const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
 const adamEl = $('#statement'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
-const arrVeil = $('#arrVeil'), arr = $('#arr'), arrLines = $$('#arr h2 .mi'), arrRest = [$('#arr .eyebrow'), $('.arr__p'), $('.arr__why')];
-const wvig = $('#wvig'), wshade = $('#wshade'), wdim = $('#wdim'), wfta = $('#wfta'), wftaLines = $$('#wfta .mi'), wftaK = $('#wfta .fta__k'), wend = $('#wend'), wendLines = $$('#wend .mi'), wendRest = [$('#wend .eyebrow'), $('#wend .wk__go')];
+const arrVeil = $('#arrVeil'), arr = $('#arr'), arrLines = $$('#arr h2 .mi'), arrRest = [$('#arr .eyebrow'), $('.arr__p')], arrRows = $$('.arr__row'), arrBlur = $('#arrBlur'), arrBlurImg = $('#arrBlurImg');
+const wvig = $('#wvig'), wshade = $('#wshade'), wdim = $('#wdim'), wfta = $('#wfta'), wftaLines = $$('#wfta .mi'), wftaK = $('#wfta .fta__k'), wend = $('#wend'), wendLines = $$('#wend .mi'), wendRest = [$('#wend .eyebrow'), $('#wend .cap__fact'), $('#wend .wk__acts')];
 const G = {};
 function build() {
   anims.forEach(a => a.cancel()); anims = [];
@@ -1691,8 +1752,8 @@ function build() {
 
   /* 5. the readout arrives over the services as they step back; digits roll in like a counter, the gauges draw segment by segment */
   mk(svlPin, { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.92)', opacity: 0.28 }, G.statsTop - V, G.statsTop - V * 0.12);
-  $$('.ro__cell').forEach((cell, ci) => { const top = docTop(cell), d = +cell.querySelector('.ro__dig').dataset.d, col = cell.querySelector('.ro__col');
-    const a = top - V * 0.92 + ci * V * 0.035, b = top - V * 0.5 + ci * V * 0.035;
+  $$('.ro__cell').forEach((cell, ci) => { const d = +cell.querySelector('.ro__dig').dataset.d, col = cell.querySelector('.ro__col');
+    const a = G.statsTop - V * 0.4 + ci * V * 0.28, b = a + V * 0.4; /* round 8: one figure after another while the band holds */
     mk(col, { transform: 'translateY(0%)' }, { transform: `translateY(${(-d * 10).toFixed(2)}%)` }, a, b);
     const segs = $$('.ro__gauge b', cell); segs.forEach((g, i) => mk(g, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, lerp(a, b, 0.3 + 0.6 * i / Math.max(1, segs.length)), lerp(a, b, 0.42 + 0.6 * (i + 1) / Math.max(1, segs.length)))); });
 
@@ -1761,9 +1822,16 @@ function update(force) {
     set(camA.el, 'visibility', 'visible');
     paintArrive(s);
     /* the words come in once the room is clear, on its calm side, and leave just before the stage steps back */
-    const a = roomScroll() - 0.04, b = PH.ce - 0.3, wv = riseLines(arrLines, arrRest, s, a, b);
+    const a = roomScroll() + 0.12, b = PH.ce - 0.3, wv = riseLines(arrLines, arrRest, s, a, b); /* round 8: the room shows clearly for a moment first */
     set(arr, 'visibility', wv ? 'visible' : 'hidden');
-    set(arrVeil, 'opacity', (OPENING.veil * Math.min(sm(clamp((s - a + 0.1) / 0.4)), 1 - sm(clamp((s - b) / 0.3)))).toFixed(3));
+    /* round 8: the room blurs behind the words (the film's own blurred end frame), and the facts stack in one by one */
+    { const eb = OPENING.spec.endblur, want = eb ? '../img/' + (portrait ? eb.m : eb.d).replace(/[.]jpg$/, useWebp ? '.webp' : '.jpg') : '';
+      if (want && arrBlurImg._w !== want) { arrBlurImg._w = want; arrBlurImg.src = want; } }
+    const bo = Math.min(sm(clamp((s - a + 0.08) / 0.4)), 1 - sm(clamp((s - b) / 0.3)));
+    set(arrBlur, 'opacity', bo.toFixed(3)); set(arrVeil, 'opacity', bo.toFixed(3));
+    { const out = sm(clamp((s - b) / 0.28));
+      arrRows.forEach((r, i) => { const inn = sm(clamp((s - a - 0.24 - i * 0.2) / 0.3));
+        set(r, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(r, 'transform', 'translateY(' + ((1 - inn) * 16 - out * 14).toFixed(1) + 'px)'); }); }
     /* the stage steps back (AeroCore's scale-down) and reveals the pain stage waiting behind it */
     const u = clamp((s - PH.ce) / (PH.se - PH.ce));
     if (u > 0) { const k2 = Math.max(0.02, 1 - u * 0.9), ay = phoneMQ.matches ? 70 : 90;
@@ -1772,7 +1840,7 @@ function update(force) {
       set(stage, 'opacity', (1 - clamp((u - 0.35) / 0.45)).toFixed(3));
     } else { set(stage, 'transform', 'none'); set(stage, 'clipPath', 'none'); set(stage, 'opacity', '1'); }
     set(pstage, 'opacity', u >= 1 ? '1' : sm(clamp((u - 0.5) / 0.45)).toFixed(3));
-  } else { set(camA.el, 'visibility', 'hidden'); set(arr, 'visibility', 'hidden'); set(arrVeil, 'opacity', '0'); set(pstage, 'opacity', '1'); }
+  } else { set(camA.el, 'visibility', 'hidden'); set(arr, 'visibility', 'hidden'); set(arrVeil, 'opacity', '0'); set(arrBlur, 'opacity', '0'); set(pstage, 'opacity', '1'); }
 
   /* --- 3. the stage (Shinta, unchanged): heat rises from below once the chapter has gone, then cold air falls from above --- */
   const relP = y - (G.pTop + G.V), relC = y - G.pTop, PS = G.psh, R = G.pH - PS;
@@ -1794,6 +1862,7 @@ function update(force) {
 
   /* --- 5. services: the step you're on (each slot snaps, so every service gets its own stop) --- */
   setSvc(clamp(Math.round((y - G.svlTop) / G.step), 0, NS - 1));
+  paintSvcFilm(y, vh);
 
   /* --- 7. trays (desktop): each arriving tray pushes the ones behind it back a step and dims them; its right side irises in as it docks --- */
   if (G.trays) { const P = G.trays, k = P.map(p => { const span = Math.min(p.h, vh * 0.7); return io3(clamp((y - (p.top - p.st - span)) / span)); });
@@ -1815,13 +1884,13 @@ function update(force) {
     else if (w >= WP.de - 0.1) shadeV = paintCaps(capList, 'duct', clamp((w - WP.de) / (WP.ce - WP.de)));
     else paintCaps(capList, '', 0);
     const ev = riseLines(wendLines, wendRest, w, WP.ce - 0.15, 99, 0.3);
-    set(wend, 'visibility', ev ? 'visible' : 'hidden'); set($('#wend .wk__go'), 'pointerEvents', ev ? 'auto' : 'none');
+    set(wend, 'visibility', ev ? 'visible' : 'hidden'); set($('#wend .wk__acts'), 'pointerEvents', ev ? 'auto' : 'none');
     set(wshade, 'opacity', sm(clamp(Math.max(shadeV, ev ? clamp((w - WP.ce + 0.3) / 0.3) : 0) * 1.4)).toFixed(3));
     const u2 = (w - WP.be) / (WP.de - WP.be), fin = easeOutCubic(clamp((u2 - 0.08) / 0.3)), fout = easeOutCubic(clamp((u2 - 0.72) / 0.28)), fv = u2 > 0 && u2 < 1.02 && fout < 1;
     set(wfta, 'visibility', fv ? 'visible' : 'hidden');
     if (fv) { wftaLines.forEach((l, i) => set(l, 'transform', `translateY(${(fout > 0 ? -fout * 112 : (1 - fin) * (112 + i * 16)).toFixed(2)}%)`)); set(wftaK, 'opacity', Math.min(fin, 1 - fout).toFixed(3)); }
     set(wdim, 'opacity', (0.32 * Math.sin(Math.PI * clamp(u2))).toFixed(3));
-    wDark = w > -0.05 && w < WP.end;
+    wDark = false; /* round 8: a light stage */
   } else { set(camW.el, 'visibility', 'hidden'); paintCaps(capList, '', 0); set(wend, 'visibility', 'hidden'); set(wfta, 'visibility', 'hidden'); }
 
   /* --- 10. the logo lock (MVN, unchanged) --- */
@@ -1867,7 +1936,7 @@ addEventListener('scroll', kick, { passive: true });
 let pumpT = 0; addEventListener('scroll', () => { if (!pumpT) pumpT = setTimeout(() => { pumpT = 0; pump(); }, 150); }, { passive: true });
 
 let lastW = innerWidth, lastH = innerHeight;
-function full() { placeHero(); fitWord(); build(); camA.dirty = camW.dirty = true; W8.clear(); camA.lastKey = camW.lastKey = ''; capList.forEach(c => c.last = ''); rvBlocks.forEach(b => b.last = ''); update(true); }
+function full() { placeHero(); fitWord(); build(); camA.dirty = camW.dirty = camS.dirty = true; W8.clear(); camA.lastKey = camW.lastKey = camS.lastKey = ''; capList.forEach(c => c.last = ''); rvBlocks.forEach(b => b.last = ''); update(true); }
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => {
   /* a phone's toolbar sliding in or out changes the height a little: keep the sequences, just refit the canvases */
