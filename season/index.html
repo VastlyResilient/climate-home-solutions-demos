@@ -316,6 +316,63 @@ html { scroll-snap-type: y proximity; }
 [data-li="3"] .arr__s { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.4; color: #1f2b47; }
 .wi { display: inline; }
 
+/* ================= ROUND 8f: the intro reads in layers (where, what, why trust him, two ways to act, then the detail); two more layouts
+   7 Swiss paper band over the room, trust chips, a facts sheet that slides up (motion-252 COGNITRA)
+   8 split card: the pitch on the room's own fade beside a dark request form (motion-144 NovaDesk) */
+.arr__ctas, .arr__trust, .arr__form { display: none; }
+.arr__trust { margin: 0; padding: 0; list-style: none; }
+.arr__trust li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.3; }
+.arr__trust svg { flex: none; width: 20px; height: 20px; }
+.arr__trust b { font-weight: 650; }
+.arr__ctas { gap: 10px; flex-wrap: wrap; pointer-events: auto; }
+.arr__ctas a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.arr__ctas svg { width: 16px; height: 16px; }
+.arr__b1 { background: #1a1a1a; color: #ffffff; }
+.arr__b2 { border: 1px solid #1a1a1a; color: #1a1a1a; }
+/* --- intro 7 (motion-252) --- */
+[data-li="7"] .arr-blur, [data-li="7"] .arr-veil, [data-li="8"] .arr-blur { display: none; }
+[data-li="7"] .arr { inset: 0; width: auto; padding: max(108px, 13vh) clamp(20px, 2.2vw, 32px) 0; display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 48px; color: #1a1a1a; }
+[data-li="7"] .arr::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--bandH, 52%); z-index: -1; background: #e9e2d6; box-shadow: 0 1px 0 rgb(0 0 0 / 0.12); clip-path: inset(0 0 calc(100% - var(--wipe, 1) * 100%) 0); }
+[data-li="7"] .arr > .eyebrow { grid-column: 1; grid-row: 1; align-self: start; margin: 0; color: #5a5a5a; font-size: 11px; letter-spacing: 0.14em; }
+[data-li="7"] .arr > h2 { grid-column: 2; grid-row: 1; max-width: 15em; color: #1a1a1a; font-size: clamp(34px, 3.4vw, 60px); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; text-transform: uppercase; }
+[data-li="7"] .arr__p { grid-column: 1; grid-row: 2; align-self: end; max-width: 400px; margin: 26px 0 0; color: #5a5a5a; font-size: 15.5px; line-height: 1.6; }
+[data-li="7"] .arr__ctas { grid-column: 2; grid-row: 2; align-self: end; display: flex; margin-top: 26px; }
+[data-li="7"] .arr__trust { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+[data-li="7"] .arr__trust li { padding: 10px 16px 10px 12px; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 999px; background: rgb(255 255 255 / 0.6); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); color: #1a1a1a; }
+[data-li="7"] .arr__trust svg { color: #b8741a; }
+[data-li="7"] .arr__rows { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; margin: 0 calc(-1 * clamp(20px, 2.2vw, 32px)); padding: 26px clamp(20px, 2.2vw, 32px) 30px; background: #e9e2d6; border-top: 1px solid rgb(0 0 0 / 0.18); will-change: transform; }
+[data-li="7"] .arr__row { display: block; padding: 0 22px; border-top: 0; border-left: 1px solid rgb(0 0 0 / 0.18); }
+[data-li="7"] .arr__row:first-child { padding-left: 0; border-left: 0; }
+[data-li="7"] .arr__row dt { color: #666666; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+[data-li="7"] .arr__row dd { margin-top: 8px; }
+[data-li="7"] .arr__v { display: block; color: #1a1a1a; font-size: clamp(18px, 1.4vw, 24px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; text-decoration: none; }
+[data-li="7"] .arr__l { display: block; margin-top: 8px; color: #3a3a3a; font-size: 14px; line-height: 1.5; }
+[data-li="7"] .arr__s { display: none; }
+/* --- intro 8 (motion-144) --- */
+[data-li="8"] .arr-veil, [data-li="8"] .arr-veil.is-dark { background: rgb(24 16 8 / 0.28); -webkit-mask-image: none; mask-image: none; }
+[data-li="8"] .arr { left: 50%; width: min(1120px, calc(100% - 48px)); margin-left: calc(-0.5 * min(1120px, calc(100% - 48px))); top: max(100px, calc(50% - 330px)); height: min(660px, calc(100% - 124px)); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-rows: 1fr auto auto auto auto; color: #ffffff; }
+[data-li="8"] .arr::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 56%; z-index: -1; border: 1px solid rgb(255 255 255 / 0.14); border-right: 0; border-radius: 24px 0 0 24px; background: linear-gradient(to top, rgb(14 10 6 / 0.86) 0%, rgb(14 10 6 / 0.62) 46%, rgb(14 10 6 / 0) 78%), rgb(255 255 255 / 0.05); }
+[data-li="8"] .arr::after { content: ""; position: absolute; left: 56%; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: 0 24px 24px 0; background: rgb(10 10 10 / 0.92); }
+[data-li="8"] .arr > .eyebrow, [data-li="8"] .arr > h2, [data-li="8"] .arr__p, [data-li="8"] .arr__trust { grid-column: 1; margin-left: clamp(24px, 3vw, 44px); margin-right: clamp(24px, 3vw, 44px); }
+[data-li="8"] .arr > .eyebrow { grid-row: 2; color: rgb(255 255 255 / 0.8); }
+[data-li="8"] .arr > h2 { grid-row: 3; color: #ffffff; font-size: clamp(34px, 3.2vw, 54px); }
+[data-li="8"] .arr__p { grid-row: 4; max-width: 520px; margin-top: 14px; color: rgb(255 255 255 / 0.88); font-size: 15.5px; line-height: 1.55; }
+[data-li="8"] .arr__trust { grid-row: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin-top: 22px; margin-bottom: clamp(24px, 3.4vh, 40px); padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 0.18); color: rgb(255 255 255 / 0.9); }
+[data-li="8"] .arr__trust svg { color: #f2b35e; }
+[data-li="8"] .arr__rows, [data-li="8"] .arr__ctas { display: none; }
+[data-li="8"] .arr__form { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(26px, 3.4vw, 44px) clamp(24px, 2.8vw, 40px); pointer-events: auto; }
+.arr__fh { margin: 0; color: #ffffff; font-size: clamp(24px, 1.9vw, 30px); font-weight: 400; letter-spacing: -0.02em; }
+.arr__fs { margin: -4px 0 8px; color: #a1a1aa; font-size: 14px; }
+.arr__form label { display: grid; gap: 6px; color: #d4d4d8; font-size: 13px; font-weight: 500; }
+.arr__form input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 12px; background: rgb(39 39 42 / 0.7); color: #ffffff; font: inherit; font-size: 16px; outline: none; transition: border-color 200ms ease, background-color 200ms ease; }
+.arr__form input::placeholder { color: #71717a; }
+.arr__form input:focus { border-color: rgb(255 255 255 / 0.4); background: rgb(63 63 70 / 0.6); }
+.arr__form button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; margin-top: 6px; border: 0; border-radius: 12px; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; transition: background-color 200ms ease; }
+.arr__form button:hover { background: #f4f4f5; }
+.arr__form button svg { width: 16px; height: 16px; }
+.arr__fn { margin: 4px 0 0; color: #a1a1aa; font-size: 13px; line-height: 1.5; }
+.arr__fn a { color: #e4e4e7; }
+
 /* ================= ROUND 8e: three more intro layouts (?intro=4|5|6), each from its own library reference =================
    4 the room becomes a rounded card with callout pins, type on paper beside it (motion-377 TrueEarth)
    5 headline with inline objects beside a bento of photo cards (motion-145 Bionova)
@@ -351,11 +408,12 @@ html { scroll-snap-type: y proximity; }
 [data-li="4"] .arr__row.is-l::after { left: auto; right: calc(-1 * var(--R) + 17px); }
 /* --- intro 5 (motion-145) --- */
 [data-li="5"] .arr-veil, [data-li="5"] .arr-veil.is-dark { background: #fbfaf8; -webkit-mask-image: none; mask-image: none; }
-[data-li="5"] .arr { left: clamp(20px, 4vw, 72px); right: clamp(20px, 4vw, 72px); top: max(104px, 12vh); bottom: max(24px, 6vh); width: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 3.6vw, 64px); }
+[data-li="5"] .arr { left: clamp(20px, 4vw, 72px); right: clamp(20px, 4vw, 72px); top: max(104px, 12vh); bottom: max(24px, 6vh); width: auto; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 3.6vw, 64px); }
 [data-li="5"] .arr > .eyebrow { grid-column: 1; grid-row: 1; color: #6a6f78; }
-[data-li="5"] .arr > h2 { grid-column: 1; grid-row: 2; color: #0c0d10; font-size: clamp(44px, 4.7vw, 86px); font-weight: 420; line-height: 1.04; letter-spacing: -0.045em; }
+[data-li="5"] .arr > h2 { grid-column: 1; grid-row: 2; color: #0c0d10; font-size: clamp(38px, 3.9vw, 72px); font-weight: 420; line-height: 1.04; letter-spacing: -0.045em; }
 [data-li="5"] .ipill { display: inline-block; width: 1.5em; height: 0.78em; margin-right: 0.16em; border-radius: 999px; vertical-align: -0.02em; background: url("../img/svx-heatpumps-900.webp") 30% 40% / cover; }
 [data-li="5"] .opill { display: inline-flex; align-items: center; margin-left: 0.3em; padding: 0.55em 1.1em; border: 1.5px solid rgb(12 13 16 / 0.28); border-radius: 999px; color: #0c0d10; font-size: 0.24em; font-weight: 500; letter-spacing: 0; line-height: 1; vertical-align: 0.5em; text-decoration: none; pointer-events: auto; }
+[data-li="5"] .opill { display: flex; width: max-content; margin: 0.6em 0 0; font-size: max(13px, 0.2em); vertical-align: 0; }
 [data-li="5"] .arr__p { grid-column: 1; grid-row: 3; align-self: end; max-width: 440px; margin: 0; color: #4b4f58; }
 [data-li="5"] .arr__rows { grid-column: 2; grid-row: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; grid-template-areas: "a b" "a c" "d d"; gap: 14px; margin: 0; max-width: none; min-height: 0; }
 [data-li="5"] .arr__row { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 0; padding: clamp(18px, 2vw, 28px); border: 0; border-radius: 40px; overflow: hidden; color: #ffffff; background-color: #0c0d10; background-repeat: no-repeat; }
@@ -783,6 +841,40 @@ html { scroll-snap-type: y proximity; }
   [data-li="3"] .arr__rows { grid-template-columns: 1fr 1fr; margin-top: 20px; row-gap: 6px; }
   [data-li="3"] .arr__row { padding: 10px 10px; border-left: 0; border-top: 1px solid rgb(13 23 51 / 0.14); }
   [data-li="3"] .arr__s { font-size: 13px; }
+  [data-li="7"] .arr { padding: 92px 16px 0; grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto 1fr auto; column-gap: 0; }
+  [data-li="7"] .arr > .eyebrow { grid-column: 1; grid-row: 1; margin-bottom: 10px; font-size: 10px; }
+  [data-li="7"] .arr > h2 { grid-column: 1; grid-row: 2; font-size: clamp(25px, 7vw, 30px); }
+  [data-li="7"] .arr__p { grid-column: 1; grid-row: 3; margin-top: 12px; font-size: 14px; line-height: 1.5; }
+  [data-li="7"] .arr__ctas { grid-column: 1; grid-row: 4; margin-top: 14px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 8px; }
+  [data-li="7"] .arr__ctas a { min-height: 46px; padding: 0 12px; font-size: 13.5px; }
+  [data-li="7"] .arr__trust { grid-column: 1; grid-row: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 26px; }
+  [data-li="7"] .arr__trust li { padding: 8px 10px; gap: 7px; border-radius: 12px; font-size: 12px; }
+  [data-li="7"] .arr__trust svg { width: 16px; height: 16px; }
+  [data-li="7"] .arr__rows { grid-row: 7; grid-template-columns: 1fr 1fr; gap: 14px 0; margin: 0 -16px; padding: 16px 16px calc(100lvh - 100svh + 16px); }
+  [data-li="7"] .arr__row { padding: 0 0 0 12px; }
+  [data-li="7"] .arr__row:nth-child(odd) { padding-left: 0; border-left: 0; }
+  [data-li="7"] .arr__row dt { font-size: 9.5px; }
+  [data-li="7"] .arr__row dd { margin-top: 4px; }
+  [data-li="7"] .arr__v { font-size: 15px; }
+  [data-li="7"] .arr__l { display: none; }
+  [data-li="7"] .arr__s { display: block; margin-top: 3px; color: #3a3a3a; font-size: 12px; line-height: 1.35; }
+  [data-li="8"] .arr { left: 10px; right: 10px; width: auto; margin-left: 0; top: 80px; height: auto; bottom: calc(100lvh - 100svh + 10px); grid-template-columns: 1fr; grid-template-rows: 1fr auto auto auto auto auto; }
+  [data-li="8"] .arr::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: var(--split, 52%); border-right: 1px solid rgb(255 255 255 / 0.14); border-bottom: 0; border-radius: 20px 20px 0 0; }
+  [data-li="8"] .arr::after { left: 0; top: var(--split, 52%); border-radius: 0 0 20px 20px; }
+  [data-li="8"] .arr > .eyebrow, [data-li="8"] .arr > h2, [data-li="8"] .arr__p, [data-li="8"] .arr__trust { margin-left: 16px; margin-right: 16px; }
+  [data-li="8"] .arr > .eyebrow { font-size: 10px; margin-bottom: 8px; }
+  [data-li="8"] .arr > h2 { font-size: clamp(26px, 7.4vw, 31px); }
+  [data-li="8"] .arr__p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+  [data-li="8"] .arr__trust { gap: 7px 10px; margin-top: 12px; margin-bottom: 16px; padding-top: 10px; }
+  [data-li="8"] .arr__trust li { gap: 7px; font-size: 12px; }
+  [data-li="8"] .arr__trust svg { width: 16px; height: 16px; }
+  [data-li="8"] .arr__form { grid-column: 1; grid-row: 6; gap: 8px; padding: 16px; }
+  [data-li="8"] .arr__fh { font-size: 21px; }
+  [data-li="8"] .arr__fs { display: none; }
+  [data-li="8"] .arr__form label { grid-template-columns: 92px 1fr; align-items: center; gap: 8px; font-size: 12.5px; }
+  [data-li="8"] .arr__form input { min-height: 42px; }
+  [data-li="8"] .arr__form button { min-height: 46px; margin-top: 2px; }
+  [data-li="8"] .arr__fn { font-size: 12px; }
   [data-li="4"] .arr { left: 14px; right: 14px; top: 84px; bottom: calc(100lvh - 100svh + 14px); grid-template-columns: 1fr; grid-template-rows: auto auto auto minmax(0, 1fr); }
   [data-li="4"] .arr > .eyebrow { grid-row: 1; margin-bottom: 8px; }
   [data-li="4"] .arr > h2 { grid-row: 2; font-size: clamp(30px, 8.4vw, 38px); }
@@ -802,7 +894,7 @@ html { scroll-snap-type: y proximity; }
   [data-li="5"] .arr { left: 14px; right: 14px; top: 84px; bottom: calc(100lvh - 100svh + 14px); grid-template-columns: 1fr; grid-template-rows: auto auto auto minmax(0, 1fr); }
   [data-li="5"] .arr > .eyebrow { margin-bottom: 8px; }
   [data-li="5"] .arr > h2 { font-size: clamp(32px, 9vw, 40px); }
-  [data-li="5"] .opill { font-size: 0.36em; vertical-align: 0.25em; }
+  [data-li="5"] .opill { font-size: 13px; margin-top: 10px; }
   [data-li="5"] .arr__p { grid-row: 3; margin-top: 10px; font-size: 14.5px; line-height: 1.45; }
   [data-li="5"] .arr__rows { grid-column: 1; grid-row: 4; margin-top: 14px; gap: 8px; }
   [data-li="5"] .arr__row { padding: 14px; border-radius: 24px; }
@@ -820,6 +912,8 @@ html { scroll-snap-type: y proximity; }
   [data-li="6"] .arr__row { grid-template-columns: 1fr; gap: 3px; padding: 9px 0; }
   [data-li="6"] .arr__row dt { font-size: 10px; padding-top: 0; }
   [data-li="6"] .arr__row dd { font-size: 14px; line-height: 1.4; }
+  [data-li="6"] .arr__row:not(:nth-child(4)) .arr__l { display: none; }
+  [data-li="6"] .arr__row:not(:nth-child(4)) .arr__s { display: block; }
   [data-li="6"] .arr__row:nth-child(4) { top: 92px; bottom: auto; right: 14px; width: min(250px, 66vw); padding: 14px 16px; border-radius: 16px; }
   [data-li="6"] .arr__row:nth-child(4) .arr__v { font-size: 22px; }
   [data-li="6"] .arr__row:nth-child(4) .arr__l { font-size: 13px; }
@@ -1002,15 +1096,31 @@ html { scroll-snap-type: y proximity; }
       <!-- round 8: the intro is stacked (opening A's layout, which Bobby praised) on the room, blurred behind the words. Written for someone in
            a hurry: what he fixes, how fast, the price, when to reach him. Facts: claim-ledger rows 6, 7, 13-16 and the Google reviews. -->
       <div class="arr" id="arr">
-        <p class="eyebrow">Climate Home Solutions · New Britain, CT</p>
-        <h2><span class="ml"><span class="mi"><span class="s-heat">No heat? Call</span><span class="s-cool">A/C quit? Call</span></span></span><span class="ml"><span class="mi"><span class="ipill" aria-hidden="true"></span><span class="chip">the owner</span> directly.<a class="opill" href="#reviews">★ 5.0 · 7 Google reviews</a></span></span></h2>
-        <p class="arr__p">Aneudy Tavarez runs the company and answers his own phone. One person looks after you, from the first call to the finished job.</p>
+        <p class="eyebrow">Climate Home Solutions · New Britain, Connecticut</p>
+        <h2><span class="ml"><span class="mi">Five-star heating and cooling</span></span><span class="ml"><span class="mi"><span class="ipill" aria-hidden="true"></span>in <span class="chip">New Britain</span>, CT.<a class="opill" href="#reviews">★ 5.0 · 7 Google reviews</a></span></span></h2>
+        <p class="arr__p"><span class="s-heat">No heat?</span><span class="s-cool">A/C quit?</span> Call Aneudy Tavarez, the owner. He installs, repairs and maintains furnaces, boilers, heat pumps, central air and mini splits, often comes out the same day, and gives every home its own quote.</p>
+        <div class="arr__ctas"><a class="arr__b1" href="book/">Book online <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></a><a class="arr__b2" href="tel:+14752284977">Call or text (475) 228-4977</a></div>
+        <ul class="arr__trust">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><span><b>5.0 on Google</b> from 7 reviews</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Owner-run</b> and local</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Same-day visits</b>, customers say</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.3 1.7 2.8-.1.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.1L12 21.2l-2.3-1.7-2.8.1-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.2l2.3 2.3 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Stands behind</b> his work</span></li>
+        </ul>
         <dl class="arr__rows">
-          <div class="arr__row"><dt>What he fixes</dt><dd><span class="arr__v">Heating and cooling</span><span class="arr__l">Furnaces (gas and oil), boilers, heat pumps, central air, mini splits, ductwork and thermostats. Repairs, new systems and yearly upkeep.</span><span class="arr__s">Furnaces, boilers, heat pumps, central air, mini splits, ducts, thermostats</span></dd></div>
-          <div class="arr__row"><dt>How fast</dt><dd><span class="arr__v">Same day</span><span class="arr__l">Customers say he came the same day, or the next morning on a weekend.</span><span class="arr__s">or the next morning on a weekend, customers say</span></dd></div>
-          <div class="arr__row"><dt>Your price</dt><dd><span class="arr__v">Your own quote</span><span class="arr__l">Every home gets its own quote. Customers call his prices reasonable, and one found his beat the other quotes she got.</span><span class="arr__s">Prices his customers call reasonable</span></dd></div>
-          <div class="arr__row"><dt>Reach him</dt><dd><a class="arr__v" href="tel:+14752284977">(475) 228-4977</a><span class="arr__l">Mon–Fri 7–6, Sat 7–2. <a href="tel:+14752284977">Call</a> or <a href="sms:+14752284977">text</a> (475) 228-4977.</span><span class="arr__s">Call or text, Mon–Sat from 7 AM</span></dd></div>
+          <div class="arr__row"><dt>What he fixes</dt><dd><span class="arr__v">Every heating and cooling system</span><span class="arr__l">Gas and oil furnaces, boilers (combi too), heat pumps, central air, mini splits, air handlers and thermostats. New installs, replacements, repairs and yearly maintenance.</span><span class="arr__s">Furnaces, boilers, heat pumps, central air, mini splits, thermostats</span></dd></div>
+          <div class="arr__row"><dt>How fast</dt><dd><span class="arr__v">Same-day visits</span><span class="arr__l">Customers say he came the same day, even on a weekend. When one boiler failed, the new one was in the next day.</span><span class="arr__s">Often the same day, even on weekends, customers say</span></dd></div>
+          <div class="arr__row"><dt>Your price</dt><dd><span class="arr__v">A quote for your home</span><span class="arr__l">Every home gets its own quote. Customers call his prices reasonable, and one found his beat her other quotes for a better unit.</span><span class="arr__s">Prices his customers call reasonable</span></dd></div>
+          <div class="arr__row"><dt>Reach him</dt><dd><a class="arr__v" href="tel:+14752284977">(475) 228-4977</a><span class="arr__l">Call or text Mon–Fri 7 AM–6 PM, Sat 7 AM–2 PM. <a href="tel:+14752284977">Call</a> or <a href="sms:+14752284977">text</a> (475) 228-4977.</span><span class="arr__s">Call or text, Mon–Sat from 7 AM</span></dd></div>
         </dl>
+        <form class="arr__form" action="book/" method="get">
+          <p class="arr__fh">Request a visit</p>
+          <p class="arr__fs">Tell Aneudy what's going on. Three quick boxes.</p>
+          <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+          <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label><span>What's going on?</span><input name="need" placeholder="No heat upstairs, new A/C quote…"></label>
+          <button type="submit">Send request <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></button>
+          <p class="arr__fn">Goes straight to Aneudy. Rather talk? <a href="tel:+14752284977">Call</a> or <a href="sms:+14752284977">text</a> (475) 228-4977, Mon–Sat from 7 AM.</p>
+        </form>
         <a class="arr__go" href="book/">Book a visit <i aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></i></a>
         <figure class="arr__card"><img id="arrCardImg" alt="" decoding="async"><a class="arr__notch" href="tel:+14752284977">Call or text (475) 228-4977</a></figure>
       </div>
@@ -1570,10 +1680,10 @@ const OPEN_ROOM = { a: 0.7, b: 0.72, c: 0.72 };
 const OPEN = (() => { const o = String(qs.get('open') || 'c').toLowerCase(); return o === 'a' || o === 'b' ? o : 'c'; })(); /* round 8: C is the pick */
 root.dataset.open = OPEN;
 /* round 8b: the looks (?look=1|2|3 for all three, or ?intro= ?svc= ?work= each); 0 = round 8 as reviewed */
-const lookOf = k => { const v = qs.get(k) || qs.get('look'); return v === '1' || v === '2' || v === '3' || (k === 'intro' && (v === '4' || v === '5' || v === '6')) ? v : '0'; };
+const lookOf = k => { const v = qs.get(k) || qs.get('look'); return v === '1' || v === '2' || v === '3' || (k === 'intro' && /^[4-8]$/.test(v || '')) ? v : '0'; };
 const LI = lookOf('intro'), LS = lookOf('svc'), LW = lookOf('work');
 let inkWords = [];
-if (LI === '3') { const ap = document.querySelector('.arr__p'); if (ap) { ap.innerHTML = ap.textContent.trim().split(/\s+/).map(w => '<span class="wi">' + w + '</span>').join(' '); inkWords = [...ap.querySelectorAll('.wi')]; } }
+if (LI === '3') { const ap = document.querySelector('.arr__p'); if (ap) { ap.querySelectorAll(document.documentElement.dataset.season === 'cool' ? '.s-heat' : '.s-cool').forEach(e => e.remove()); ap.innerHTML = ap.textContent.trim().split(/\s+/).map(w => '<span class="wi">' + w + '</span>').join(' '); inkWords = [...ap.querySelectorAll('.wi')]; } }
 root.dataset.li = LI; root.dataset.ls = LS; root.dataset.lw = LW;
 /* the blur: a tiny copy of a film canvas, stretched by CSS (two steps down so it stays smooth) */
 const mirTmp = document.createElement('canvas'), mirTmp2 = document.createElement('canvas');
@@ -2165,7 +2275,8 @@ const band = $('#band'), stats = $('#figures'), foot = $('#contact'), why = $('#
 const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll');
 const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
 const adamEl = $('#statement'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
-const arrCard = $('.arr__card'), arrCardImg = $('#arrCardImg');
+const arrCard = $('.arr__card'), arrCardImg = $('#arrCardImg'), arrRowsEl = $('.arr__rows');
+const arrLayer = [[$('.arr__ctas'), 0.1], [$('.arr__trust'), 0.18], [$('.arr__form'), 0.16]];
 /* round 8e, intro 4: the facts are callout pins on the room card. Points are fractions of the room's end frame (r7-open-c-end, 2560x1429):
    x, y, side the label sits on. Placed by the card's own cover crop, so each ring stays on its object at any size. */
 const PINS = { d: [[0.778, 0.847, 'l'], [0.567, 0.24, 'l'], [0.533, 0.5, 'l'], [0.637, 0.195, 'r']], m: [[0.75, 0.82, 'l'], [0.47, 0.63, 'r'], [0.55, 0.45, 'r'], [0.637, 0.195, 'l']] };
@@ -2183,7 +2294,9 @@ const arrVeil = $('#arrVeil'), arr = $('#arr'), arrLines = $$('#arr h2 .mi'), ar
 const wvig = $('#wvig'), wshade = $('#wshade'), wdim = $('#wdim'), wfta = $('#wfta'), wftaLines = $$('#wfta .mi'), wftaK = $('#wfta .fta__k'), wend = $('#wend'), wendLines = $$('#wend .mi'), wendRest = [$('#wend .eyebrow'), $('#wend .cap__fact'), $('#wend .wk__acts')];
 const G = {};
 function build() {
-  { const pin = $('#services'), hd = $('.svl__head'), cd = $('#svc'); if (pin && hd && cd) { pin.style.setProperty('--hb', Math.round(hd.offsetTop + hd.offsetHeight + 12) + 'px'); pin.style.setProperty('--cardH', Math.round(cd.offsetHeight) + 'px'); svxLayout(svcActive); svxFit(); } placePins(); }
+  { const pin = $('#services'), hd = $('.svl__head'), cd = $('#svc'); if (pin && hd && cd) { pin.style.setProperty('--hb', Math.round(hd.offsetTop + hd.offsetHeight + 12) + 'px'); pin.style.setProperty('--cardH', Math.round(cd.offsetHeight) + 'px'); svxLayout(svcActive); svxFit(); } placePins();
+  { const a7 = $('#arr'), c = $('.arr__ctas'), t = $('.arr__trust'); if (a7 && LI === '7' && c) a7.style.setProperty('--bandH', Math.round(c.offsetTop + c.offsetHeight + (innerWidth <= 760 ? 16 : 30)) + 'px');
+    if (a7 && LI === '8' && t) a7.style.setProperty('--split', Math.round(t.offsetTop + t.offsetHeight + 16) + 'px'); } }
   { const st = $('#stage'), ar = $('#arr'); if (st && ar) { const wide = innerWidth > 860;
       st.style.setProperty('--slab', wide ? Math.round(ar.offsetLeft + ar.offsetWidth + 64) + 'px' : Math.round(ar.offsetTop + ar.offsetHeight + 26) + 'px');
       const hd = ar.querySelector('.arr__p'); if (hd) ar.style.setProperty('--headH', Math.round(hd.offsetTop + hd.offsetHeight + 52) + 'px'); } }
@@ -2328,11 +2441,15 @@ function update(force) {
     set(arrBlur, 'opacity', bo.toFixed(3)); set(arrVeil, 'opacity', bo.toFixed(3));
     set(arrEdge, 'opacity', bo.toFixed(3));
     if (LI === '4' && arrCard) { set(arrCard, 'opacity', bo.toFixed(3)); set(arrCard, 'transform', `scale(${(1.05 - 0.05 * bo).toFixed(4)})`); }
-    if (LI === '6') arr.style.setProperty('--wipe', sm(clamp((s - roomScroll() - 0.04) / 0.36)).toFixed(3));
+    if (LI === '6' || LI === '7') arr.style.setProperty('--wipe', sm(clamp((s - roomScroll() - 0.04) / 0.36)).toFixed(3));
     if (LI === '3' && inkWords.length) { const pi = clamp((s - a - 0.05) / 0.75) * (inkWords.length + 2); inkWords.forEach((wd, i) => set(wd, 'opacity', (0.16 + 0.84 * sm(clamp(pi - i))).toFixed(3))); }
     { const out = sm(clamp((s - b) / 0.28));
       arrRows.forEach((r, i) => { const inn = sm(clamp((s - a - 0.24 - i * 0.2) / 0.3));
-        set(r, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(r, 'transform', 'translateY(' + ((1 - inn) * 16 - out * 14).toFixed(1) + 'px)'); }); }
+        set(r, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(r, 'transform', 'translateY(' + ((1 - inn) * 16 - out * 14).toFixed(1) + 'px)'); });
+      /* round 8f: the buttons, the trust points and the form arrive just after the words, before the detail */
+      arrLayer.forEach(([el, dl]) => { if (!el) return; const inn = sm(clamp((s - a - dl) / 0.3));
+        set(el, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(el, 'transform', 'translateY(' + ((1 - inn) * 14 - out * 12).toFixed(1) + 'px)'); });
+      if (LI === '7' && arrRowsEl) { const k = sm(clamp((s - a - 0.12) / 0.42)); set(arrRowsEl, 'transform', 'translateY(' + ((1 - k) * 100).toFixed(1) + '%)'); } }
     /* the stage steps back (AeroCore's scale-down) and reveals the pain stage waiting behind it */
     const u = clamp((s - PH.ce) / (PH.se - PH.ce));
     if (u > 0) { const k2 = Math.max(0.02, 1 - u * 0.9), ay = phoneMQ.matches ? 70 : 90;
