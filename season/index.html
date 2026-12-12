@@ -273,6 +273,68 @@ html { scroll-snap-type: y proximity; }
 .cap-card__metric em svg { width: 16px; height: 16px; transition: transform 700ms var(--e-out); }
 .cap-card--metric:hover em svg { transform: translateX(4px); }
 
+
+/* ================= ROUND 8b: three looks for the intro, the services and the work section (?look=1|2|3, or ?intro= ?svc= ?work=) =================
+   1 frosted sheet: a light frosted glass covers the screen behind the words; the film stays sharp where there are no words
+   2 blurred backdrop + sharp window: the whole screen is a soft blur of the film; the film itself plays sharp in a rounded window
+   3 smoked glass: the film plays full screen; the words sit on dark frosted glass in white
+   The blur is a tiny copy of the film's canvas (64-128 px) stretched to the screen ("mir"), so nothing runs a live CSS blur over a film. */
+.mir { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.12); image-rendering: auto; }
+.svl__bg, .svl__fg, .wk__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; }
+.arr-win { position: absolute; z-index: 7; overflow: hidden; opacity: 0; pointer-events: none; display: none; border-radius: 26px; box-shadow: 0 30px 70px -36px rgb(40 26 10 / 0.55); will-change: opacity, transform; }
+.arr-win img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; }
+
+/* --- intro --- */
+[data-li="1"] .arr-blur { -webkit-mask-image: none; mask-image: none; }
+[data-li="1"] .arr-veil { background: rgb(250 246 239 / 0.58); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+[data-li="1"] .arr h2 { font-size: clamp(44px, 4.8vw, 86px); }
+@media (min-width: 861px) { [data-li="1"] .arr { width: min(760px, 56vw); } [data-li="1"] .arr__rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; max-width: none; } [data-li="1"] .arr__row { grid-template-columns: 1fr; gap: 4px; } }
+[data-li="2"] .arr-blur { -webkit-mask-image: none; mask-image: none; }
+[data-li="2"] .arr-veil { background: rgb(250 246 239 / 0.42); }
+[data-li="2"] .arr-win { display: block; left: 56%; right: clamp(24px, 5vw, 96px); top: max(120px, 16vh); bottom: max(56px, 10vh); }
+[data-li="3"] .arr-blur { -webkit-mask-image: none; mask-image: none; }
+[data-li="3"] .arr-veil { background: linear-gradient(180deg, rgb(12 16 28 / 0.6), rgb(12 16 28 / 0.68)); }
+[data-li="3"] .arr, [data-li="3"] .arr__row a { color: #ffffff; }
+[data-li="3"] .arr .eyebrow { color: rgb(255 255 255 / 0.74); }
+[data-li="3"] .arr__p, [data-li="3"] .arr__row dd { color: rgb(255 255 255 / 0.9); }
+[data-li="3"] .arr__row { border-top-color: rgb(255 255 255 / 0.2); }
+[data-li="3"] .arr__row dt { color: #f3c58f; }
+
+/* --- services --- */
+[data-ls="1"] .svl__fg { display: block; z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 var(--hb, 190px), transparent calc(var(--hb, 190px) + 56px)), linear-gradient(90deg, #000 0, #000 49%, transparent 60%);
+  mask-image: linear-gradient(180deg, #000 0, #000 var(--hb, 190px), transparent calc(var(--hb, 190px) + 56px)), linear-gradient(90deg, #000 0, #000 49%, transparent 60%); }
+[data-ls="1"] .svl__fg::after, [data-ls="2"] .svl__bg::after, [data-lw="1"] .wk__bg::after, [data-lw="2"] .wk__bg::after { content: ""; position: absolute; inset: 0; background: rgb(250 246 239 / 0.56); }
+[data-ls="1"] .svc { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; box-shadow: none; }
+[data-ls="1"] .svl__wash { display: none; }
+[data-ls="2"] .svl__bg { display: block; z-index: 0; }
+[data-ls="2"] .svl__film { inset: auto; left: 52%; right: clamp(16px, 3.8vw, 72px); top: var(--hb, 190px); bottom: clamp(18px, 3vh, 36px); border-radius: 26px; box-shadow: 0 30px 70px -40px rgb(40 26 10 / 0.5); }
+[data-ls="2"] .svl__wash { display: none; }
+[data-ls="2"] .svl__stack .meter { display: none; }
+[data-ls="2"] .svc { background: rgb(255 255 255 / 0.4); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgb(255 255 255 / 0.55); }
+[data-ls="3"] .svl__head h2 { display: inline-block; padding: 12px 18px 14px; border-radius: 16px; color: #ffffff; background: rgb(14 18 30 / 0.56); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+[data-ls="3"] .svl__wash { display: none; }
+[data-ls="3"] .svc, [data-ls="3"] .svl__stack .meter { background: rgb(14 18 30 / 0.64); border-color: rgb(255 255 255 / 0.12); color: #ffffff; }
+[data-ls="3"] .svc__now, [data-ls="3"] .meter__next, [data-ls="3"] .svc__row strong { color: rgb(255 255 255 / 0.82); }
+[data-ls="3"] .svc__now b, [data-ls="3"] .meter__n, [data-ls="3"] .meter__next b, [data-ls="3"] .svc__row.is-on strong, [data-ls="3"] .svc__how, [data-ls="3"] .meter__how { color: #ffffff; }
+[data-ls="3"] .svc__list, [data-ls="3"] .svc__row { border-color: rgb(255 255 255 / 0.14); }
+[data-ls="3"] .svc__row b { background: rgb(255 255 255 / 0.3); }
+[data-ls="3"] .svc .btn-ink { background: #ffffff; color: #111111; }
+
+/* --- work --- */
+[data-lw="1"] .wk__stage, [data-lw="3"] .wk__stage { background: #06080d; }
+[data-lw="1"] .wk__stage > .film, [data-lw="3"] .wk__stage > .film { inset: 0; border-radius: 0; box-shadow: none; }
+[data-lw="1"] .wk__bg { display: block; z-index: 4;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 47%, transparent 60%); mask-image: linear-gradient(90deg, #000 0, #000 47%, transparent 60%); }
+[data-lw="2"] .wk__bg { display: block; z-index: 0; }
+[data-lw="2"] .wk__bg::after { background: rgb(246 240 230 / 0.66); }
+[data-lw="3"] .cap, [data-lw="3"] .wk__end { padding: clamp(22px, 2.4vw, 36px); border-radius: 24px; color: #ffffff; background: rgb(14 18 30 / 0.6); border: 1px solid rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1); }
+[data-lw="3"] .cap .eyebrow, [data-lw="3"] .wk__end .eyebrow { color: #f3c58f; }
+[data-lw="3"] .cap__fact, [data-lw="3"] .cap__pts li { color: rgb(255 255 255 / 0.88); }
+[data-lw="3"] .cap__pts li { border-top-color: rgb(255 255 255 / 0.14); }
+[data-lw="3"] .wk__go { background: #ffffff; color: #111111; }
+[data-lw="3"] .wk__end .svc__how { color: #ffffff; }
+
 /* ================= WHAT YOU CAN COUNT ON: a precision readout on a frosted photo in the band's own colour (recipe 18) ================= */
 .stats { position: relative; z-index: 80; isolation: isolate; overflow: clip; height: 215vh; height: 215lvh; border-radius: 32px; color: #f4f6fb; background: #10131c; }
 /* round 8: the readout holds on screen while its four figures roll in one after another (it went by too fast) */
@@ -465,6 +527,8 @@ html { scroll-snap-type: y proximity; }
 }
 @media (max-width: 1080px) {
   .svl__grid { grid-template-columns: 1fr; align-content: end; }
+  [data-ls="1"] .svl__fg { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 var(--hb, 170px), transparent calc(var(--hb, 170px) + 46px), transparent calc(100% - var(--cardH, 320px) - 70px), #000 calc(100% - var(--cardH, 320px) - 24px)); mask-image: linear-gradient(180deg, #000 0, #000 var(--hb, 170px), transparent calc(var(--hb, 170px) + 46px), transparent calc(100% - var(--cardH, 320px) - 70px), #000 calc(100% - var(--cardH, 320px) - 24px)); }
+  [data-ls="2"] .svl__film { left: clamp(12px, 3.8vw, 72px); right: clamp(12px, 3.8vw, 72px); top: var(--hb, 170px); bottom: auto; height: max(90px, calc(100svh - var(--hb, 170px) - var(--cardH, 320px) - 30px)); }
   .svl__stack { display: none; }
   .svc { grid-template-columns: clamp(84px, 13vw, 132px) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "m n" "a a" "l l"; column-gap: 14px; row-gap: 10px; padding: 14px; }
   .svc__body { display: contents; }
@@ -530,6 +594,13 @@ html { scroll-snap-type: y proximity; }
   .cap__pts { margin-top: 10px; }
   .cap__pts li { padding: 6px 0 6px 22px; font-size: 14px; }
   .wk__acts { margin-top: 16px; gap: 18px; }
+  [data-li="1"] .arr h2 { font-size: clamp(32px, 9vw, 42px); }
+  [data-li="2"] .arr-win { left: 6%; right: 6%; top: auto; bottom: calc(100lvh - 100svh + 18px); height: max(0px, calc(100svh - 640px)); border-radius: 20px; }
+  [data-ls="1"] .svl__fg { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 var(--hb, 170px), transparent calc(var(--hb, 170px) + 46px), transparent calc(100% - var(--cardH, 320px) - 70px), #000 calc(100% - var(--cardH, 320px) - 24px)); mask-image: linear-gradient(180deg, #000 0, #000 var(--hb, 170px), transparent calc(var(--hb, 170px) + 46px), transparent calc(100% - var(--cardH, 320px) - 70px), #000 calc(100% - var(--cardH, 320px) - 24px)); }
+  [data-ls="2"] .svl__film { left: 12px; right: 12px; top: var(--hb, 170px); bottom: auto; height: max(90px, calc(100svh - var(--hb, 170px) - var(--cardH, 320px) - 30px)); border-radius: 20px; }
+  [data-lw="1"] .wk__bg { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 40%, #000 50%); mask-image: linear-gradient(180deg, transparent 0, transparent 40%, #000 50%); }
+  [data-lw="1"] .cap, [data-lw="1"] .wk__end { top: calc(50svh + 12px); }
+  [data-lw="3"] .cap, [data-lw="3"] .wk__end { left: 12px; right: 12px; top: auto; bottom: calc(100lvh - 100svh + 14px); padding: 20px; }
   .rvx__card { left: 14px; right: 14px; width: auto; top: auto; bottom: calc(100lvh - 100svh + 18px); border-radius: 22px; }
   .rvx__bar { left: 18px; right: 18px; top: 88px; font-size: 13px; }
 }
@@ -657,6 +728,7 @@ html { scroll-snap-type: y proximity; }
 
       <div class="arr-blur" id="arrBlur" aria-hidden="true"><img id="arrBlurImg" alt="" decoding="async"></div>
       <div class="arr-veil" id="arrVeil" aria-hidden="true"></div>
+      <div class="arr-win" id="arrWin" aria-hidden="true"><img id="arrWinImg" alt="" decoding="async"></div>
       <!-- round 8: the intro is stacked (opening A's layout, which Bobby praised) on the room, blurred behind the words. Written for someone in
            a hurry: what he fixes, how fast, the price, when to reach him. Facts: claim-ledger rows 6, 7, 13-16 and the Google reviews. -->
       <div class="arr" id="arr">
@@ -713,7 +785,9 @@ html { scroll-snap-type: y proximity; }
     <section class="svl__pin" id="services" aria-labelledby="services-title">
       <!-- round 8: the control-window film from opening B (r7-open-b) plays behind the services, one stretch of it per service, as the
            reader steps through them; the frosted card keeps his real job photo for each service -->
+      <div class="svl__bg" aria-hidden="true"><canvas class="mir" id="smir"></canvas></div>
       <div class="svl__film" id="sfilm" aria-hidden="true"><canvas id="scv"></canvas><i class="svl__wash"></i></div>
+      <div class="svl__fg" aria-hidden="true"><canvas class="mir" id="smir2"></canvas></div>
       <div class="svl__head"><h2 id="services-title" data-lines>Everything that keeps your home comfortable.</h2></div>
       <div class="svl__grid">
         <article class="cap-card svc" id="svc" data-lift="0">
@@ -847,6 +921,7 @@ html { scroll-snap-type: y proximity; }
        data-film: which film they ride; data-a / data-b: where they hold, as fractions of that film's scroll. -->
   <section class="wk" id="inside" aria-label="Inside the work">
     <div class="wk__stage" id="wstage">
+      <div class="wk__bg" aria-hidden="true"><canvas class="mir" id="wmir"></canvas></div>
       <div class="film" id="wfilm" role="img" aria-label="A generated film: the front panel of a gas furnace comes off, the burners light, then warm air travels through the ductwork into a living room.">
         <canvas id="wcv" aria-hidden="true"></canvas>
         <div class="film__vig" id="wvig"></div>
@@ -1220,6 +1295,25 @@ let OPEN_SPLIT = 0.62;
 const OPEN_ROOM = { a: 0.7, b: 0.72, c: 0.72 };
 const OPEN = (() => { const o = String(qs.get('open') || 'c').toLowerCase(); return o === 'a' || o === 'b' ? o : 'c'; })(); /* round 8: C is the pick */
 root.dataset.open = OPEN;
+/* round 8b: the looks (?look=1|2|3 for all three, or ?intro= ?svc= ?work= each); 0 = round 8 as reviewed */
+const lookOf = k => { const v = qs.get(k) || qs.get('look'); return v === '1' || v === '2' || v === '3' ? v : '0'; };
+const LI = lookOf('intro'), LS = lookOf('svc'), LW = lookOf('work');
+root.dataset.li = LI; root.dataset.ls = LS; root.dataset.lw = LW;
+/* the blur: a tiny copy of a film canvas, stretched by CSS (two steps down so it stays smooth) */
+const mirTmp = document.createElement('canvas'), mirTmp2 = document.createElement('canvas');
+function mirror(cam, m) {
+  if (!m || !cam.can.width) return;
+  const w = Math.round(clamp(cam.SW / 6, 64, 260)), h = Math.max(2, Math.round(w * cam.can.height / cam.can.width));
+  if (m.width !== w || m.height !== h) { m.width = w; m.height = h; }
+  const tw = Math.max(2, Math.round(cam.can.width / 4)), th = Math.max(2, Math.round(cam.can.height / 4));
+  if (mirTmp.width !== tw || mirTmp.height !== th) { mirTmp.width = tw; mirTmp.height = th; }
+  const tx = mirTmp.getContext('2d'); tx.imageSmoothingQuality = 'high'; tx.drawImage(cam.can, 0, 0, tw, th);
+  const mx = m.getContext('2d'); mx.imageSmoothingQuality = 'high'; mx.clearRect(0, 0, w, h); mx.drawImage(mirTmp, 0, 0, w, h);
+  /* a few soft passes on the tiny copy (a box blur), so the stretch reads as frosted glass, not squares */
+  if (mirTmp2.width !== w || mirTmp2.height !== h) { mirTmp2.width = w; mirTmp2.height = h; }
+  const bx = mirTmp2.getContext('2d');
+  for (const r of [1, 2, 3]) { bx.clearRect(0, 0, w, h); bx.drawImage(m, 0, 0); mx.globalAlpha = 0.5; mx.drawImage(mirTmp2, r, 0); mx.drawImage(mirTmp2, -r, 0); mx.drawImage(mirTmp2, 0, r); mx.drawImage(mirTmp2, 0, -r); mx.globalAlpha = 1; }
+}
 const OPENING = { key: '', spec: {}, room: OPEN_ROOM[OPEN], calm: null, standIn: null, map: null, measured: {}, side: '', veil: 0, light: false };
 /* where the landing unit sits in the film's first frame (fractions of that frame: x, y, w, h of the whole cut-out). From the manifest's
    startRect (16:9) when it has one, and startRect.m for the phone set if given; anything missing is measured from frame 0 itself
@@ -1482,6 +1576,7 @@ function paintCaps(list, film, p) {
     c.last = k;
     set(c.el, 'visibility', vis ? 'visible' : 'hidden');
     if (vis) { c.lines.forEach((l, i) => set(l, 'transform', `translateY(${((y + (y > 0 ? i * 0.12 : 0)) * 108).toFixed(2)}%)`)); c.rest.forEach(r => set(r, 'opacity', op.toFixed(3))); shadeV = Math.max(shadeV, 1 - Math.abs(y)); }
+    if (LW === '3') set(c.el, 'opacity', vis ? Math.max(op, 1 - Math.abs(y)).toFixed(3) : '0');
     c.el.querySelectorAll('a').forEach(l => l.style.pointerEvents = op > 0.5 ? 'auto' : 'none');
   }
   return shadeV;
@@ -1687,10 +1782,11 @@ const band = $('#band'), stats = $('#figures'), foot = $('#contact'), why = $('#
 const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll');
 const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
 const adamEl = $('#statement'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
-const arrVeil = $('#arrVeil'), arr = $('#arr'), arrLines = $$('#arr h2 .mi'), arrRest = [$('#arr .eyebrow'), $('.arr__p')], arrRows = $$('.arr__row'), arrBlur = $('#arrBlur'), arrBlurImg = $('#arrBlurImg');
+const arrVeil = $('#arrVeil'), arr = $('#arr'), arrLines = $$('#arr h2 .mi'), arrRest = [$('#arr .eyebrow'), $('.arr__p')], arrRows = $$('.arr__row'), arrBlur = $('#arrBlur'), arrBlurImg = $('#arrBlurImg'), arrWin = $('#arrWin'), arrWinImg = $('#arrWinImg');
 const wvig = $('#wvig'), wshade = $('#wshade'), wdim = $('#wdim'), wfta = $('#wfta'), wftaLines = $$('#wfta .mi'), wftaK = $('#wfta .fta__k'), wend = $('#wend'), wendLines = $$('#wend .mi'), wendRest = [$('#wend .eyebrow'), $('#wend .cap__fact'), $('#wend .wk__acts')];
 const G = {};
 function build() {
+  { const pin = $('#services'), hd = $('.svl__head'), cd = $('#svc'); if (pin && hd && cd) { pin.style.setProperty('--hb', Math.round(hd.offsetTop + hd.offsetHeight + 12) + 'px'); pin.style.setProperty('--cardH', Math.round(cd.offsetHeight) + 'px'); if (LS === '2') sizeCam(camS); } }
   anims.forEach(a => a.cancel()); anims = [];
   /* the services text box keeps the height of its longest service, so nothing below it jumps */
   svcNow.style.minHeight = ''; let mh = 0; const keep = svcNow.innerHTML;
@@ -1829,6 +1925,8 @@ function update(force) {
       if (want && arrBlurImg._w !== want) { arrBlurImg._w = want; arrBlurImg.src = want; } }
     const bo = Math.min(sm(clamp((s - a + 0.08) / 0.4)), 1 - sm(clamp((s - b) / 0.3)));
     set(arrBlur, 'opacity', bo.toFixed(3)); set(arrVeil, 'opacity', bo.toFixed(3));
+    if (LI === '2') { const k = OPENING.spec.keys && OPENING.spec.keys.end, ws = k ? '../img/' + k : ''; if (ws && arrWinImg._w !== ws) { arrWinImg._w = ws; arrWinImg.src = ws; }
+      const wi = Math.min(sm(clamp((s - a - 0.3) / 0.4)), 1 - sm(clamp((s - b) / 0.3))); set(arrWin, 'opacity', wi.toFixed(3)); set(arrWin, 'transform', 'translateY(' + ((1 - wi) * 24).toFixed(1) + 'px) scale(' + (0.96 + 0.04 * wi).toFixed(4) + ')'); }
     { const out = sm(clamp((s - b) / 0.28));
       arrRows.forEach((r, i) => { const inn = sm(clamp((s - a - 0.24 - i * 0.2) / 0.3));
         set(r, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(r, 'transform', 'translateY(' + ((1 - inn) * 16 - out * 14).toFixed(1) + 'px)'); }); }
@@ -1863,6 +1961,7 @@ function update(force) {
   /* --- 5. services: the step you're on (each slot snaps, so every service gets its own stop) --- */
   setSvc(clamp(Math.round((y - G.svlTop) / G.step), 0, NS - 1));
   paintSvcFilm(y, vh);
+  if ((LS === '1' || LS === '2') && camS.lastKey !== camS._mk) { camS._mk = camS.lastKey; mirror(camS, LS === '1' ? $('#smir2') : $('#smir')); }
 
   /* --- 7. trays (desktop): each arriving tray pushes the ones behind it back a step and dims them; its right side irises in as it docks --- */
   if (G.trays) { const P = G.trays, k = P.map(p => { const span = Math.min(p.h, vh * 0.7); return io3(clamp((y - (p.top - p.st - span)) / span)); });
@@ -1877,6 +1976,7 @@ function update(force) {
   if (w > -1.05 && w < WP.end + 0.1) {
     set(camW.el, 'visibility', 'visible');
     paintWork(Math.max(0, w));
+    if ((LW === '1' || LW === '2') && camW.lastKey !== camW._mk) { camW._mk = camW.lastKey; mirror(camW, $('#wmir')); }
     set(wvig, 'opacity', sm(clamp((w - WP.pe + 0.3) / 0.5)).toFixed(3));
     let shadeV = 0;
     if (w < WP.pe + 0.1) shadeV = paintCaps(capList, 'panel', clamp(w / WP.pe));
@@ -1884,7 +1984,7 @@ function update(force) {
     else if (w >= WP.de - 0.1) shadeV = paintCaps(capList, 'duct', clamp((w - WP.de) / (WP.ce - WP.de)));
     else paintCaps(capList, '', 0);
     const ev = riseLines(wendLines, wendRest, w, WP.ce - 0.15, 99, 0.3);
-    set(wend, 'visibility', ev ? 'visible' : 'hidden'); set($('#wend .wk__acts'), 'pointerEvents', ev ? 'auto' : 'none');
+    set(wend, 'visibility', ev ? 'visible' : 'hidden'); if (LW === '3') set(wend, 'opacity', sm(clamp((w - WP.ce + 0.15) / 0.3)).toFixed(3)); set($('#wend .wk__acts'), 'pointerEvents', ev ? 'auto' : 'none');
     set(wshade, 'opacity', sm(clamp(Math.max(shadeV, ev ? clamp((w - WP.ce + 0.3) / 0.3) : 0) * 1.4)).toFixed(3));
     const u2 = (w - WP.be) / (WP.de - WP.be), fin = easeOutCubic(clamp((u2 - 0.08) / 0.3)), fout = easeOutCubic(clamp((u2 - 0.72) / 0.28)), fv = u2 > 0 && u2 < 1.02 && fout < 1;
     set(wfta, 'visibility', fv ? 'visible' : 'hidden');
