@@ -2482,26 +2482,50 @@ const HOLD = { m: 950, p: 320 }, VMAX = 0.4, DRAG = 0.5;  /* round 8k: "a slide 
 let holdUntil = 0, holdDir = 0;
 const glideDur = d => clamp(1000 + d * 2.0, 2000, 5600);                                          /* round 8k: ~2.2 s for one service, ~5 s across a film; top speed about half a screen a second */
 const kindAt = y => { const i = STOPS.indexOf(Math.round(y)); return i < 0 ? 'p' : STOPK[i]; };
+/* round 8l: Bobby: the HVAC unit opening on the landing page went by "way too fast": let people watch it, without making them scroll
+   four times. One swipe still carries the whole opening, but the stretch where the unit opens counts 2.4x its length, so the camera
+   lingers there; across the opening the glide keeps a steady, gentle pace (soft start, even middle, soft end). */
+const slowZones = () => { const SH = G.SH || G.V; return [[G.cinTop + SH * (PH.m1 - 0.08), G.cinTop + SH * (PH.room + 0.05), 2.4]]; };
+function warp(from, to) {                                   /* effective length of a path, and a map from effective length back to scroll */
+  const dir = Math.sign(to - from), lo = Math.min(from, to), hi = Math.max(from, to), cuts = [lo, hi];
+  slowZones().forEach(([a, b]) => { if (a > lo && a < hi) cuts.push(a); if (b > lo && b < hi) cuts.push(b); });
+  cuts.sort((p, q) => p - q); if (dir < 0) cuts.reverse();
+  const segs = []; let U = 0;
+  for (let i = 0; i < cuts.length - 1; i++) { const p = cuts[i], q = cuts[i + 1], mid = (p + q) / 2; let w = 1;
+    slowZones().forEach(([a, b, k]) => { if (mid > a && mid < b) w = k; }); const len = Math.abs(q - p) * w; segs.push([U, U + len, p, q]); U += len; }
+  return { U, at: u => { for (const [u0, u1, p, q] of segs) if (u <= u1 || u1 === U) return p + (q - p) * clamp((u - u0) / Math.max(1e-6, u1 - u0)); return to; } };
+}
+const trap = (t, a = 0.2) => { const vm = 1 / (1 - a); return t < a ? 0.5 * vm * t * t / a : t < 1 - a ? 0.5 * vm * a + vm * (t - a) : 1 - 0.5 * vm * (1 - t) * (1 - t) / a; };
 function glideTo(y, v0 = 0) {
   const from = scrollY, to = Math.round(clamp(y, 0, maxY())), d = to - from; if (Math.abs(d) < 2) { gl = null; return; }
-  let dur = glideDur(Math.abs(d));
-  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(6400, dur * (1 + 0.2 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a little more time */
+  const W = warp(from, to), slow = W.U > Math.abs(d) + 1;
+  let dur = slow ? clamp(1000 + W.U * 2.6, 4000, 10000) : glideDur(Math.abs(d));
+  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(slow ? 11000 : 6400, dur * (1 + 0.2 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a little more time */
   v0 = clamp(v0, -VMAX, VMAX); if (Math.sign(v0) !== Math.sign(d)) v0 = 0;
   const m0 = clamp(v0 * dur, -1.2 * Math.abs(d), 1.2 * Math.abs(d));                               /* the hand's speed, capped so the curve never overshoots */
   if (!gl) requestAnimationFrame(glideStep);
-  gl = { from, to, d, m0, t0: performance.now(), dur }; window.__glTo = to; holdUntil = 0; pump();
+  gl = { from, to, d, m0: slow ? 0 : m0, t0: performance.now(), dur, W: slow ? W : null }; window.__glTo = to; holdUntil = 0; pump();
 }
 const herm = (g, t) => { const t2 = t * t, t3 = t2 * t; return g.from + (t3 - 2 * t2 + t) * g.m0 + (-2 * t3 + 3 * t2) * g.d; };
 const hermV = (g, t) => ((3 * t * t - 4 * t + 1) * g.m0 + (-6 * t * t + 6 * t) * g.d) / g.dur;    /* px per ms, for a smooth hand-over */
 function glideStep(now) {
   if (!gl) return;
   const t = clamp((now - gl.t0) / gl.dur);
-  scrollTo({ top: herm(gl, t), behavior: 'instant' });
+  scrollTo({ top: gl.W ? gl.W.at(trap(t) * gl.W.U) : herm(gl, t), behavior: 'instant' });
   if (t < 1) { requestAnimationFrame(glideStep); return; }
-  holdDir = Math.sign(gl.d); holdUntil = now + HOLD[kindAt(gl.to)];                                 /* pause here before the next move */
+  const hold = HOLD[kindAt(gl.to)];
+  holdDir = Math.sign(gl.d); holdUntil = now + hold;                                                  /* pause here before the next move */
   gl = null; glEnd = now; window.__glTo = null; pump();
+  if (gQueued) { const q = gQueued; clearTimeout(gqTimer); gqTimer = setTimeout(() => { if (gQueued === q && !gl) { gQueued = 0; glideTo(stopFrom(scrollY, q)); } }, hold); }
 }
-const glideVel = () => gl ? hermV(gl, clamp((performance.now() - gl.t0) / gl.dur)) : 0;
+const glideVel = () => gl && !gl.W ? hermV(gl, clamp((performance.now() - gl.t0) / gl.dur)) : 0;
+/* round 8l: a swipe made while the page is moving or pausing is never thrown away: it waits its turn (one at a time), so every swipe
+   gets an answer and nothing is skipped */
+let gQueued = 0, gqTimer = 0;
+function queueMove(dir) {
+  if (gQueued === dir) return; gQueued = dir; clearTimeout(gqTimer);
+  if (!gl) { const wait = Math.max(0, holdUntil - performance.now()); gqTimer = setTimeout(() => { if (gQueued === dir && !gl) { gQueued = 0; glideTo(stopFrom(scrollY, dir)); } }, wait); }
+}
 function stopFrom(y, dir) {
   if (dir > 0) { const n = STOPS.find(v => v > y + 3); return n == null ? maxY() : n; }
   for (let i = STOPS.length - 1; i >= 0; i--) if (STOPS[i] < y - 3) return STOPS[i];
@@ -2542,8 +2566,9 @@ if (GLIDE) {
     if (GMODE === 'free') { freeTo((fr ? fr.target : scrollY) + clamp(dy, -120, 120)); return; }
     const now = performance.now(), a = Math.abs(dy), quiet = now - wLast > 240, fresh = quiet || a > Math.max(30, wAbs * 2) || (!gl && holdUntil && now > holdUntil + 380); /* still scrolling after the move and its pause: go on */
     wLast = now; wAbs = a;
-    if (!fresh || busyFor(dir)) return;                                   /* the same flick, its inertia tail, or a flick during the move/pause */
-    glideTo(stopFrom(scrollY, dir), gl ? glideVel() : 0);
+    if (!fresh) return;                                                   /* the same flick, or its inertia tail */
+    if (busyFor(dir)) { if (quiet) queueMove(dir); return; }             /* a new flick during the move or pause: next in line */
+    gQueued = 0; glideTo(stopFrom(scrollY, dir), gl ? glideVel() : 0);
   }, { passive: false });
 
   /* touch: the page follows the finger up to the next point, then flows on by itself */
@@ -2557,10 +2582,10 @@ if (GLIDE) {
   addEventListener('touchmove', e => {
     if (!ts) return;
     const t = e.touches[0], dx = t.clientX - ts.x, dy = t.clientY - ts.y;
+    if (!ts.axis) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; ts.axis = 'y'; } /* round 8l: a finger's wobble during a tap is not a swipe, so the tap still lands */
     e.preventDefault();
-    if (!ts.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; ts.axis = 'y'; }
     const dir = dy < 0 ? 1 : -1;
-    if (ts.wait) { if (busyFor(dir)) return; ts.wait = false; gl = null; window.__glTo = null; ts.base = scrollY; ts.y = t.clientY; return; } /* same way: wait; reverse: take over */
+    if (ts.wait) { if (busyFor(dir)) { if (!ts.q && Math.abs(dy) > 24) { ts.q = true; queueMove(dir); } return; } ts.wait = false; gQueued = 0; gl = null; window.__glTo = null; ts.base = scrollY; ts.y = t.clientY; return; } /* same way: next in line; reverse: take over */
     const now = performance.now(); ts.hist.push([now, t.clientY]); while (ts.hist.length > 2 && now - ts.hist[0][0] > 100) ts.hist.shift();
     let y = ts.base - (t.clientY - ts.y) * DRAG;
     if (GMODE === 'flow') { const lim = stopFrom(ts.base, dir); if ((dir > 0 && y > lim) || (dir < 0 && y < lim)) y = lim + (y - lim) * 0.18; } /* rubber band past the next point */
@@ -2574,6 +2599,7 @@ if (GLIDE) {
     const moved = scrollY - ts.base, base = ts.base; ts = null;
     if (GMODE === 'free') { freeTo(scrollY + clamp(v, -VMAX, VMAX) * 420); return; }
     const go = Math.abs(v) > 0.12 || Math.abs(moved) > G.V * 0.06;
+    gQueued = 0;
     if (!go) { glideTo(base, 0); return; }                               /* not a "go": ease back */
     glideTo(stopFrom(base, Math.abs(v) > 0.12 ? Math.sign(v) : Math.sign(moved)), v); /* never further than the next point */
   }, { passive: true });
@@ -2585,12 +2611,12 @@ if (GLIDE) {
     if (!dn && !up && k !== 'Home' && k !== 'End') return;
     e.preventDefault();
     if (GMODE === 'free') { if (dn || up) freeTo((fr ? fr.target : scrollY) + (dn ? 1 : -1) * G.V * 0.8); return; }
-    if (dn || up) { const dir = dn ? 1 : -1; if (!busyFor(dir)) glideTo(stopFrom(scrollY, dir), glideVel()); }
+    if (dn || up) { const dir = dn ? 1 : -1; if (busyFor(dir)) queueMove(dir); else { gQueued = 0; glideTo(stopFrom(scrollY, dir), glideVel()); } }
     else glideTo(k === 'Home' ? 0 : maxY());
   });
   new ResizeObserver(() => buildStops()).observe(document.body);
 }
-window.__glide = { stops: () => STOPS, kinds: () => STOPK, go: d => { if (!busyFor(d)) glideTo(stopFrom(scrollY, d), glideVel()); }, busy: () => !!gl || performance.now() < holdUntil, mode: GMODE };
+window.__glide = { stops: () => STOPS, kinds: () => STOPK, go: d => { if (!busyFor(d)) glideTo(stopFrom(scrollY, d), glideVel()); }, busy: () => !!gl || performance.now() < holdUntil || !!gQueued, mode: GMODE, queue: d => queueMove(d) };
 function build() {
   { const pin = $('#services'), hd = $('.svl__head'), cd = $('#svc'); if (pin && hd && cd) { pin.style.setProperty('--hb', Math.round(hd.offsetTop + hd.offsetHeight + 12) + 'px'); pin.style.setProperty('--cardH', Math.round(cd.offsetHeight) + 'px'); svxLayout(svcActive); svxFit(); } placePins();
   { const a7 = $('#arr'), c = $('.arr__ctas'), t = $('.arr__trust'); if (a7 && LI === '7' && c) a7.style.setProperty('--bandH', Math.round(c.offsetTop + c.offsetHeight + (innerWidth <= 760 ? 16 : 30)) + 'px');
