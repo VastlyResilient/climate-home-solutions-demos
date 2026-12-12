@@ -2467,61 +2467,110 @@ function pageThrough(st, top, h, V) {                                           
   if (h <= V * 1.02) { st.push(top + h / 2 - V / 2); return; }
   st.push(top); for (let y = top + V * 0.82; y < top + h - V; y += V * 0.82) st.push(y); st.push(top + h - V);
 }
-const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;                         /* one sway: eases in, glides, settles */
-function glideTo(y) {
-  const from = scrollY, to = Math.round(clamp(y, 0, maxY())), d = Math.abs(to - from); if (d < 2) return;
-  let dur = clamp(560 + Math.sqrt(d) * 17, 760, 1500);
-  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(2100, dur * (1 + 0.6 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a slower glide gives its frames time */
-  gl = { from, to, t0: performance.now(), dur }; window.__glTo = to; pump();
-  requestAnimationFrame(glideStep);
+/* round 8i: Bobby, after 8h: "extremely fast. I wanted a nice flowing scroll gesture."
+   FLOW (default): the page follows the finger 1:1 while it is down; on release it carries on with the finger's own speed and settles,
+   slowly and smoothly, on the next point in that direction (a Hermite curve: starts at the hand's speed, ends at rest, never overshoots).
+   A short, slow drag that doesn't mean "go" eases back to where it was. Wheel, trackpad and keys start from rest with the same soft
+   settle. Touching during a glide catches the page where it is. FREE (?glide=free): no points, just smoothed scrolling with momentum. */
+const GMODE = qs.get('glide') === 'free' ? 'free' : 'flow';
+const glideDur = d => clamp(1100 + d * 0.65, 1400, 3200);                                         /* ~1.5 s for one service, ~2.5 s across a film */
+function glideTo(y, v0 = 0) {
+  const from = scrollY, to = Math.round(clamp(y, 0, maxY())), d = to - from; if (Math.abs(d) < 2) { gl = null; return; }
+  let dur = glideDur(Math.abs(d));
+  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(3600, dur * (1 + 0.4 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a little more time */
+  if (Math.sign(v0) !== Math.sign(d)) v0 = 0;
+  const m0 = clamp(v0 * dur, -2.4 * Math.abs(d), 2.4 * Math.abs(d));                               /* the hand's speed, capped so the curve never overshoots */
+  if (!gl) requestAnimationFrame(glideStep);
+  gl = { from, to, d, m0, t0: performance.now(), dur }; window.__glTo = to; pump();
 }
+const herm = (g, t) => { const t2 = t * t, t3 = t2 * t; return g.from + (t3 - 2 * t2 + t) * g.m0 + (-2 * t3 + 3 * t2) * g.d; };
+const hermV = (g, t) => ((3 * t * t - 4 * t + 1) * g.m0 + (-6 * t * t + 6 * t) * g.d) / g.dur;    /* px per ms, for a smooth hand-over */
 function glideStep(now) {
   if (!gl) return;
-  const k = clamp((now - gl.t0) / gl.dur);
-  scrollTo({ top: gl.from + (gl.to - gl.from) * ease(k), behavior: 'instant' });
-  if (k < 1) requestAnimationFrame(glideStep); else { gl = null; glEnd = performance.now(); window.__glTo = null; pump(); }
+  const t = clamp((now - gl.t0) / gl.dur);
+  scrollTo({ top: herm(gl, t), behavior: 'instant' });
+  if (t < 1) requestAnimationFrame(glideStep); else { gl = null; glEnd = performance.now(); window.__glTo = null; pump(); }
 }
-function nextStop(dir) {
-  const y = gl ? gl.to : scrollY;
+const glideVel = () => gl ? hermV(gl, clamp((performance.now() - gl.t0) / gl.dur)) : 0;
+function stopFrom(y, dir) {
   if (dir > 0) { const n = STOPS.find(v => v > y + 3); return n == null ? maxY() : n; }
   for (let i = STOPS.length - 1; i >= 0; i--) if (STOPS[i] < y - 3) return STOPS[i];
   return 0;
 }
+function nextStop(dir) { return stopFrom(gl ? gl.to : scrollY, dir); }
 const freeTarget = t => !!(t && t.closest && t.closest('input, textarea, select, [data-free], .menu.is-open'));
+
+/* FREE: smoothed scrolling with momentum, no points */
+let fr = null;
+function freeTo(y) { if (!fr) { fr = { y: scrollY, target: scrollY }; requestAnimationFrame(freeStep); } fr.target = clamp(y, 0, maxY()); }
+let frLast = 0;
+function freeStep(now) {
+  if (!fr) return;
+  const dt = frLast ? Math.min(50, now - frLast) : 16; frLast = now;
+  fr.y += (fr.target - fr.y) * (1 - Math.pow(1 - 0.075, dt / 16.67));
+  if (Math.abs(fr.target - fr.y) < 0.4) { scrollTo({ top: fr.target, behavior: 'instant' }); fr = null; frLast = 0; return; }
+  scrollTo({ top: fr.y, behavior: 'instant' }); requestAnimationFrame(freeStep);
+}
+
 if (GLIDE) {
-  /* wheel and trackpad: one flick = one stop. The trackpad's inertia tail is ignored; a fresh flick (a pause, or a jump in force) counts. */
-  let wLast = 0, wAbs = 0, wAcc = 0;
+  /* wheel and trackpad */
+  let wLast = 0, wAbs = 0;
   addEventListener('wheel', e => {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || freeTarget(e.target)) return;
     e.preventDefault();
-    const now = performance.now(), a = Math.abs(e.deltaY), quiet = now - wLast > 220, fresh = quiet || a > Math.max(26, wAbs * 1.9);
+    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    if (GMODE === 'free') { freeTo((fr ? fr.target : scrollY) + dy * 1.1); return; }
+    const now = performance.now(), a = Math.abs(dy), quiet = now - wLast > 240, fresh = quiet || a > Math.max(30, wAbs * 2);
     wLast = now; wAbs = a;
-    if (gl) return;                                   /* mid-glide: the gesture is already being answered */
-    if (!fresh && now - glEnd < 1000) return;         /* the inertia tail of the flick that started it */
-    wAcc = quiet ? e.deltaY : wAcc + e.deltaY; if (Math.abs(wAcc) < 10) return;
-    wAcc = 0; glideTo(nextStop(Math.sign(e.deltaY)));
+    if (!fresh) return;                                                   /* the rest of the same flick, and its inertia tail */
+    if (gl && Math.sign(dy) === Math.sign(gl.d) && Math.abs(gl.to - scrollY) > G.V * 0.5) return; /* still well on the way: let it flow */
+    glideTo(nextStop(Math.sign(dy)), glideVel());
   }, { passive: false });
-  /* touch: the page answers as soon as the finger has clearly moved, and carries on by itself; a second swipe mid-glide chains on */
+
+  /* touch: the page follows the finger, then flows on by itself */
   let ts = null;
-  addEventListener('touchstart', e => { ts = e.touches.length === 1 && !freeTarget(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false } : null; }, { passive: true });
+  addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || freeTarget(e.target)) { ts = null; return; }
+    if (gl) { gl = null; window.__glTo = null; }                          /* catch the page where it is */
+    if (fr) { fr = null; frLast = 0; }
+    const t = e.touches[0];
+    ts = { x: t.clientX, y: t.clientY, base: scrollY, axis: 0, hist: [[performance.now(), t.clientY]] };
+  }, { passive: true });
   addEventListener('touchmove', e => {
     if (!ts) return;
-    const dx = e.touches[0].clientX - ts.x, dy = e.touches[0].clientY - ts.y;
-    if (!ts.done && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { ts = null; return; }
+    const t = e.touches[0], dx = t.clientX - ts.x, dy = t.clientY - ts.y;
+    if (!ts.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; ts.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y'; }
+    if (ts.axis === 'x') { ts = null; return; }
     e.preventDefault();
-    if (!ts.done && Math.abs(dy) > 26) { ts.done = true; glideTo(nextStop(dy < 0 ? 1 : -1)); }
+    const now = performance.now(); ts.hist.push([now, t.clientY]); while (ts.hist.length > 2 && now - ts.hist[0][0] > 100) ts.hist.shift();
+    scrollTo({ top: clamp(ts.base - dy, 0, maxY()), behavior: 'instant' });
   }, { passive: false });
-  addEventListener('touchend', () => { ts = null; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (!ts || ts.axis !== 'y') { ts = null; return; }
+    const h = ts.hist, a0 = h[0], a1 = h[h.length - 1], span = Math.max(16, a1[0] - a0[0]);
+    let v = -(a1[1] - a0[1]) / span;                                     /* page speed, px/ms (positive = down the page) */
+    if (performance.now() - a1[0] > 80) v = 0;                            /* the finger stopped before lifting */
+    const moved = scrollY - ts.base, base = ts.base; ts = null;
+    if (GMODE === 'free') { freeTo(scrollY + v * 420); return; }
+    const go = Math.abs(v) > 0.22 || Math.abs(moved) > G.V * 0.16;
+    if (!go) { glideTo(base, 0); return; }                               /* not a "go": ease back */
+    const dir = Math.abs(v) > 0.22 ? Math.sign(v) : Math.sign(moved);
+    let target = stopFrom(base, dir);
+    if ((dir > 0 && scrollY >= target - 4) || (dir < 0 && scrollY <= target + 4)) target = stopFrom(scrollY, dir); /* dragged past it already */
+    glideTo(target, v);
+  }, { passive: true });
+
   /* keys */
   addEventListener('keydown', e => {
     if (freeTarget(e.target) || e.altKey || e.metaKey || e.ctrlKey) return;
     const k = e.key, dn = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey), up = k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey);
-    if (dn || up) { e.preventDefault(); glideTo(nextStop(dn ? 1 : -1)); }
+    if (GMODE === 'free') { if (dn || up) { e.preventDefault(); freeTo((fr ? fr.target : scrollY) + (dn ? 1 : -1) * G.V * 0.8); } return; }
+    if (dn || up) { e.preventDefault(); glideTo(nextStop(dn ? 1 : -1), glideVel()); }
     else if (k === 'Home') { e.preventDefault(); glideTo(0); } else if (k === 'End') { e.preventDefault(); glideTo(maxY()); }
   });
   new ResizeObserver(() => buildStops()).observe(document.body);
 }
-window.__glide = { stops: () => STOPS, go: d => glideTo(nextStop(d)), busy: () => !!gl };
+window.__glide = { stops: () => STOPS, go: d => glideTo(nextStop(d), glideVel()), busy: () => !!gl, mode: GMODE };
 function build() {
   { const pin = $('#services'), hd = $('.svl__head'), cd = $('#svc'); if (pin && hd && cd) { pin.style.setProperty('--hb', Math.round(hd.offsetTop + hd.offsetHeight + 12) + 'px'); pin.style.setProperty('--cardH', Math.round(cd.offsetHeight) + 'px'); svxLayout(svcActive); svxFit(); } placePins();
   { const a7 = $('#arr'), c = $('.arr__ctas'), t = $('.arr__trust'); if (a7 && LI === '7' && c) a7.style.setProperty('--bandH', Math.round(c.offsetTop + c.offsetHeight + (innerWidth <= 760 ? 16 : 30)) + 'px');
