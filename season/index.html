@@ -203,7 +203,7 @@ main { position: relative; z-index: 1; }
 
 /* ================= SERVICES, LOCKED: one pinned stage, one snap slot per service; nothing else on the page snaps ================= */
 html { scroll-snap-type: y proximity; }
-html.glide, html.glide body { scroll-snap-type: none; overscroll-behavior-y: none; }
+html.glide, html.glide body { scroll-snap-type: none; overscroll-behavior-y: none; touch-action: pinch-zoom; } /* round 8k: Safari can't take the swipe and fling it natively */
 html.glide .svl__slot { scroll-snap-align: none; scroll-snap-stop: normal; }
 .svl { position: relative; z-index: 40; --step: 72vh; --step: 72svh; }
 .svl__pin { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; height: 100vh; height: 100svh; padding: clamp(96px, 12vh, 124px) clamp(16px, 3.8vw, 72px) clamp(18px, 3vh, 36px); color: #111111; transform-origin: 50% 70%; }
@@ -2478,16 +2478,16 @@ function pageThrough(st, top, h, V) {                                           
    or a hold in the same direction are absorbed, so a fast scroller sees every motion once; reversing is always allowed.
    FREE (?glide=free): no points, smoothed scrolling with momentum, a speed limit, and the same pause at each moving moment. */
 const GMODE = qs.get('glide') === 'free' ? 'free' : 'flow';
-const HOLD = { m: 950, p: 320 }, VMAX = 1.25;                                                        /* hold times (ms); top speed handed to a glide (px/ms) */
+const HOLD = { m: 950, p: 320 }, VMAX = 0.4, DRAG = 0.5;  /* round 8k: "a slide on a slight slope": slow top speed, the page moves half as far as the finger */                                                        /* hold times (ms); top speed handed to a glide (px/ms) */
 let holdUntil = 0, holdDir = 0;
-const glideDur = d => clamp(1100 + d * 0.65, 1400, 3200);                                         /* ~1.5 s for one service, ~2.5 s across a film */
+const glideDur = d => clamp(1000 + d * 2.0, 2000, 5600);                                          /* round 8k: ~2.2 s for one service, ~5 s across a film; top speed about half a screen a second */
 const kindAt = y => { const i = STOPS.indexOf(Math.round(y)); return i < 0 ? 'p' : STOPK[i]; };
 function glideTo(y, v0 = 0) {
   const from = scrollY, to = Math.round(clamp(y, 0, maxY())), d = to - from; if (Math.abs(d) < 2) { gl = null; return; }
   let dur = glideDur(Math.abs(d));
-  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(3600, dur * (1 + 0.4 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a little more time */
+  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(6400, dur * (1 + 0.2 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a little more time */
   v0 = clamp(v0, -VMAX, VMAX); if (Math.sign(v0) !== Math.sign(d)) v0 = 0;
-  const m0 = clamp(v0 * dur, -2.4 * Math.abs(d), 2.4 * Math.abs(d));                               /* the hand's speed, capped so the curve never overshoots */
+  const m0 = clamp(v0 * dur, -1.2 * Math.abs(d), 1.2 * Math.abs(d));                               /* the hand's speed, capped so the curve never overshoots */
   if (!gl) requestAnimationFrame(glideStep);
   gl = { from, to, d, m0, t0: performance.now(), dur }; window.__glTo = to; holdUntil = 0; pump();
 }
@@ -2557,26 +2557,25 @@ if (GLIDE) {
   addEventListener('touchmove', e => {
     if (!ts) return;
     const t = e.touches[0], dx = t.clientX - ts.x, dy = t.clientY - ts.y;
-    if (!ts.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; ts.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y'; }
-    if (ts.axis === 'x') { ts = null; return; }
     e.preventDefault();
+    if (!ts.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; ts.axis = 'y'; }
     const dir = dy < 0 ? 1 : -1;
     if (ts.wait) { if (busyFor(dir)) return; ts.wait = false; gl = null; window.__glTo = null; ts.base = scrollY; ts.y = t.clientY; return; } /* same way: wait; reverse: take over */
     const now = performance.now(); ts.hist.push([now, t.clientY]); while (ts.hist.length > 2 && now - ts.hist[0][0] > 100) ts.hist.shift();
-    let y = ts.base - (t.clientY - ts.y);
+    let y = ts.base - (t.clientY - ts.y) * DRAG;
     if (GMODE === 'flow') { const lim = stopFrom(ts.base, dir); if ((dir > 0 && y > lim) || (dir < 0 && y < lim)) y = lim + (y - lim) * 0.18; } /* rubber band past the next point */
     scrollTo({ top: clamp(y, 0, maxY()), behavior: 'instant' });
   }, { passive: false });
   addEventListener('touchend', () => {
     if (!ts || ts.axis !== 'y' || ts.wait) { ts = null; return; }
     const h = ts.hist, a0 = h[0], a1 = h[h.length - 1], span = Math.max(16, a1[0] - a0[0]);
-    let v = -(a1[1] - a0[1]) / span;                                     /* page speed, px/ms (positive = down the page) */
+    let v = -(a1[1] - a0[1]) / span * DRAG;                              /* page speed, px/ms (positive = down the page) */
     if (performance.now() - a1[0] > 80) v = 0;                            /* the finger stopped before lifting */
     const moved = scrollY - ts.base, base = ts.base; ts = null;
     if (GMODE === 'free') { freeTo(scrollY + clamp(v, -VMAX, VMAX) * 420); return; }
-    const go = Math.abs(v) > 0.22 || Math.abs(moved) > G.V * 0.16;
+    const go = Math.abs(v) > 0.12 || Math.abs(moved) > G.V * 0.06;
     if (!go) { glideTo(base, 0); return; }                               /* not a "go": ease back */
-    glideTo(stopFrom(base, Math.abs(v) > 0.22 ? Math.sign(v) : Math.sign(moved)), v); /* never further than the next point */
+    glideTo(stopFrom(base, Math.abs(v) > 0.12 ? Math.sign(v) : Math.sign(moved)), v); /* never further than the next point */
   }, { passive: true });
 
   /* keys */
