@@ -746,9 +746,10 @@ html.nosnap { scroll-snap-type: none; }
 
 /* MVN's pinned sequence: the ice half from the left, the flame from the right, the words grow between them and lock;
    then warm light rises from the flame and the dark stage becomes the light page it hands over to */
-.adam { position: relative; z-index: 48; height: 2800px; }
+.adam { position: relative; z-index: 48; height: 2300px; }
 .adam .stick { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; z-index: 1; }
 .sbg { position: absolute; inset: 0; background: var(--stage-off); }
+.lglow { position: absolute; left: 50%; top: 50%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(255 140 60 / 0.34), rgb(120 170 255 / 0.12) 55%, transparent 78%); opacity: 0; pointer-events: none; will-change: opacity, transform; }
 .warm { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: linear-gradient(180deg, #f1e6d6 0%, #efdcc2 100%); transform: translateY(100%); will-change: transform; }
 .warm i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--flame); }
 .say { position: absolute; left: 50%; top: 50%; z-index: 2; width: 78%; max-width: 1100px; transform: translate(-50%, -50%) scale(0); opacity: 0; mix-blend-mode: difference; color: #fafafa; text-align: center; will-change: transform; }
@@ -1134,7 +1135,7 @@ html.nosnap { scroll-snap-type: none; }
   .tray-r.ph { height: 200px; }
   .tray-q { padding: 20px; gap: 14px; }
   .tray-q blockquote { font-size: 20px; }
-  .adam { height: 2300px; }
+  .adam { height: 1900px; }
 }
 @media (max-width: 760px) {
   .svl__pin { padding: 84px 16px 14px; }
@@ -1501,6 +1502,7 @@ html.nosnap { scroll-snap-type: none; }
   <section class="adam" id="statement" aria-label="What a customer said">
     <div class="stick" id="stick">
       <div class="sbg" aria-hidden="true"></div>
+      <i class="lglow" id="lglow" aria-hidden="true"></i>
       <div class="warm" id="warm" aria-hidden="true"><i></i></div>
       <div class="mkk ice" aria-hidden="true"><img id="ice" src="../img/mark-roof-snowflake.png" alt="" width="528" height="168"></div>
       <figure class="say" id="say"><blockquote><span class="oq">“</span>Aneudy Tavarez answered his phone on a Saturday and came the next day on a Sunday morning.<span class="cq">”</span></blockquote><p id="sayby">Paula Pressman, Google review</p></figure>
@@ -2094,7 +2096,8 @@ function paintCaps(list, film, p) {
   for (const c of list) {
     const on = c.film === film, a = c.a, b = c.b, span = Math.min(0.09, (b - a) * 0.3);
     let yIn = 1, yOut = 0, op = 0;
-    if (on) { yIn = 1 - easeOutCubic(clamp((p - a) / span)); yOut = easeOutCubic(clamp((p - (b - span)) / span)); op = Math.min(clamp((p - a - span * 0.4) / (span * 0.6)), 1 - clamp((p - (b - span)) / (span * 0.6))); }
+    const T = timedIn(c, on && p >= a, 1000); /* round 9: on its own clock */
+    if (on) { yIn = 1 - easeOutCubic(T); yOut = easeOutCubic(clamp((p - (b - span)) / span)); op = Math.min(clamp((T - 0.25) / 0.6), 1 - clamp((p - (b - span)) / (span * 0.6))); }
     const y = yOut > 0 ? -yOut : yIn, vis = on && Math.abs(y) < 0.999;
     const k = (vis ? 1 : 0) + '/' + y.toFixed(3) + '/' + op.toFixed(3);
     if (k === c.last) { if (vis) shadeV = Math.max(shadeV, 1 - Math.abs(y)); continue; }
@@ -2414,7 +2417,7 @@ function mkMulti(el, prop, pts) {
 const band = $('#band'), stats = $('#figures'), foot = $('#contact'), why = $('#why'), wk = $('#inside'), wstage = $('#wstage');
 const pain = $('#pain'), pstage = $('#pstage'), ptrack = $('#painScroll');
 const plDark = $('#plDark'), plCool = $('#plCool'), phWrap = $('#phWrap'), phLt = $('#phLt'), phDk = $('#phDk'), phCl = $('#phCl'), phClT = $('#phClT');
-const adamEl = $('#statement'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
+const lglow = $('#lglow'), adamEl = $('#statement'), stick = $('#stick'), say = $('#say'), sayby = $('#sayby'), ice = $('#ice'), flm = $('#flm'), warm = $('#warm'), wline = $('#warm i');
 const arrCard = $('.arr__card'), arrCardImg = $('#arrCardImg'), arrRowsEl = $('.arr__rows');
 const arrLayer = [[$('.arr__ctas'), 0.1], [$('.arr__trust'), 0.18], [$('.arr__form'), 0.16], [$('.arr__float'), 0.26]];
 /* round 8e, intro 4: the facts are callout pins on the room card. Points are fractions of the room's end frame (r7-open-c-end, 2560x1429):
@@ -2704,10 +2707,13 @@ function build() {
 
   /* 5. the readout arrives over the services as they step back; digits roll in like a counter, the gauges draw segment by segment */
   mk(svlPin, { transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.92)', opacity: 0.28 }, G.statsTop - V, G.statsTop - V * 0.12);
-  $$('.ro__cell').forEach((cell, ci) => { const d = +cell.querySelector('.ro__dig').dataset.d, col = cell.querySelector('.ro__col');
-    const a = G.statsTop - V * 0.4 + ci * V * 0.28, b = a + V * 0.4; /* round 8: one figure after another while the band holds */
-    mk(col, { transform: 'translateY(0%)' }, { transform: `translateY(${(-d * 10).toFixed(2)}%)` }, a, b);
-    const segs = $$('.ro__gauge b', cell); segs.forEach((g, i) => mk(g, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, lerp(a, b, 0.3 + 0.6 * i / Math.max(1, segs.length)), lerp(a, b, 0.42 + 0.6 * (i + 1) / Math.max(1, segs.length)))); });
+  /* round 9: the readout no longer waits for more scrolling: once it is on screen the figures roll in one after another on their own
+     (~0.4 s apart), each gauge drawing segment by segment; scrolling back above it rewinds it so it plays again */
+  RO.anims.forEach(an => an.cancel()); RO.anims = []; RO.played = false;
+  $$('.ro__cell').forEach((cell, ci) => { const d = +cell.querySelector('.ro__dig').dataset.d, col = cell.querySelector('.ro__col'), t0 = 250 + ci * 420;
+    RO.anims.push(col.animate([{ transform: 'translateY(0%)' }, { transform: `translateY(${(-d * 10).toFixed(2)}%)` }], { duration: 1100, delay: t0, easing: E_OUT, fill: 'both' }));
+    const segs = $$('.ro__gauge b', cell); segs.forEach((g, i) => RO.anims.push(g.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 260, delay: t0 + 300 + i * 70, easing: E_OUT, fill: 'both' }))); });
+  RO.anims.forEach(an => { an.pause(); an.currentTime = 0; });
 
   /* 6. trays: phones iris the first tray's right side as it arrives */
   if (trayPhone) { const fr = $('#w-1 .tray-r'), top = natTop(fr); mk(fr, { clipPath: 'inset(46% 46% 46% 46% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)' }, top - V * 0.95, top - V * 0.45); }
@@ -2753,16 +2759,16 @@ function sizeLogo() { if (!lc) return; const r = lc.getBoundingClientRect(), d =
 /* ---------- one update per scroll frame ---------- */
 const nav = $('#nav');
 let lastY = -1, queued = false, stageLight = false, needPaint = true;
-function riseLines(lines, rest, s, a, b, inSpan = 0.4, outSpan = 0.28) { /* masked lines in from below, then out upward; small text fades with them */
-  const inn = clamp((s - a) / inSpan), out = clamp((s - b) / outSpan), vis = s > a - 0.01 && out < 1;
-  lines.forEach((l, i) => { const ii = easeOutCubic(clamp((s - a - i * 0.06) / inSpan)), oo = easeOutCubic(clamp((s - b - i * 0.03) / outSpan));
+function riseLines(lines, rest, s, a, b, inSpan = 0.4, outSpan = 0.28, sIn = s) { /* masked lines in from below, then out upward; small text fades with them */
+  const inn = clamp((sIn - a) / inSpan), out = clamp((s - b) / outSpan), vis = sIn > a - 0.01 && out < 1;
+  lines.forEach((l, i) => { const ii = easeOutCubic(clamp((sIn - a - i * 0.06) / inSpan)), oo = easeOutCubic(clamp((s - b - i * 0.03) / outSpan));
     set(l, 'transform', `translateY(${(oo > 0 ? -oo * 112 : (1 - ii) * 112).toFixed(2)}%)`); });
-  const op = Math.min(sm(clamp((s - a - inSpan * 0.4) / (inSpan * 0.8))), 1 - sm(out));
-  rest.forEach((r, i) => { set(r, 'opacity', op.toFixed(3)); set(r, 'transform', `translateY(${((1 - sm(clamp((s - a - 0.1 - i * 0.05) / inSpan))) * 18 - sm(out) * 14).toFixed(1)}px)`); });
+  const op = Math.min(sm(clamp((sIn - a - inSpan * 0.4) / (inSpan * 0.8))), 1 - sm(out));
+  rest.forEach((r, i) => { set(r, 'opacity', op.toFixed(3)); set(r, 'transform', `translateY(${((1 - sm(clamp((sIn - a - 0.1 - i * 0.05) / inSpan))) * 18 - sm(out) * 14).toFixed(1)}px)`); });
   return vis;
 }
 function update(force) {
-  queued = false;
+  queued = false; if (tmWant) { tmWant = false; needPaint = true; }
   const t0 = performance.now(), y = PACE ? PY : scrollY, vh = G.V || innerHeight, SHp = G.SH || vh;
   if (y === lastY && !camA.dirty && !camW.dirty && !needPaint && !force) return;
   needPaint = false;
@@ -2774,7 +2780,7 @@ function update(force) {
     set(camA.el, 'visibility', 'visible');
     paintArrive(s);
     /* the words come in once the room is clear, on its calm side, and leave just before the stage steps back */
-    const a = roomScroll() + 0.12, b = PH.ce - 0.3, wv = riseLines(arrLines, arrRest, s, a, b); /* round 8: the room shows clearly for a moment first */
+    const a = roomScroll() + 0.12, b = PH.ce - 0.3, tIn = timedIn('intro', s >= a - 0.02, 2700), sIn = tIn > 0.0001 ? a + tIn * 1.3 : Math.min(s, a - 0.02), wv = riseLines(arrLines, arrRest, s, a, b, 0.4, 0.28, sIn); /* round 9: on its own clock once the room is reached */
     if (LI === '9') riseLines(h2wLines, [], s, a, b); /* round 8g: the headline's white twin rises with it */
     if (LI === '11' && arrRowsEl) { const k = sm(clamp((s - a - 0.5) / Math.max(0.3, b - a - 0.65))), over = Math.max(0, arrRowsEl.scrollWidth - innerWidth);
       set(arrRowsEl, 'transform', `translateX(${(-k * over).toFixed(1)}px)`); } /* round 8g: the rail slides sideways as you read */
@@ -2783,17 +2789,17 @@ function update(force) {
     { const eb = OPENING.spec.endblur, want = eb ? '../img/' + (portrait ? eb.m : eb.d).replace(/[.]jpg$/, useWebp ? '.webp' : '.jpg') : '';
       if (want && arrBlurImg._w !== want) { arrBlurImg._w = want; arrBlurImg.src = want; }
       if (LI === '4' && arrCardImg && OPENING.spec.keys && arrCardImg._w !== OPENING.spec.keys.end) { arrCardImg._w = OPENING.spec.keys.end; arrCardImg.src = '../img/' + OPENING.spec.keys.end; } }
-    const bo = Math.min(sm(clamp((s - a + 0.08) / 0.4)), 1 - sm(clamp((s - b) / 0.3)));
+    const bo = Math.min(sm(clamp((sIn - a + 0.08) / 0.4)), 1 - sm(clamp((s - b) / 0.3)));
     set(arrBlur, 'opacity', bo.toFixed(3)); set(arrVeil, 'opacity', bo.toFixed(3));
     set(arrEdge, 'opacity', bo.toFixed(3));
     if (LI === '4' && arrCard) { set(arrCard, 'opacity', bo.toFixed(3)); set(arrCard, 'transform', `scale(${(1.05 - 0.05 * bo).toFixed(4)})`); }
     if (LI === '6' || LI === '7' || LI === '9') arr.style.setProperty('--wipe', sm(clamp((s - roomScroll() - 0.04) / 0.36)).toFixed(3));
-    if (LI === '3' && inkWords.length) { const pi = clamp((s - a - 0.05) / 0.75) * (inkWords.length + 2); inkWords.forEach((wd, i) => set(wd, 'opacity', (0.16 + 0.84 * sm(clamp(pi - i))).toFixed(3))); }
+    if (LI === '3' && inkWords.length) { const pi = clamp((sIn - a - 0.05) / 0.75) * (inkWords.length + 2); inkWords.forEach((wd, i) => set(wd, 'opacity', (0.16 + 0.84 * sm(clamp(pi - i))).toFixed(3))); }
     { const out = sm(clamp((s - b) / 0.28));
-      arrRows.forEach((r, i) => { const inn = sm(clamp((s - a - 0.24 - i * 0.2) / 0.3));
+      arrRows.forEach((r, i) => { const inn = sm(clamp((sIn - a - 0.34 - i * 0.2) / 0.3));
         set(r, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(r, 'transform', 'translateY(' + ((1 - inn) * 16 - out * 14).toFixed(1) + 'px)'); });
       /* round 8f: the buttons, the trust points and the form arrive just after the words, before the detail */
-      arrLayer.forEach(([el, dl]) => { if (!el) return; const inn = sm(clamp((s - a - dl) / 0.3));
+      arrLayer.forEach(([el, dl]) => { if (!el) return; const inn = sm(clamp((sIn - a - dl) / 0.3));
         set(el, 'opacity', Math.min(inn, 1 - out).toFixed(3)); set(el, 'transform', 'translateY(' + ((1 - inn) * 14 - out * 12).toFixed(1) + 'px)'); });
       if (LI === '7' && arrRowsEl) { const k = sm(clamp((s - a - 0.12) / 0.42)); set(arrRowsEl, 'transform', 'translateY(' + ((1 - k) * 100).toFixed(1) + '%)'); } }
     /* the stage steps back (AeroCore's scale-down) and reveals the pain stage waiting behind it */
@@ -2822,7 +2828,9 @@ function update(force) {
   const painDark = dEdge < 38 && cEdge < 38 && relC > -vh && relC < G.pH;
 
   /* --- 4. the review settles word by word as you read down --- */
-  { const q = clamp((y + vh * 0.86 - G.qTop) / (G.qH + vh * 0.3)), lit = q * (qWords.length + 3); qWords.forEach((w, k) => set(w, 'opacity', (0.14 + 0.86 * clamp(lit - k)).toFixed(2))); }
+  if (RO.anims.length) { if (!RO.played && y >= G.statsTop - vh * 0.45 && y < G.statsBot) { RO.played = true; RO.anims.forEach(an => { an.currentTime = 0; an.play(); }); }
+    else if (RO.played && y < G.statsTop - vh * 1.1) { RO.played = false; RO.anims.forEach(an => { an.pause(); an.currentTime = 0; }); } }
+  { const q = timedIn('quote', y + vh * 0.72 > G.qTop, 2400), lit = q * (qWords.length + 3); qWords.forEach((w, k) => set(w, 'opacity', (0.14 + 0.86 * clamp(lit - k)).toFixed(2))); }
 
   /* --- 5. services: the step you're on (each slot snaps, so every service gets its own stop) --- */
   setSvc(clamp(Math.round((y - G.svlTop) / G.step), 0, NS - 1));
@@ -2839,7 +2847,8 @@ function update(force) {
 
   /* --- 8. inside the work --- */
   const w = (y - G.wkTop) / G.wSH; let wDark = false;
-  if (w > -1.05 && w < WP.end + 0.1) {
+  const wOut = G.wkH / G.wSH; /* round 9: keep drawing until the stage has fully left the screen */
+  if (w > -1.05 && w < wOut + 0.05) {
     set(camW.el, 'visibility', 'visible');
     paintWork(Math.max(0, w));
     if (LW === '2' && camW.lastKey !== camW._mk) { camW._mk = camW.lastKey; mirror(camW, $('#wmir')); }
@@ -2852,8 +2861,9 @@ function update(force) {
     else if (w >= WP.de - 0.1) shadeV = paintCaps(capList, 'duct', clamp((w - WP.de) / (WP.ce - WP.de)));
     else paintCaps(capList, '', 0);
     if (LW === '3') wtabs.forEach((t, i) => t.classList.toggle('is-on', i === stepI));
-    const ev = LW === '1' ? w > WP.ce - 0.4 : riseLines(wendLines, wendRest, w, WP.ce - 0.15, 99, 0.3);
-    set(wend, 'visibility', ev ? 'visible' : 'hidden'); if (LW === '3' || LW === '2') set(wend, 'opacity', sm(clamp((w - WP.ce + 0.15) / 0.3)).toFixed(3)); set($('#wend .wk__acts'), 'pointerEvents', ev ? 'auto' : 'none');
+    const tW = timedIn('wend', w >= WP.ce - 0.15, 1300), wIn = tW > 0.0001 ? WP.ce - 0.15 + tW * 0.5 : Math.min(w, WP.ce - 0.16), fadeOut = 1 - sm(clamp((w - WP.end + 0.05) / Math.max(0.4, wOut - WP.end - 0.1)));
+    const ev = LW === '1' ? w > WP.ce - 0.4 : riseLines(wendLines, wendRest, w, WP.ce - 0.15, 99, 0.3, wIn);
+    set(wend, 'visibility', ev && fadeOut > 0.005 ? 'visible' : 'hidden'); set(wend, 'opacity', ((LW === '3' || LW === '2') ? sm(clamp((wIn - WP.ce + 0.15) / 0.3)) * fadeOut : fadeOut).toFixed(3)); set($('#wend .wk__acts'), 'pointerEvents', ev ? 'auto' : 'none');
     set(wshade, 'opacity', sm(clamp(Math.max(shadeV, ev ? clamp((w - WP.ce + 0.3) / 0.3) : 0) * 1.4)).toFixed(3));
     const u2 = (w - WP.be) / (WP.de - WP.be), fin = easeOutCubic(clamp((u2 - 0.08) / 0.3)), fout = easeOutCubic(clamp((u2 - 0.72) / 0.28)), fv = u2 > 0 && u2 < 1.02 && fout < 1;
     set(wfta, 'visibility', fv ? 'visible' : 'hidden');
@@ -2863,10 +2873,16 @@ function update(force) {
   } else { set(camW.el, 'visibility', 'hidden'); paintCaps(capList, '', 0); set(wend, 'visibility', 'hidden'); set(wfta, 'visibility', 'hidden'); }
 
   /* --- 10. the logo lock (MVN, unchanged) --- */
-  { const qq = clamp((y - G.aTop) / Math.max(1, G.aH - G.ash), -0.4, 1), q = clamp(qq), t = clamp((qq + 0.3) / 0.9), e = io3(t);
-    set(ice, 'transform', e < 1 ? `translateX(${(-(1 - e) * G.xi).toFixed(2)}px)` : 'none'); set(flm, 'transform', e < 1 ? `translateX(${((1 - e) * G.xf).toFixed(2)}px)` : 'none');
-    set(say, 'transform', `translate(-50%,-50%) scale(${e.toFixed(4)})`); set(say, 'opacity', clamp((e - 0.05) / 0.25).toFixed(3));
-    const b = easeOutCubic(clamp((q - 0.6) / 0.08)); set(sayby, 'opacity', b.toFixed(3)); set(sayby, 'transform', b < 1 ? `translateY(${((1 - b) * 12).toFixed(2)}px)` : 'none');
+  { const qq = clamp((y - G.aTop) / Math.max(1, G.aH - G.ash), -0.4, 1), q = clamp(qq);
+    /* round 9: the black stage used to sit empty while the logo crept in with the scroll. Now, as soon as it fills most of the screen, the
+       two halves of his mark glide together (from a short way out, fading up), a warm glow blooms where they meet and settles low, then
+       the quote rises and the reviewer's name follows. ~2.4 s, on its own clock; the warm wipe at the end still follows the scroll. */
+    const E = timedIn('lock', y >= G.aTop - G.V * 0.3, 2400), e1 = easeOutCubic(clamp(E / 0.5)), e2 = easeOutCubic(clamp((E - 0.42) / 0.36)), e3 = easeOutCubic(clamp((E - 0.74) / 0.26));
+    set(ice, 'transform', e1 < 1 ? `translateX(${(-(1 - e1) * G.xi * 0.42).toFixed(2)}px)` : 'none'); set(flm, 'transform', e1 < 1 ? `translateX(${((1 - e1) * G.xf * 0.42).toFixed(2)}px)` : 'none');
+    set(ice, 'opacity', sm(clamp(E / 0.32)).toFixed(3)); set(flm, 'opacity', sm(clamp(E / 0.32)).toFixed(3));
+    { const g = clamp((E - 0.3) / 0.7); set(lglow, 'opacity', (g <= 0.35 ? 0.95 * sm(g / 0.35) : 0.95 - 0.6 * sm((g - 0.35) / 0.65)).toFixed(3)); set(lglow, 'transform', `translate(-50%,-50%) scale(${(0.7 + 0.3 * easeOutCubic(g)).toFixed(4)})`); }
+    set(say, 'transform', `translate(-50%,-50%) translateY(${((1 - e2) * 26).toFixed(2)}px) scale(${(0.96 + 0.04 * e2).toFixed(4)})`); set(say, 'opacity', e2.toFixed(3));
+    const b = e3; set(sayby, 'opacity', b.toFixed(3)); set(sayby, 'transform', b < 1 ? `translateY(${((1 - b) * 12).toFixed(2)}px)` : 'none');
     const wm = io3(clamp((q - 0.66) / 0.26)); set(warm, 'transform', wm < 1 ? `translateY(${((1 - wm) * 100).toFixed(3)}%)` : 'none'); set(wline, 'opacity', (1 - clamp((wm - 0.8) / 0.2)).toFixed(3));
     stageLight = (1 - wm) * G.ash < (phoneMQ.matches ? 44 : 52); }
 
@@ -2879,7 +2895,7 @@ function update(force) {
       const op = j === 0 ? 1 : sm(clamp((f - (j - 1) - 0.35) / 0.3)), sc = 1.08 - 0.08 * clamp((f - j + 0.65) / 1.6);
       set(rvBgs[j], 'opacity', op.toFixed(3)); set(rvBgs[j], 'transform', `scale(${sc.toFixed(4)})`);
       set(rvFrost[j], 'opacity', op.toFixed(3)); set(rvFrost[j], 'transform', `scale(${sc.toFixed(4)})`);
-      const B = rvBlocks[j], inn = j === 0 ? 1 : clamp((f - j + 0.5) / 0.22), out = j === NR - 1 ? 0 : clamp((f - j - 0.28) / 0.22);
+      const B = rvBlocks[j], inn = timedIn('rv' + j, j === 0 ? rs > -0.55 : f >= j - 0.5, 1100), out = j === NR - 1 ? 0 : clamp((f - j - 0.28) / 0.22);
       const vis = inn > 0.001 && out < 0.999, key = (vis ? 1 : 0) + '/' + inn.toFixed(3) + '/' + out.toFixed(3);
       if (key !== B.last) { B.last = key; set(B.el, 'visibility', vis ? 'visible' : 'hidden');
         if (vis) { B.lines.forEach((l, i) => { const ii = easeOutCubic(clamp(inn * 1.25 - i * 0.07)), oo = easeOutCubic(clamp(out * 1.25 - i * 0.04)); set(l, 'transform', `translateY(${(oo > 0 ? -oo * 110 : (1 - ii) * 110).toFixed(2)}%)`); });
@@ -2915,7 +2931,21 @@ function paceTick(now) {
   needPaint = true; update(); requestAnimationFrame(paceTick);
 }
 if (PACE) { PY = scrollY; addEventListener('scroll', paceStart, { passive: true }); }
-const kick = () => { if (!queued) { queued = true; requestAnimationFrame(() => update()); } };
+/* round 9: Bobby: "once I reach ... the house, have all information appear one by one in a stack ... I shouldn't have to scroll to
+   get all information presented. Follow this rule throughout the site." So entrances are no longer tied to the scroll position: crossing
+   a trigger starts a clock, and the words come in on that clock. Leaving stays with the scroll (things fade as you move on); going back
+   above a trigger rewinds it quickly so it plays again next time. */
+const TM = new Map(), RO = { anims: [], played: false };
+function timedIn(key, on, dur = 900) {
+  const now = performance.now(); let t = TM.get(key);
+  if (!t) TM.set(key, t = { v: 0, last: now });
+  const dt = Math.min(48, Math.max(0, now - t.last)); t.last = now;
+  if (on && t.v < 1) t.v = Math.min(1, t.v + dt / dur); else if (!on && t.v > 0) t.v = Math.max(0, t.v - dt / (dur * 0.4));
+  if ((on && t.v < 1) || (!on && t.v > 0)) { needPaint = true; tmWant = true; kick(); }
+  return t.v;
+}
+let tmWant = false;
+const kick = () => { if (!queued) { queued = true; requestAnimationFrame(() => { update(); if (tmWant) kick(); }); } };
 addEventListener('scroll', kick, { passive: true });
 let pumpT = 0; addEventListener('scroll', () => { if (!pumpT) pumpT = setTimeout(() => { pumpT = 0; pump(); }, 150); }, { passive: true });
 
