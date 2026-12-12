@@ -2446,7 +2446,7 @@ const G = {};
               glide carries on to the following point at once; no waiting.
    ?scroll=3  MIX, IN CONTROL: the page follows the finger 1:1 and coasts where you send it, speed-capped; near a point it settles onto it;
               animations paced as in 1.  ?scroll=0 (default for now) = round 8l, the slow slide. */
-const SCROLLV = /^[0-3]$/.test(qs.get('scroll') || '') ? qs.get('scroll') : '0';
+const SCROLLV = /^[0-3]$/.test(qs.get('scroll') || '') ? qs.get('scroll') : '1'; /* Bobby picked version 1 (Dec 12): free scrolling, paced animations */
 const GLIDE = qs.get('glide') !== '0' && SCROLLV !== '1';
 const PACE = SCROLLV === '1' || SCROLLV === '3';
 let PY = 0, PV = 0, pRun = false, pLast = 0;                                                     /* the paced scroll (versions 1 and 3) */
