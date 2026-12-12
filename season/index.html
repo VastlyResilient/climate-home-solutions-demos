@@ -2470,7 +2470,9 @@ function pageThrough(st, top, h, V) {                                           
 const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;                         /* one sway: eases in, glides, settles */
 function glideTo(y) {
   const from = scrollY, to = Math.round(clamp(y, 0, maxY())), d = Math.abs(to - from); if (d < 2) return;
-  gl = { from, to, t0: performance.now(), dur: clamp(560 + Math.sqrt(d) * 17, 760, 1500) }; window.__glTo = to; pump();
+  let dur = clamp(560 + Math.sqrt(d) * 17, 760, 1500);
+  { const A = FILMS.arrive; if (A && A.ok && A.n && Math.min(from, to) < G.cinTop + G.SH * PH.se && A.loaded < A.n) dur = Math.min(2100, dur * (1 + 0.6 * (1 - A.loaded / A.n))); } /* the opening film still arriving: a slower glide gives its frames time */
+  gl = { from, to, t0: performance.now(), dur }; window.__glTo = to; pump();
   requestAnimationFrame(glideStep);
 }
 function glideStep(now) {
